@@ -910,5 +910,43 @@
    "FaZe": 0.0,
    "9z": 0.0
   }
+ },
+ {
+  "generated": "2026-11-29 03:13",
+  "n_results": 55,
+  "champion": {
+   "Vitality": 0.2418,
+   "Spirit": 0.1988,
+   "MOUZ": 0.171,
+   "FURIA": 0.122,
+   "Falcons": 0.078,
+   "Aurora": 0.0368,
+   "Natus Vincere": 0.0354,
+   "BetBoom": 0.027,
+   "The MongolZ": 0.021,
+   "FUT": 0.0182,
+   "G2": 0.0164,
+   "Astralis": 0.0092,
+   "Legacy": 0.006,
+   "Nemiga": 0.0056,
+   "Ninjas in Pyjamas": 0.0034,
+   "The One": 0.0024,
+   "100 Thieves": 0.0022,
+   "FlyQuest": 0.002,
+   "MIBR": 0.0012,
+   "Liquid": 0.0008,
+   "Eternal Fire": 0.0006,
+   "PARIVISION": 0.0002,
+   "Lynn Vision": 0.0,
+   "Chinggis Warriors": 0.0,
+   "HEROIC": 0.0,
+   "FaZe": 0.0,
+   "GOSH": 0.0,
+   "Wildcard": 0.0,
+   "DENDELE": 0.0,
+   "Imperial": 0.0,
+   "M80": 0.0,
+   "9z": 0.0
+  }
  }
 ]

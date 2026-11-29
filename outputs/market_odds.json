@@ -435,9 +435,9 @@
   "stage": 2,
   "a": "Imperial",
   "b": "PARIVISION",
-  "p_a": 0.295,
-  "start": "2026-11-29T10:30+00:00",
-  "final": false,
+  "p_a": 0.305,
+  "start": "2026-11-29T10:05+00:00",
+  "final": true,
   "slug": "cs2-imp11-pv-2026-11-29"
  }
 ]
