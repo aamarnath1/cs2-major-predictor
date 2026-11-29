@@ -392,16 +392,16 @@
   "b": "Nemiga",
   "p_a": 0.445,
   "start": "2026-11-29T06:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-100t-nemi1-2026-11-29"
  },
  {
   "stage": 2,
   "a": "Ninjas in Pyjamas",
   "b": "MIBR",
-  "p_a": 0.55,
+  "p_a": 0.545,
   "start": "2026-11-29T06:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-nip-mibr-2026-11-29"
  },
  {
@@ -435,7 +435,7 @@
   "stage": 2,
   "a": "Imperial",
   "b": "PARIVISION",
-  "p_a": 0.295,
+  "p_a": 0.285,
   "start": "2026-11-29T10:30+00:00",
   "final": false,
   "slug": "cs2-imp11-pv-2026-11-29"
