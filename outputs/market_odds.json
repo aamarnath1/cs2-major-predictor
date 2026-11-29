@@ -426,9 +426,9 @@
   "stage": 2,
   "a": "Eternal Fire",
   "b": "Lynn Vision",
-  "p_a": 0.685,
+  "p_a": 0.675,
   "start": "2026-11-29T08:20+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-ef1-lvg-2026-11-29"
  },
  {
