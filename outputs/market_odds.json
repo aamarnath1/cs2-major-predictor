@@ -408,9 +408,9 @@
   "stage": 2,
   "a": "Natus Vincere",
   "b": "Liquid",
-  "p_a": 0.675,
+  "p_a": 0.685,
   "start": "2026-11-29T07:15+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-navi-tl1-2026-11-29"
  },
  {
@@ -419,15 +419,15 @@
   "b": "The One",
   "p_a": 0.625,
   "start": "2026-11-29T08:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-g2-one6-2026-11-29"
  },
  {
   "stage": 2,
   "a": "Eternal Fire",
   "b": "Lynn Vision",
-  "p_a": 0.695,
-  "start": "2026-11-29T08:00+00:00",
+  "p_a": 0.685,
+  "start": "2026-11-29T08:20+00:00",
   "final": false,
   "slug": "cs2-ef1-lvg-2026-11-29"
  },
@@ -435,7 +435,7 @@
   "stage": 2,
   "a": "Imperial",
   "b": "PARIVISION",
-  "p_a": 0.285,
+  "p_a": 0.295,
   "start": "2026-11-29T10:30+00:00",
   "final": false,
   "slug": "cs2-imp11-pv-2026-11-29"
