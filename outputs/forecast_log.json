@@ -390,5 +390,53 @@
   "b": "PARIVISION",
   "p_a": 0.4518,
   "made_at": "2026-11-28T14:14+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 4,
+  "a": "The One",
+  "b": "Natus Vincere",
+  "p_a": 0.3438,
+  "made_at": "2026-11-29T13:13+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 4,
+  "a": "Astralis",
+  "b": "Nemiga",
+  "p_a": 0.4997,
+  "made_at": "2026-11-29T13:13+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 4,
+  "a": "Ninjas in Pyjamas",
+  "b": "The MongolZ",
+  "p_a": 0.3727,
+  "made_at": "2026-11-29T13:13+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 4,
+  "a": "Liquid",
+  "b": "Imperial",
+  "p_a": 0.524,
+  "made_at": "2026-11-29T13:13+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 4,
+  "a": "100 Thieves",
+  "b": "Eternal Fire",
+  "p_a": 0.5705,
+  "made_at": "2026-11-29T13:13+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 4,
+  "a": "FlyQuest",
+  "b": "MIBR",
+  "p_a": 0.5354,
+  "made_at": "2026-11-29T13:13+00:00"
  }
 ]
