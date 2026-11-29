@@ -439,5 +439,50 @@
   "start": "2026-11-29T10:05+00:00",
   "final": true,
   "slug": "cs2-imp11-pv-2026-11-29"
+ },
+ {
+  "stage": 2,
+  "a": "The One",
+  "b": "Nemiga",
+  "p_a": 0.415,
+  "start": "2026-11-30T06:00+00:00",
+  "final": false,
+  "slug": "cs2-one6-nemi1-2026-11-30"
+ },
+ {
+  "stage": 2,
+  "a": "Liquid",
+  "b": "MIBR",
+  "p_a": 0.52,
+  "start": "2026-11-30T06:00+00:00",
+  "final": false,
+  "slug": "cs2-tl1-mibr-2026-11-30"
+ },
+ {
+  "stage": 2,
+  "a": "FlyQuest",
+  "b": "Eternal Fire",
+  "p_a": 0.405,
+  "start": "2026-11-30T08:30+00:00",
+  "final": false,
+  "slug": "cs2-fly-ef1-2026-11-30"
+ },
+ {
+  "stage": 2,
+  "a": "100 Thieves",
+  "b": "PARIVISION",
+  "p_a": 0.49,
+  "start": "2026-11-30T11:00+00:00",
+  "final": false,
+  "slug": "cs2-100t-pv-2026-11-30"
+ },
+ {
+  "stage": 2,
+  "a": "Ninjas in Pyjamas",
+  "b": "Natus Vincere",
+  "p_a": 0.28,
+  "start": "2026-11-30T11:00+00:00",
+  "final": false,
+  "slug": "cs2-nip-navi-2026-11-30"
  }
 ]
