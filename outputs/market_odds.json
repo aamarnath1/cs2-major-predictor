@@ -444,7 +444,7 @@
   "stage": 2,
   "a": "The One",
   "b": "Nemiga",
-  "p_a": 0.395,
+  "p_a": 0.385,
   "start": "2026-11-30T06:00+00:00",
   "final": false,
   "slug": "cs2-one6-nemi1-2026-11-30"
@@ -462,7 +462,7 @@
   "stage": 2,
   "a": "FlyQuest",
   "b": "Eternal Fire",
-  "p_a": 0.365,
+  "p_a": 0.375,
   "start": "2026-11-30T08:30+00:00",
   "final": false,
   "slug": "cs2-fly-ef1-2026-11-30"
