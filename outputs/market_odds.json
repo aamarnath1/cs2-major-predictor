@@ -462,7 +462,7 @@
   "stage": 2,
   "a": "FlyQuest",
   "b": "Eternal Fire",
-  "p_a": 0.375,
+  "p_a": 0.365,
   "start": "2026-11-30T08:30+00:00",
   "final": false,
   "slug": "cs2-fly-ef1-2026-11-30"
