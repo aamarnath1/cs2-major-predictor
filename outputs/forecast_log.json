@@ -486,5 +486,29 @@
   "b": "PARIVISION",
   "p_a": 0.528,
   "made_at": "2026-11-29T14:13+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 5,
+  "a": "Nemiga",
+  "b": "MIBR",
+  "p_a": 0.5392,
+  "made_at": "2026-11-30T15:16+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 5,
+  "a": "The MongolZ",
+  "b": "Natus Vincere",
+  "p_a": 0.4712,
+  "made_at": "2026-11-30T15:16+00:00"
+ },
+ {
+  "stage": 2,
+  "round": 5,
+  "a": "100 Thieves",
+  "b": "FlyQuest",
+  "p_a": 0.5087,
+  "made_at": "2026-11-30T15:16+00:00"
  }
 ]
