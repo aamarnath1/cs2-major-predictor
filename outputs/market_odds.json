@@ -446,7 +446,7 @@
   "b": "Nemiga",
   "p_a": 0.385,
   "start": "2026-11-30T06:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-one6-nemi1-2026-11-30"
  },
  {
@@ -455,7 +455,7 @@
   "b": "MIBR",
   "p_a": 0.475,
   "start": "2026-11-30T06:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-tl1-mibr-2026-11-30"
  },
  {
