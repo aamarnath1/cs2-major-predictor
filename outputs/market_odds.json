@@ -491,7 +491,7 @@
   "b": "MIBR",
   "p_a": 0.555,
   "start": "2026-12-01T06:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-nemi1-mibr-2026-12-01"
  },
  {
