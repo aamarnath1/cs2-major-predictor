@@ -484,5 +484,23 @@
   "start": "2026-11-30T12:35+00:00",
   "final": true,
   "slug": "cs2-nip-navi-2026-11-30"
+ },
+ {
+  "stage": 2,
+  "a": "Nemiga",
+  "b": "MIBR",
+  "p_a": 0.555,
+  "start": "2026-12-01T06:00+00:00",
+  "final": false,
+  "slug": "cs2-nemi1-mibr-2026-12-01"
+ },
+ {
+  "stage": 2,
+  "a": "100 Thieves",
+  "b": "FlyQuest",
+  "p_a": 0.685,
+  "start": "2026-12-01T08:30+00:00",
+  "final": false,
+  "slug": "cs2-100t-fly-2026-12-01"
  }
 ]
