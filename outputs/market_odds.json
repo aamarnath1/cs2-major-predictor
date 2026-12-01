@@ -502,5 +502,23 @@
   "start": "2026-12-01T08:25+00:00",
   "final": true,
   "slug": "cs2-100t-fly-2026-12-01"
+ },
+ {
+  "stage": 3,
+  "a": "Vitality",
+  "b": "G2",
+  "p_a": 0.785,
+  "start": "2026-12-02T04:00+00:00",
+  "final": false,
+  "slug": "cs2-vit-g2-2026-12-01"
+ },
+ {
+  "stage": 3,
+  "a": "Spirit",
+  "b": "Astralis",
+  "p_a": 0.82,
+  "start": "2026-12-02T09:00+00:00",
+  "final": false,
+  "slug": "cs2-ts7-ast10-2026-12-02"
  }
 ]
