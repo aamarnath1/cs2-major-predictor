@@ -499,8 +499,8 @@
   "a": "100 Thieves",
   "b": "FlyQuest",
   "p_a": 0.695,
-  "start": "2026-12-01T08:30+00:00",
-  "final": false,
+  "start": "2026-12-01T08:25+00:00",
+  "final": true,
   "slug": "cs2-100t-fly-2026-12-01"
  }
 ]
