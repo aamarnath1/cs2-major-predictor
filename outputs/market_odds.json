@@ -505,29 +505,47 @@
  },
  {
   "stage": 3,
-  "a": "Vitality",
-  "b": "G2",
-  "p_a": 0.765,
+  "a": "BetBoom",
+  "b": "Nemiga",
+  "p_a": 0.565,
   "start": "2026-12-02T04:00+00:00",
   "final": false,
-  "slug": "cs2-vit-g2-2026-12-01"
+  "slug": "cs2-bb3-nemi1-2026-12-02"
  },
  {
   "stage": 3,
   "a": "Spirit",
   "b": "Astralis",
   "p_a": 0.805,
-  "start": "2026-12-02T09:00+00:00",
+  "start": "2026-12-02T06:30+00:00",
   "final": false,
   "slug": "cs2-ts7-ast10-2026-12-02"
  },
  {
   "stage": 3,
-  "a": "BetBoom",
-  "b": "Nemiga",
-  "p_a": 0.575,
+  "a": "Vitality",
+  "b": "G2",
+  "p_a": 0.765,
   "start": "2026-12-02T09:00+00:00",
   "final": false,
-  "slug": "cs2-bb3-nemi1-2026-12-02"
+  "slug": "cs2-vit-g2-2026-12-01"
+ },
+ {
+  "stage": 3,
+  "a": "Legacy",
+  "b": "Natus Vincere",
+  "p_a": 0.295,
+  "start": "2026-12-02T09:00+00:00",
+  "final": false,
+  "slug": "cs2-lgc-navi-2026-12-02"
+ },
+ {
+  "stage": 3,
+  "a": "FURIA",
+  "b": "Ninjas in Pyjamas",
+  "p_a": 0.765,
+  "start": "2026-12-02T11:30+00:00",
+  "final": false,
+  "slug": "cs2-furia-nip-2026-12-02"
  }
 ]
