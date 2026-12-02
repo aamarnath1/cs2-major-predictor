@@ -509,7 +509,7 @@
   "b": "Nemiga",
   "p_a": 0.565,
   "start": "2026-12-02T04:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-bb3-nemi1-2026-12-02"
  },
  {
