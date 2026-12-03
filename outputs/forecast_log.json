@@ -574,5 +574,69 @@
   "b": "Natus Vincere",
   "p_a": 0.3426,
   "made_at": "2026-12-01T15:16:48.712093+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "FURIA",
+  "b": "Natus Vincere",
+  "p_a": 0.5944,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "Spirit",
+  "b": "Nemiga",
+  "p_a": 0.7518,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "Falcons",
+  "b": "The One",
+  "p_a": 0.6876,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "FUT",
+  "b": "G2",
+  "p_a": 0.5219,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "MOUZ",
+  "b": "100 Thieves",
+  "p_a": 0.7327,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "Vitality",
+  "b": "Astralis",
+  "p_a": 0.7517,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "Aurora",
+  "b": "Ninjas in Pyjamas",
+  "p_a": 0.6073,
+  "made_at": "2026-12-03T03:16+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 2,
+  "a": "BetBoom",
+  "b": "Legacy",
+  "p_a": 0.618,
+  "made_at": "2026-12-03T03:16+00:00"
  }
 ]
