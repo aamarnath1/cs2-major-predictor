@@ -592,5 +592,41 @@
   "start": "2026-12-03T11:30+00:00",
   "final": true,
   "slug": "cs2-furia-navi-2026-12-03"
+ },
+ {
+  "stage": 3,
+  "a": "G2",
+  "b": "Legacy",
+  "p_a": 0.635,
+  "start": "2026-12-04T04:00+00:00",
+  "final": false,
+  "slug": "cs2-g2-lgc-2026-12-04"
+ },
+ {
+  "stage": 3,
+  "a": "MOUZ",
+  "b": "Nemiga",
+  "p_a": 0.745,
+  "start": "2026-12-04T04:00+00:00",
+  "final": false,
+  "slug": "cs2-mouz-nemi1-2026-12-04"
+ },
+ {
+  "stage": 3,
+  "a": "Natus Vincere",
+  "b": "Vitality",
+  "p_a": 0.335,
+  "start": "2026-12-04T06:30+00:00",
+  "final": false,
+  "slug": "cs2-navi-vit-2026-12-04"
+ },
+ {
+  "stage": 3,
+  "a": "FURIA",
+  "b": "The One",
+  "p_a": 0.755,
+  "start": "2026-12-04T11:30+00:00",
+  "final": false,
+  "slug": "cs2-furia-one6-2026-12-03"
  }
 ]
