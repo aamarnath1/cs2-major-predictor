@@ -554,7 +554,7 @@
   "b": "100 Thieves",
   "p_a": 0.815,
   "start": "2026-12-03T04:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-mouz-100t-2026-12-02"
  },
  {
@@ -563,23 +563,23 @@
   "b": "Nemiga",
   "p_a": 0.785,
   "start": "2026-12-03T04:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-ts7-nemi1-2026-12-03"
  },
  {
   "stage": 3,
   "a": "BetBoom",
   "b": "Legacy",
-  "p_a": 0.605,
-  "start": "2026-12-03T06:30+00:00",
-  "final": false,
+  "p_a": 0.615,
+  "start": "2026-12-03T07:15+00:00",
+  "final": true,
   "slug": "cs2-bb3-lgc-2026-12-03"
  },
  {
   "stage": 3,
   "a": "Vitality",
   "b": "Astralis",
-  "p_a": 0.855,
+  "p_a": 0.865,
   "start": "2026-12-03T09:00+00:00",
   "final": false,
   "slug": "cs2-vit-ast10-2026-12-02"
