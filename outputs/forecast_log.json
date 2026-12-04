@@ -702,5 +702,53 @@
   "b": "BetBoom",
   "p_a": 0.4493,
   "made_at": "2026-12-03T17:13+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 4,
+  "a": "G2",
+  "b": "Spirit",
+  "p_a": 0.307,
+  "made_at": "2026-12-04T16:45+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 4,
+  "a": "Ninjas in Pyjamas",
+  "b": "Vitality",
+  "p_a": 0.2297,
+  "made_at": "2026-12-04T16:45+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 4,
+  "a": "The One",
+  "b": "MOUZ",
+  "p_a": 0.2541,
+  "made_at": "2026-12-04T16:45+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 4,
+  "a": "Natus Vincere",
+  "b": "BetBoom",
+  "p_a": 0.5446,
+  "made_at": "2026-12-04T16:45+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 4,
+  "a": "Nemiga",
+  "b": "Legacy",
+  "p_a": 0.5467,
+  "made_at": "2026-12-04T16:45+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 4,
+  "a": "Aurora",
+  "b": "Falcons",
+  "p_a": 0.425,
+  "made_at": "2026-12-04T16:45+00:00"
  }
 ]

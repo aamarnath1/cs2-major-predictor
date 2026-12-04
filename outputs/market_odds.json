@@ -624,9 +624,45 @@
   "stage": 3,
   "a": "FURIA",
   "b": "The One",
-  "p_a": 0.795,
-  "start": "2026-12-04T11:30+00:00",
-  "final": false,
+  "p_a": 0.815,
+  "start": "2026-12-04T14:20+00:00",
+  "final": true,
   "slug": "cs2-furia-one6-2026-12-03"
+ },
+ {
+  "stage": 3,
+  "a": "Ninjas in Pyjamas",
+  "b": "Vitality",
+  "p_a": 0.215,
+  "start": "2026-12-05T06:00+00:00",
+  "final": false,
+  "slug": "cs2-nip-vit-2026-12-05"
+ },
+ {
+  "stage": 3,
+  "a": "Nemiga",
+  "b": "Legacy",
+  "p_a": 0.59,
+  "start": "2026-12-05T06:00+00:00",
+  "final": false,
+  "slug": "cs2-nemi1-lgc-2026-12-05"
+ },
+ {
+  "stage": 3,
+  "a": "The One",
+  "b": "MOUZ",
+  "p_a": 0.24,
+  "start": "2026-12-05T08:30+00:00",
+  "final": false,
+  "slug": "cs2-one6-mouz-2026-12-05"
+ },
+ {
+  "stage": 3,
+  "a": "G2",
+  "b": "Spirit",
+  "p_a": 0.3,
+  "start": "2026-12-05T11:00+00:00",
+  "final": false,
+  "slug": "cs2-g2-ts7-2026-12-05"
  }
 ]
