@@ -597,7 +597,7 @@
   "stage": 3,
   "a": "G2",
   "b": "Legacy",
-  "p_a": 0.615,
+  "p_a": 0.605,
   "start": "2026-12-04T04:00+00:00",
   "final": false,
   "slug": "cs2-g2-lgc-2026-12-04"
@@ -615,7 +615,7 @@
   "stage": 3,
   "a": "Natus Vincere",
   "b": "Vitality",
-  "p_a": 0.365,
+  "p_a": 0.355,
   "start": "2026-12-04T06:30+00:00",
   "final": false,
   "slug": "cs2-navi-vit-2026-12-04"
@@ -624,7 +624,7 @@
   "stage": 3,
   "a": "FURIA",
   "b": "The One",
-  "p_a": 0.795,
+  "p_a": 0.785,
   "start": "2026-12-04T11:30+00:00",
   "final": false,
   "slug": "cs2-furia-one6-2026-12-03"
