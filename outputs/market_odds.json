@@ -633,7 +633,7 @@
   "stage": 3,
   "a": "Ninjas in Pyjamas",
   "b": "Vitality",
-  "p_a": 0.215,
+  "p_a": 0.225,
   "start": "2026-12-05T06:00+00:00",
   "final": false,
   "slug": "cs2-nip-vit-2026-12-05"
@@ -642,7 +642,7 @@
   "stage": 3,
   "a": "Nemiga",
   "b": "Legacy",
-  "p_a": 0.59,
+  "p_a": 0.575,
   "start": "2026-12-05T06:00+00:00",
   "final": false,
   "slug": "cs2-nemi1-lgc-2026-12-05"
@@ -651,7 +651,7 @@
   "stage": 3,
   "a": "The One",
   "b": "MOUZ",
-  "p_a": 0.24,
+  "p_a": 0.205,
   "start": "2026-12-05T08:30+00:00",
   "final": false,
   "slug": "cs2-one6-mouz-2026-12-05"
@@ -660,7 +660,7 @@
   "stage": 3,
   "a": "G2",
   "b": "Spirit",
-  "p_a": 0.3,
+  "p_a": 0.265,
   "start": "2026-12-05T11:00+00:00",
   "final": false,
   "slug": "cs2-g2-ts7-2026-12-05"
