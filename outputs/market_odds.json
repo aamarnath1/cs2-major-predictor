@@ -633,7 +633,7 @@
   "stage": 3,
   "a": "Ninjas in Pyjamas",
   "b": "Vitality",
-  "p_a": 0.215,
+  "p_a": 0.205,
   "start": "2026-12-05T06:00+00:00",
   "final": false,
   "slug": "cs2-nip-vit-2026-12-05"
