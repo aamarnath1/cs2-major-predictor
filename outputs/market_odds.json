@@ -664,5 +664,23 @@
   "start": "2026-12-05T11:20+00:00",
   "final": true,
   "slug": "cs2-g2-ts7-2026-12-05"
+ },
+ {
+  "stage": 3,
+  "a": "Ninjas in Pyjamas",
+  "b": "Legacy",
+  "p_a": 0.575,
+  "start": "2026-12-06T06:00+00:00",
+  "final": false,
+  "slug": "cs2-nip-lgc-2026-12-06"
+ },
+ {
+  "stage": 3,
+  "a": "MOUZ",
+  "b": "Spirit",
+  "p_a": 0.475,
+  "start": "2026-12-06T11:00+00:00",
+  "final": false,
+  "slug": "cs2-mouz-ts7-2026-12-06"
  }
 ]

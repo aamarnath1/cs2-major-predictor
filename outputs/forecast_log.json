@@ -750,5 +750,29 @@
   "b": "Falcons",
   "p_a": 0.425,
   "made_at": "2026-12-04T16:45+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 5,
+  "a": "Ninjas in Pyjamas",
+  "b": "Legacy",
+  "p_a": 0.5276,
+  "made_at": "2026-12-05T17:13+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 5,
+  "a": "Natus Vincere",
+  "b": "Aurora",
+  "p_a": 0.5303,
+  "made_at": "2026-12-05T17:13+00:00"
+ },
+ {
+  "stage": 3,
+  "round": 5,
+  "a": "MOUZ",
+  "b": "Spirit",
+  "p_a": 0.4874,
+  "made_at": "2026-12-05T17:13+00:00"
  }
 ]
