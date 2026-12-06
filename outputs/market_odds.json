@@ -680,7 +680,7 @@
   "b": "Spirit",
   "p_a": 0.495,
   "start": "2026-12-06T12:20+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-mouz-ts7-2026-12-06"
  }
 ]
