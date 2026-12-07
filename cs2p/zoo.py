@@ -162,12 +162,12 @@ def main() -> None:
         preds[name] = p
     preds["Stack: LR + 4 raters"] = sig((logit(preds["Logistic regression"]) + logit(preds["Ensemble 4 raters"])) / 2)
 
-    # Paired bootstrap of per-match log-loss vs the current production model.
+    # Paired bootstrap of per-match log-loss vs the production model (the 4-rater ensemble).
     def per_match_ll(p: np.ndarray) -> np.ndarray:
         q = np.clip(p[ev], 1e-6, 1 - 1e-6)
         return -(y[ev] * np.log(q) + (1 - y[ev]) * np.log(1 - q))
 
-    base = per_match_ll(preds["Ensemble Elo+BT"])
+    base = per_match_ll(preds["Ensemble 4 raters"])
     boot = np.random.default_rng(1).integers(0, ev.sum(), (2000, ev.sum()))
     results = []
     for name, p in preds.items():

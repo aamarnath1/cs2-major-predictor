@@ -401,7 +401,7 @@ def export(m: pd.DataFrame, P: pd.DataFrame, stages: list, playoffs: dict, reach
     entry = {d: s for s, lst in (("Stage 1", teams.STAGE1), ("Stage 2", teams.STAGE2_INVITES),
                                  ("Stage 3", teams.STAGE3_INVITES)) for d, _ in lst}
     data = {
-        "generated": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+        "generated": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M"),  # shown as UTC on the site
         "data_through": str(m.date.max().date()),
         "n_matches": len(m),
         "stages": stages,

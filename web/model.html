@@ -298,7 +298,7 @@ function renderStatic() {
     <p class="small ink2">Series difference ${M.series_delta.mean.toFixed(4)} (95% CI ${M.series_delta.ci.map(x => x.toFixed(4)).join(" to ")}). <span class="verdict no">No gain</span> Likely reason: both teams ban their weak maps, so the map actually played is close to neutral.</p>`;
 
   if (BO1 && BO1.matches) {
-    $("#bo1Exp").innerHTML = `<p class="small ink2" style="margin-top:0">Is a Bo1 closer to a coin flip than the series odds suggest? Three Round 1 forecasts were frozen on ${esc(when(BO1.frozen_at))}, before the ${esc(when(BO1.cutoff))} cutoff: <b>converted</b> (independent-maps formula, used in the simulator), <b>raw</b> (series odds used directly) and <b>calibrated</b> (slope ${BO1.calibration_slope.toFixed(2)} fitted on ${BO1.calibration_matches} earlier Bo1s). They'll be scored after Round 1.</p>
+    $("#bo1Exp").innerHTML = `<p class="small ink2" style="margin-top:0">Is a Bo1 closer to a coin flip than the series odds suggest? Three Round 1 forecasts were frozen on ${esc(when(BO1.frozen_at))}, before the ${esc(when(BO1.cutoff))} cutoff: <b>converted</b> (independent-maps formula), <b>raw</b> (series odds used directly, as the simulator now does) and <b>calibrated</b> (slope ${BO1.calibration_slope.toFixed(2)} fitted on ${BO1.calibration_matches} earlier Bo1s). Scored on the eight results (log-loss, lower is better): raw 0.618, calibrated 0.617, converted 0.637.</p>
       <div class="scroll"><table class="tbl"><tr><th>Match</th><th class="r">Converted</th><th class="r">Raw</th><th class="r">Calibrated</th></tr>${BO1.matches.map(m => `<tr><td>${esc(m.a)} vs ${esc(m.b)}</td><td class="r num">${pct(m.p_a.converted)}</td><td class="r num">${pct(m.p_a.raw)}</td><td class="r num">${pct(m.p_a.calibrated)}</td></tr>`).join("")}</table></div>
       <p class="small muted">Eight matches can't settle the question alone. The plan is to pool this with historical Bo1s by tier before changing the simulator.</p>`;
   } else {
@@ -320,14 +320,14 @@ function renderStatic() {
   $("#assumptions").innerHTML = [
     `<b>Maps are independent.</b> The Bo5 final conversion assumes each map is an independent draw at the same strength.`,
     `<b>Stand-ins aren't modelled.</b> ${esc(si)} are treated at full strength. A roster-change shrink was only tested on permanent roster changes (and came out at zero), never on stand-ins. Ratings follow team names.`,
-    `<b>Swiss pairing approximates Valve's.</b> We pair top vs bottom within each record group by Buchholz then seed, avoiding rematches. Valve uses a fixed priority table that can differ in rare cases.`,
+    `<b>Swiss pairing follows Valve's rules.</b> It reproduced all 325 pairings from 13 past Major stages. A live pairing can only be wrong when the results feed is: on Nov 29 Liquipedia briefly listed the wrong winner of Imperial vs PARIVISION, so one update logged six Round 4 pairings that never happened. They were never scored.`,
     `<b>Tier mix.</b> Most training matches are B-tier. Ratings transfer across tiers through shared opponents, but top-tier calibration rests on a smaller sample.`,
     `<b>No LAN or travel effects.</b> Online and LAN results are weighted equally, and Singapore's timezone isn't modelled.`,
     `<b>Random seeds are fixed</b> so runs are reproducible. Monte Carlo error on headline odds is about ±0.5 percentage points.`,
   ].map(x => `<li>${x}</li>`).join("");
   $("#research").innerHTML = [
     `<b>Event-by-event benchmark.</b> Tune using only earlier events, then compare ensemble vs Elo+BT vs tuned VRS on the same fixtures, scoring both match probabilities and the resulting Pick'em cards.`,
-    `<b>Bo1 odds by tier.</b> Raw odds beat the converted ones on S-tier Bo1s but lost on B-tier Bo1s. The Major is S-tier, so it uses raw odds. Singapore's own Round 1 results will be scored against both.`,
+    `<b>Bo1 odds by tier.</b> Raw odds beat the converted ones on S-tier Bo1s but lost on B-tier Bo1s. The Major is S-tier, so it uses raw odds. On Singapore's eight Round 1 matches, raw scored 0.618 log-loss against 0.637 for converted.`,
     `<b>Uncertainty for roster changes.</b> Test whether shrinking odds toward 50% for stand-ins, new rosters and thin histories improves log-loss.`,
     `<b>Calibration of the ensemble.</b> Logit averaging can be slightly over- or under-confident, so fit a temperature on the tuning window and check it on the test set.`,
   ].map(x => `<li>${x}</li>`).join("");
