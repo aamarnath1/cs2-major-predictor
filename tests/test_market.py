@@ -28,7 +28,8 @@ def test_started_match_uses_last_price_before_start_and_is_cached(tmp_path, monk
     now = datetime.now(UTC)
     past, future = now - timedelta(hours=3), now + timedelta(hours=5)
     evs = [event("played", "NIP", "Liquid", past), event("next", "PVISION", "FaZe", future),
-           event("other", "NIP", "FaZe", future, tournament="Playoffs"),
+           event("po", "NIP", "FaZe", future, tournament="Playoffs"),
+           event("other", "NIP", "FaZe", future, tournament="Showmatch"),
            {**event("x", "NIP", "Liquid", past), "eventMetadata": {"league": "IEM", "serie": "Cologne"}}]
     hist = [{"t": (past - timedelta(hours=1)).timestamp(), "p": 0.45},
             {"t": (past - timedelta(minutes=5)).timestamp(), "p": 0.48},
@@ -42,7 +43,7 @@ def test_started_match_uses_last_price_before_start_and_is_cached(tmp_path, monk
     monkeypatch.setattr(market, "_get", fake_get)
     cache = tmp_path / "m.json"
     rows = {r["slug"]: r for r in market.fetch_market_odds(NAMES, cache)}
-    assert set(rows) == {"played", "next"}
+    assert set(rows) == {"played", "next", "po"} and rows["po"]["stage"] == "P"
     assert rows["played"] == {**rows["played"], "a": "Ninjas in Pyjamas", "b": "Liquid", "p_a": 0.48, "final": True, "stage": 1}
     assert rows["next"]["p_a"] == 0.6 and not rows["next"]["final"]
 

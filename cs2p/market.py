@@ -17,7 +17,7 @@ CS2_TAG = 100780
 HEADERS = {"User-Agent": "cs2-major-predictor/1.0 (github.com/aamarnath1/cs2-major-predictor)"}
 # Polymarket spellings that differ from the site's names (compared case-insensitively).
 ALIASES = {"nip": "Ninjas in Pyjamas", "pvision": "PARIVISION", "dendele cs": "DENDELE",
-           "navi": "Natus Vincere", "mongolz": "The MongolZ", "1win": "The One", "betboom team": "BetBoom"}
+           "navi": "Natus Vincere", "mongolz": "The MongolZ", "1win": "The One", "betboom team": "BetBoom", "fut esports": "FUT"}
 
 
 def team_name(raw: str, names: list[str]) -> str | None:
@@ -54,7 +54,7 @@ def price_before(token: str, start: datetime) -> float | None:
 
 
 def fetch_market_odds(names: list[str], cache: Path, since: str = "2026-11-23T00:00:00Z") -> list[dict]:
-    """[{stage, a, b, p_a, start, final, slug}] for Swiss matches; falls back to the cache when offline."""
+    """[{stage, a, b, p_a, start, final, slug}] for Swiss and playoff ("P") matches; falls back to the cache when offline."""
     old = {e["slug"]: e for e in json.loads(cache.read_text(encoding="utf-8"))} if cache.exists() else {}
     try:
         events = _events(since)
@@ -68,7 +68,7 @@ def fetch_market_odds(names: list[str], cache: Path, since: str = "2026-11-23T00
         if meta.get("league") != "PGL Major" or meta.get("serie") != "Singapore":
             continue
         tour = meta.get("tournament", "")
-        if not tour.startswith("Stage "):
+        if not (tour.startswith("Stage ") or tour == "Playoffs"):
             continue
         slug = ev["slug"]
         if old.get(slug, {}).get("final"):
@@ -92,7 +92,7 @@ def fetch_market_odds(names: list[str], cache: Path, since: str = "2026-11-23T00
             continue
         if p is None or not 0 < p < 1:
             continue
-        out[slug] = {"stage": int(tour.split()[1]), "a": a, "b": b, "p_a": round(p, 4),
+        out[slug] = {"stage": "P" if tour == "Playoffs" else int(tour.split()[1]), "a": a, "b": b, "p_a": round(p, 4),
                      "start": start.isoformat(timespec="minutes"), "final": start <= now, "slug": slug}
     rows = sorted(out.values(), key=lambda e: e["start"])
     cache.write_text(json.dumps(rows, indent=1), encoding="utf-8")
