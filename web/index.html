@@ -948,7 +948,8 @@ function renderPlayoffs() {
   const pairs = [[sd[0], sd[7]], [sd[3], sd[4]], [sd[1], sd[6]], [sd[2], sd[5]],
     [winner(0), winner(1)], [winner(2), winner(3)], [winner(4), winner(5)]];
   const box = i => { const real = slots[order[i]] || {}, a = real.a || pairs[i][0], b = real.b || pairs[i][1], w = real.winner;
-    return `<div class="bm"><div class="${w === a && a ? "w" : ""}"><span>${teamLabel(a || "TBD")}</span>${w === a && a ? "<span>W</span>" : ""}</div><div class="${w === b && b ? "w" : ""}"><span>${teamLabel(b || "TBD")}</span>${w === b && b ? "<span>W</span>" : ""}</div>${pk[i] ? `<span class="pk">${st[i] ? `<span class="mark ${st[i]}">${sym[st[i]]}</span>` : ""}Our pick: <b>${esc(pk[i])}</b></span>` : ""}</div>`; };
+    const odds = p => !w && real.p_a != null && real.a === a && real.b === b ? `<span class="num muted">${pct(p)}</span>` : "";
+    return `<div class="bm"><div class="${w === a && a ? "w" : ""}"><span>${teamLabel(a || "TBD")}</span>${w === a && a ? "<span>W</span>" : odds(real.p_a)}</div><div class="${w === b && b ? "w" : ""}"><span>${teamLabel(b || "TBD")}</span>${w === b && b ? "<span>W</span>" : odds(1 - real.p_a)}</div>${pk[i] ? `<span class="pk">${st[i] ? `<span class="mark ${st[i]}">${sym[st[i]]}</span>` : ""}Our pick: <b>${esc(pk[i])}</b></span>` : ""}</div>`; };
   const note = !P.picks ? "No valid pre-cutoff card is available to score."
     : P.status !== "upcoming" ? "Picks are locked and marked as results come in."
     : pastCutoff(P) ? "The card is frozen. Waiting for results from the feed."
@@ -1039,7 +1040,7 @@ function renderScorecard() {
     const oll = both.reduce((a, e) => a + e.ll, 0) / both.length;
     $("#scTiles").innerHTML += `<div><strong class="num">${mll.toFixed(3)}</strong>Betting market’s log-loss on the ${both.length} of these it priced (ours: ${oll.toFixed(3)}). ${oll < mll ? "We’re ahead so far" : "The market is ahead so far"}</div>`;
   }
-  $("#scTable").innerHTML = `<table class="tbl"><tr><th>Stage · round</th><th>Match</th><th class="r">Our odds</th><th class="r">Market</th><th>Winner</th></tr>${sc.map(e => { const pm = marketP(e.stage, e.a, e.b); return `<tr><td>S${e.stage} · R${e.round}</td><td>${esc(e.a)} vs ${esc(e.b)}</td><td class="r num">${pct(e.p_a)} / ${pct(1 - e.p_a)}</td><td class="r num">${pm == null ? "–" : split2(pm)}</td><td class="${e.favWon ? "" : "res upset"}">${esc(e.winner)}${e.favWon ? "" : " (upset)"}</td></tr>`; }).join("")}</table>`;
+  $("#scTable").innerHTML = `<table class="tbl"><tr><th>Stage · round</th><th>Match</th><th class="r">Our odds</th><th class="r">Market</th><th>Winner</th></tr>${sc.map(e => { const pm = marketP(e.stage, e.a, e.b); return `<tr><td>${e.stage === "P" ? ({ R1: "Quarter-final", R2: "Semi-final", R3: "Grand Final" }[e.round.slice(0, 2)]) : `S${e.stage} · R${e.round}`}</td><td>${esc(e.a)} vs ${esc(e.b)}</td><td class="r num">${pct(e.p_a)} / ${pct(1 - e.p_a)}</td><td class="r num">${pm == null ? "–" : split2(pm)}</td><td class="${e.favWon ? "" : "res upset"}">${esc(e.winner)}${e.favWon ? "" : " (upset)"}</td></tr>`; }).join("")}</table>`;
 }
 function renderRound1(s) {
   const fmt = s.stage === 3 ? "best-of-three" : "single map";

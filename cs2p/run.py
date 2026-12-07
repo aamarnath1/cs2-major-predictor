@@ -21,7 +21,7 @@ from cs2p.features import build_features, ts_win_prob, TS
 from cs2p.live import fetch_state, fixed_rounds, major_matches, simulate_major
 from cs2p.pickem import NEED, optimise, score
 from cs2p.playoffs import all_brackets, optimise_bracket, playoff_challenge
-from cs2p.swiss import ADV, ADV_30, ELIM_03, simulate, upcoming_round
+from cs2p.swiss import ADV, ADV_30, ELIM_03, bo5_from_bo3, simulate, upcoming_round
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
@@ -253,8 +253,16 @@ def valid_swiss_card(picks: object, field: dict[str, int]) -> bool:
     return all(isinstance(t, str) and t in field for t in teams) and len(set(teams)) == 10
 
 
-def playoff_block(major: dict, po: dict) -> dict:
-    """Bracket picks (frozen once the playoffs start) and live ✓/✗ against real results."""
+def playoff_block(major: dict, po: dict, P: pd.DataFrame | None = None) -> dict:
+    """Bracket picks (frozen once the playoffs start) and live ✓/✗ against real results.
+
+    With the matchup matrix, each slot whose teams are known gets `p_a`: Bo3, or Bo5 for the final.
+    """
+    if P is not None:
+        po = {**po, "slots": {k: {**v, "p_a": round(float(bo5_from_bo3(P.loc[v["a"], v["b"]]) if k == "R3M1"
+                                                        else P.loc[v["a"], v["b"]]), 4)}
+                              if v.get("a") in P.index and v.get("b") in P.index else v
+                              for k, v in po["slots"].items()}}
     names, seeds, winners = major["names"], major["playoff_seeds"], major["winners"]
     fixed = bool((seeds == seeds[0]).all())
     cutoff = PICK_CUTOFFS["playoffs"]
@@ -340,7 +348,7 @@ def main(n_stage: int = 20_000, n_major: int = 5_000) -> None:
         },
     }
     stages = [stage_block(s, state[s], P, per_rater, major, n_stage, provenance) for s in (1, 2, 3)]
-    playoffs = playoff_block(major, state["playoffs"])
+    playoffs = playoff_block(major, state["playoffs"], P)
     reach = reach_table(major)
     reach.to_csv(OUT / "major_odds.csv", index_label="team")
     P.to_csv(OUT / "matchups.csv")
@@ -415,7 +423,7 @@ def export(m: pd.DataFrame, P: pd.DataFrame, stages: list, playoffs: dict, reach
         "market": market_odds(),
     }
     data["movement"] = movement_base(load(WEB / "data.json"), data)
-    data["forecasts"] = update_forecast_log(stages)
+    data["forecasts"] = update_forecast_log(stages, playoffs)
     data["history"] = update_odds_history(data)
     (WEB / "data.json").write_text(json.dumps(data, separators=(",", ":")))
     from cs2p.og_image import render  # Pillow is only needed when publishing
@@ -458,8 +466,10 @@ def update_odds_history(data: dict) -> list[dict]:
     return hist
 
 
-def update_forecast_log(stages: list) -> list[dict]:
-    """Record each Swiss match's odds before it is played, then attach results.
+def update_forecast_log(stages: list, playoffs: dict | None = None) -> list[dict]:
+    """Record each match's odds before it is played, then attach results.
+
+    Playoff matches are logged with stage "P" and the bracket slot (R1M1 ... R3M1) as the round.
 
     Only forecasts logged before the result are kept, so the site's scorecard is out-of-sample.
     Round 1 uses the odds frozen with each stage's Pick'em card.
@@ -484,8 +494,15 @@ def update_forecast_log(stages: list) -> list[dict]:
             if key(e) not in have:
                 log.append(e)
                 have.add(key(e))
+    for slot, m in (playoffs or {}).get("slots", {}).items():
+        e = {"stage": "P", "round": slot, "a": m.get("a"), "b": m.get("b"), "p_a": m.get("p_a"), "made_at": now}
+        if e["p_a"] is not None and not m.get("winner") and key(e) not in have:
+            log.append(e)
+            have.add(key(e))
     path.write_text(json.dumps(log, indent=1), encoding="utf-8")
     results = {(b["stage"], m["round"], frozenset((m["a"], m["b"]))): m["winner"] for b in stages for m in (b["matches"] or [])}
+    results.update({("P", k, frozenset((m["a"], m["b"]))): m["winner"]
+                    for k, m in (playoffs or {}).get("slots", {}).items() if m.get("winner")})
     return [{**e, "winner": results.get(key(e))} for e in log]
 
 
