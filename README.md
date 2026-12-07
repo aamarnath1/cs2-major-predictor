@@ -41,15 +41,27 @@ Once a stage reaches its scheduled opener, the report scores only a card saved b
 
 [Polymarket](https://polymarket.com)'s public match prices appear next to our odds for comparison
 only; they do not feed the model. For a match that has started, the site uses the last price
-before the scheduled start. On Stage 1's first 22 priced matches the market's log-loss was 0.78
-against the model's 0.65, and blending the two made forecasts worse. Roster news in
+before the scheduled start. Across the 76 Swiss matches with a pre-match price (as of Dec 7), the
+market's log-loss was 0.662 against the model's 0.646; on Stage 1, blending the two made forecasts
+worse.
+Roster news in
 [`research/roster_flags.json`](research/roster_flags.json) is shown on team cards without
 changing odds, because adjusting for roster changes did not improve past forecasts
-(`python -m cs2p.roster_research`).
+(`python -m cs2p.roster_research --availability research/vrs_snapshot_publication.json`).
+
+### How Singapore went
+
+Match odds held up; the Pick'em cards did not. Across the 91 Swiss matches logged before play,
+the favourite won 62 (68%) and log-loss was 0.664 (a coin flip scores 0.693). The three Swiss cards
+scored 2, 4 and 2 out of 10, so none reached the 5 needed to upgrade the coin. A card picked
+purely by seed scored 4, 5 and 2, and the median published expert card scored 3 in Stage 1 and
+4.5 in Stage 2. Every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or
+3-2), and Bo1-heavy Swiss stages scramble those: before Stage 1, the model gave the two teams that actually went 3-0 a 0.7% chance
+of both doing so. Playoff forecasts are logged and scored the same way as the Swiss matches.
 
 ### What we learned
 
-The four-rater ensemble beat a tuned VRS baseline on 560 historical matches between top-rated
+The four-rater ensemble beat a tuned VRS baseline on 635 historical matches between top-rated
 teams. Elo plus Bradley–Terry came close enough that the extra raters have yet to show a clear
 benefit. In the historical Pick'em replay (raw Bo1 odds, as in production), the ensemble averaged
 4.36 correct picks across 11 stages, the same as seed picks (5 wins, 2 ties, 4 losses; 95% CI -1.0 to
@@ -83,7 +95,7 @@ on macOS or Linux. Then run these commands in order. The first Liquipedia backfi
 and can take a while. It caches pages locally. A rebuild uses the latest available source data.
 
 ```bash
-python -m pip install numpy pandas scipy scikit-learn trueskill requests pytest
+python -m pip install numpy pandas scipy scikit-learn trueskill requests pillow pytest
 git clone --depth 1 https://github.com/ValveSoftware/counter-strike_regional_standings data/raw/vrs
 python -m cs2p.ingest_vrs
 python -m cs2p.ingest_liquipedia
@@ -101,7 +113,8 @@ The main entry points are [the forecast pipeline](cs2p/run.py), [the Swiss simul
 and [the Bo1 experiment](cs2p/bo1_experiment.py). Run `python -m cs2p.bo1_experiment` after the data
 and parameters are built to compare the current Bo1 conversion with raw and calibrated odds.
 Use `--card PATH` to reproduce challenger forecasts from an archived Swiss card. The [frozen
-Singapore Round 1 forecasts](outputs/bo1_singapore_stage1.json) are ready to score after play.
+Singapore Round 1 forecasts](outputs/bo1_singapore_stage1.json) have been scored: log-loss 0.618 raw,
+0.617 calibrated and 0.637 converted over the eight matches.
 After refreshing the report, run
 `python -m cs2p.bo1_experiment --score-round1 web/data.json`. It reports progress until all eight
 opening results are present, then scores each frozen variant with log-loss and Brier score.

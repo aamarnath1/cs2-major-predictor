@@ -85,7 +85,7 @@ def render(data: dict, out: Path = WEB / "og.png") -> Path:
         if po.get("p_playoff_challenges") is not None:
             d.text((604, 520), f"{round(100 * po['p_playoff_challenges'])}% chance to pass the playoff challenge", font=font(24), fill=ACCENT)
 
-    d.text((48, 580), f"Updated {data['generated']} · aamarnath1.github.io/cs2-major-predictor", font=font(22), fill=MUTE)
+    d.text((48, 580), f"Updated {data['generated']} UTC · aamarnath1.github.io/cs2-major-predictor", font=font(22), fill=MUTE)
     img.save(out, optimize=True)
     return out
 

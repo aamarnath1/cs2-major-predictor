@@ -351,6 +351,7 @@ footer a { color: var(--ink-2); }
       <li>Each stage has 16 teams. Win 3 matches and you move on, lose 3 and you’re out.</li>
       <li>Before a stage starts you pick <b>2 teams to go 3-0</b>, <b>6 to advance with 3-1 or 3-2</b>, and <b>2 to go 0-3</b>.</li>
       <li>Get <b>5 of the 10</b> right to upgrade your coin. A 3-0 team doesn’t count in the advance slots, so the favourites go in 3-0.</li>
+      <li>The playoffs have their own card: pick the winners of the bracket.</li>
     </ol></div>
     <div class="card"><h3>Who plays when</h3><div class="timeline" id="timeline"></div></div>
   </div>
@@ -391,6 +392,7 @@ footer a { color: var(--ink-2); }
   <h2>How the model is doing this Major</h2>
   <p class="intro" id="scIntro"></p>
   <div class="compare" id="scTiles" style="margin-bottom:14px"></div>
+  <div id="scPickem"></div>
   <details class="more"><summary>Every forecast we logged before the match</summary><div class="scroll" id="scTable"></div></details>
   </section>
 
@@ -443,7 +445,7 @@ footer a { color: var(--ink-2); }
     <details class="more" id="h2h">
       <summary>Compare two teams head-to-head</summary>
       <div>
-        <p class="details-copy">Choose two teams to compare their chances over one map and a best-of-three.</p>
+        <p class="details-copy">Choose two teams to compare their chances. The ratings learn from both single maps and best-of-threes, and we found no reliable gain from treating them differently, so one number covers both.</p>
         <div class="vs"><div><select id="ta" aria-label="Team A"></select></div><div class="muted">vs</div><div><select id="tb" aria-label="Team B"></select></div></div>
         <div id="duels" aria-live="polite"></div>
       </div>
@@ -482,10 +484,10 @@ footer a { color: var(--ink-2); }
   <details class="more"><summary>Model comparison: 10 approaches tested on historical matches</summary><div id="zooBox"></div></details>
   <details class="more"><summary>Map pools: tested, didn't help</summary><div id="mapBox"></div></details>
   <details class="more"><summary>Single-map forecasting experiment</summary><div>
-    <p class="details-copy">We saved three forecasts for each Singapore Stage 1 opener before kickoff. We’ll compare their probability scores once all eight matches finish.</p>
+    <p class="details-copy">We saved three forecasts for each Singapore Stage 1 opener before kickoff. Log-loss over the eight matches (lower is better; a coin flip scores 0.693): raw series odds <b>0.618</b>, calibrated <b>0.617</b>, converted to single-map odds <b>0.637</b>. Raw odds, which the simulator uses, beat the conversion, as the earlier tests predicted. Eight matches is far too few to separate raw from calibrated.</p>
     <a href="https://github.com/aamarnath1/cs2-major-predictor/blob/78d5642/outputs/bo1_singapore_stage1.json">See the frozen Round 1 forecasts</a>
   </div></details>
-  <details class="more"><summary>What fans are talking about</summary><div class="scroll" id="crowdBox"></div></details>
+  <details class="more"><summary>What fans were talking about before the Major</summary><div class="scroll" id="crowdBox"></div></details>
 </section>
 </details>
 </section>
@@ -560,7 +562,7 @@ function init() {
   const confirmed = D.stages.filter(s => s.seeds_known && s.round1?.length);
   guide = (confirmed.find(s => s.stage === cur) || confirmed.at(-1))?.stage ?? 1;
   const sc = scored();
-  $("#updated").innerHTML = `Updated ${esc(D.generated)} · match history through ${esc(D.data_through)}${isLive() ? `<span class="livebadge"><i></i>Live</span>` : ""}${sc.length ? ` · <a href="#scorecard">our favourites have won ${sc.filter(e => e.favWon).length} of ${sc.length}</a>` : ""}`;
+  $("#updated").innerHTML = `Updated ${esc(D.generated)} UTC · match history through ${esc(D.data_through)}${isLive() ? `<span class="livebadge"><i></i>Live</span>` : ""}${sc.length ? ` · <a href="#scorecard">our favourites have won ${sc.filter(e => e.favWon).length} of ${sc.length}</a>` : ""}`;
   survSel = new Set(D.major.slice(0, 3).map(r => r.team));
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) openTo(a.getAttribute("href")); });
   document.querySelectorAll("details.xp").forEach(d => d.addEventListener("toggle", () => d.open && redraw()));
@@ -665,7 +667,7 @@ function renderRace() {
   const before = D.movement?.champion || {};
   $("#raceTitle").textContent = top.length === 1 && top[0].champion > .999 ? "Major champion"
     : `${top.length === 5 ? "Top five title favourites" : "Teams still in the hunt"} · chance to win the Major`;
-  $("#race").innerHTML = top.map(r => `<div class="row"><div class="name" title="${esc(r.team)}">${teamLabel(r.team)}${r.entry !== "Stage 1" ? `<span class="joins">joins ${esc(r.entry)}</span>` : ""}</div><div class="track" aria-hidden="true"><div class="fill" style="width:${100 * r.champion}%;background:${teamColor(r.team)}"></div></div><div class="pct num">${pct(r.champion)}${delta(r.champion, before[r.team])}</div></div>`).join("");
+  $("#race").innerHTML = top.map(r => `<div class="row"><div class="name" title="${esc(r.team)}">${teamLabel(r.team)}${r.entry !== "Stage 1" ? `<span class="joins">invited to ${esc(r.entry)}</span>` : ""}</div><div class="track" aria-hidden="true"><div class="fill" style="width:${100 * r.champion}%;background:${teamColor(r.team)}"></div></div><div class="pct num">${pct(r.champion)}${delta(r.champion, before[r.team])}</div></div>`).join("");
   const act = D.stages.find(s => s.status !== "complete")?.stage;
   $("#raceNote").innerHTML = `${act < 3 ? `The strongest teams are invited straight into Stage 3, so they don’t appear in the Stage ${act} picks. ` : ""}${moved()}`;
 }
@@ -765,7 +767,7 @@ function renderStage() {
   const sym = { hit: "✓", miss: "✗", open: "" };
   const stateText = { hit: "Correct", miss: "Wrong", open: "Still alive" };
   const chanceText = { "3-0": "to go 3-0", "3-1/3-2": "to go 3-1/3-2", "0-3": "to go 0-3" };
-  const live = s.status !== "upcoming";
+  const live = s.status !== "upcoming", done = s.status === "complete";
   const before = D.movement?.qualify?.[String(s.stage)] || {};
   const cols = SLOT_DEF.map(([slot, , cls, title, sub, key]) => {
     const ps = (s.picks[slot] || []).map(t => byT[t]).filter(Boolean);
@@ -774,8 +776,8 @@ function renderStage() {
     return `<div class="card slot ${cls}"><h3>${title}</h3><div class="sub">${sub}</div>${hint}${ps.map(t => {
       const st = live ? (s.pick_status[slot] || {})[t.team] : null;
       const rec = live && t.record ? ` <span class="muted small">(${t.record.join("-")})</span>` : "";
-      return `<div class="pick"><div class="top"><span class="team">${st && sym[st] ? `<span class="mark ${st}">${sym[st]}</span>` : ""}${teamLabel(t.team)}${rec}${st ? `<span class="state ${st}">${stateText[st]}</span>` : ""}</span><span class="chance"><b class="num">${pct(t[key])}</b>${chanceText[slot]}</span></div>
-        <div class="why">${s.seeds_known ? (live ? `${pct(t.p_qualify)} to advance now${delta(t.p_qualify, before[t.team], slot === "0-3")}.` : reason(slot, t, s, rankP[t.team], r1Of[t.team])) : (t.p_in_stage > .999 ? "Invited straight into this stage." : `${pct(t.p_in_stage)} chance to get here from Stage ${s.stage - 1}.`)}</div></div>`;
+      return `<div class="pick"><div class="top"><span class="team">${st && sym[st] ? `<span class="mark ${st}">${sym[st]}</span>` : ""}${teamLabel(t.team)}${rec}${st ? `<span class="state ${st}">${stateText[st]}</span>` : ""}</span>${done ? "" : `<span class="chance"><b class="num">${pct(t[key])}</b>${chanceText[slot]}</span>`}</div>
+        ${done ? "" : `<div class="why">${s.seeds_known ? (live ? `${pct(t.p_qualify)} to advance now${delta(t.p_qualify, before[t.team], slot === "0-3")}.` : reason(slot, t, s, rankP[t.team], r1Of[t.team])) : (t.p_in_stage > .999 ? "Invited straight into this stage." : `${pct(t.p_in_stage)} chance to get here from Stage ${s.stage - 1}.`)}</div>`}</div>`;
     }).join("")}</div>`;
   }).join("");
   const p5 = s.p_at_least_5;
@@ -787,15 +789,19 @@ function renderStage() {
     s.teams.forEach(t => { const c = t.seed <= 2 ? 0 : t.seed <= 8 ? 1 : t.seed >= 15 ? 2 : null; if (c !== null) seeds[t.team] = c; });
     seedP5 = scoreSet(s, seeds).p5;
   }
-  const compare = `<div class="compare">
+  const fin = done ? finalScores(s) : null;
+  const compare = done ? `<div class="compare">
+      <div><strong class="num">${fin.seeds}/10</strong>A card picked purely by seed</div>
+      ${fin.experts.length ? `<div><strong class="num">${fin.median}/10</strong>Median of ${fin.experts.length} published expert cards (best ${Math.max(...fin.experts)})</div>` : `<div><strong class="num">${s.expected_correct.toFixed(1)}</strong>Picks right on average in our simulations before the stage</div>`}</div>`
+    : `<div class="compare">
       <div class="ours"><strong class="num">${pct(p5)}</strong>Our card: chance of 5+ right${live ? " from here" : ""}</div>
       ${seedP5 == null ? "" : `<div><strong class="num">${pct(seedP5)}</strong>Picking purely by seed${live ? " from here" : ""}</div>`}
       <div><strong class="num">${s.expected_correct.toFixed(1)}</strong>Picks right on average, out of 10</div></div>
       ${live ? "" : `<p class="small muted" style="margin:8px 0 0">Under 50% sounds bad, but Swiss stages have lots of near coin flips. ${D.replay ? `In ${D.replay.summary["Ensemble (optimised)"].stages} past Major stages, the model’s card hit 5+ ${D.replay.summary["Ensemble (optimised)"].coins} times.` : ""}</p>`}`;
   $("#sheet").innerHTML = `<div class="sheet">${cols}</div>
-    ${live ? `<div class="card verdict"><strong class="big num">${hits}/10</strong><span class="ink2">correct so far · ${misses} wrong · ${alive} still alive</span></div>` : ""}
+    ${live ? `<div class="card verdict"><strong class="big num">${hits}/10</strong><span class="ink2">${done ? `correct · ${hits >= 5 ? "coin upgraded" : "short of the 5 needed"}` : `correct so far · ${misses} wrong · ${alive} still alive`}</span></div>` : ""}
     ${compare}
-    <div class="shareRow"><button class="btn" id="shareBtn">Download this card as an image</button><span class="small muted">Handy for Reddit or Discord.</span></div>
+    ${done ? "" : `<div class="shareRow"><button class="btn" id="shareBtn">Download this card as an image</button><span class="small muted">Handy for Reddit or Discord.</span></div>
     ${s.seeds_known && s.outcomes?.length ? `<details class="more" id="whatIf"><summary>What if…? Lock in a result and see what changes</summary><div>
       <p class="details-copy">Choose a team and a finish. We keep only the simulations where that happened and recount everything else.</p>
       <div class="whatif"><select id="wiTeam" aria-label="Team">${s.outcome_cols.map(t => `<option>${esc(t)}</option>`).join("")}</select>
@@ -808,7 +814,8 @@ function renderStage() {
     </div></details>
     <details class="more" id="pickDist"><summary>See the spread of possible scores</summary><div>
       <p class="details-copy">This card averages <strong>${s.expected_correct.toFixed(1)} correct picks</strong> across the simulations.</p>
-      <div class="plot" id="dist"></div></div></details>`;
+      <div class="plot" id="dist"></div></div></details>`}`;
+  if (done) return;
   $("#pickDist").ontoggle = ({ target }) => {
     if (target.isConnected && target.open) distBars($("#dist"), s.score_dist);
   };
@@ -869,6 +876,15 @@ function distBars(el, dist) {
     return `<rect x="${x + 2}" y="${H - h}" width="${bw - 4}" height="${h}" rx="2" fill="${i >= 5 ? css("--accent") : css("--line-2")}"><title>${i} correct: ${pct(v, 1)}</title></rect><text x="${x + bw / 2}" y="${H + 14}" text-anchor="middle">${i}</text>`;
   }).join("")}</svg><div class="small muted">How many of the 10 come true across simulations (orange = five or more)</div>`;
 }
+function finalScores(s) {  // correct picks once a stage is over: ours, a seed-order card, published expert cards
+  const rec = Object.fromEntries(s.teams.map(t => [t.team, t.record || [0, 0]]));
+  const sc = card => Object.entries(card).reduce((n, [k, ts]) => n + ts.filter(t => jsPickStatus(k, ...rec[t]) === "hit").length, 0);
+  const bySeed = { "3-0": [], "3-1/3-2": [], "0-3": [] };
+  s.teams.forEach(t => { const k = t.seed <= 2 ? "3-0" : t.seed <= 8 ? "3-1/3-2" : t.seed >= 15 ? "0-3" : null; if (k) bySeed[k].push(t.team); });
+  const experts = (D.pundits?.stages?.[String(s.stage)] || []).map(c => sc(c.picks)).sort((a, b) => a - b);
+  const m = experts.length, median = m ? (m % 2 ? experts[(m - 1) / 2] : (experts[m / 2 - 1] + experts[m / 2]) / 2) : null;
+  return { ours: sc(s.picks), seeds: sc(bySeed), experts, median };
+}
 function scoreSet(s, picks) {
   const want = s.outcome_cols.map(t => picks[t] === undefined ? -1 : picks[t]);
   let ge5 = 0, sum = 0;
@@ -911,12 +927,13 @@ function renderExperts() {
   const rows = [{ source: "Our model", url: null, picks: s.picks, us: true }, ...cards].map(c => {
     const st = Object.entries(c.picks).flatMap(([k, ts]) => ts.map(t => jsPickStatus(k, ...rec[t])));
     return { ...c, hit: st.filter(x => x === "hit").length, miss: st.filter(x => x === "miss").length, open: st.filter(x => x === "open").length, p5: scoreSet(s, toMap(c.picks)).p5 };
-  }).sort((a, b) => b.p5 - a.p5);
-  const live = s.status !== "upcoming";
-  $("#expertsIntro").innerHTML = `${cards.length} pros and media outlets published full Stage ${sNum} cards before it started. Every card is scored on the same simulations${live ? " and the real results so far" : ""}.`;
-  $("#expertsTable").innerHTML = `<tr><th>Card</th><th>${live ? "Right · wrong · alive" : "Picks"}</th><th class="r">Chance of 5+ right${live ? " now" : ""}</th></tr>` + rows.map(r =>
+  });
+  const live = s.status !== "upcoming", done = s.status === "complete";
+  rows.sort((a, b) => done ? b.hit - a.hit || b.us - a.us : b.p5 - a.p5);
+  $("#expertsIntro").innerHTML = `${cards.length} pros and media outlets published full Stage ${sNum} cards before it started. ${done ? "Here’s how every card finished." : `Every card is scored on the same simulations${live ? " and the real results so far" : ""}.`}`;
+  $("#expertsTable").innerHTML = `<tr><th>Card</th><th>${live ? "Right · wrong · alive" : "Picks"}</th>${done ? "" : `<th class="r">Chance of 5+ right${live ? " now" : ""}</th>`}</tr>` + rows.map(r =>
     `<tr class="${r.us ? "us" : ""}"><td>${r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.source)}</a>${r.via ? ` <span class="muted small">via ${esc(r.via)}</span>` : ""}` : esc(r.source)}</td>
-    <td>${live ? `<span class="score3"><span class="h">✓ ${r.hit}</span><span class="m">✗ ${r.miss}</span><span class="o">• ${r.open}</span></span>` : "10"}</td><td class="r num">${pct(r.p5)}</td></tr>`).join("");
+    <td>${live ? `<span class="score3"><span class="h">✓ ${r.hit}</span><span class="m">✗ ${r.miss}</span><span class="o">• ${r.open}</span></span>` : "10"}</td>${done ? "" : `<td class="r num">${pct(r.p5)}</td>`}</tr>`).join("");
   const ours = toMap(s.picks), count = {};
   for (const c of cards) { const m = toMap(c.picks); for (const t of s.outcome_cols) { count[t] ??= [0, 0, 0, 0]; count[t][m[t] ?? 3]++; } }
   const chip = k => `<span class="slotchip ${k === 3 || k === undefined ? "kn" : "k" + k}">${k === 3 || k === undefined ? "no pick" : label[k]}</span>`;
@@ -935,7 +952,7 @@ function renderExperts() {
 }
 function renderPlayoffs() {
   const P = D.playoffs;
-  $("#picksIntro").innerHTML = `<b>Playoffs, ${DATES[4]} at the Singapore Indoor Stadium.</b> 8 teams, single elimination, best-of-three, with a best-of-five Grand Final. The Pick'em card asks for 7 picks: 4 quarterfinals, 2 semis and the champion.`;
+  $("#picksIntro").innerHTML = `<b>Playoffs, ${DATES[4]} at the Singapore Indoor Stadium.</b> 8 teams, single elimination, best-of-three, with a best-of-five Grand Final. The Pick'em card asks for 7 picks: 4 quarter-final winners, 2 semi-final winners and the champion. To pass, get at least 2 quarter-finals, 1 semi-final and the champion right.`;
   if (!P.seeds_known) {
     $("#stageNote").innerHTML = `<div class="note">${pastCutoff(P) ? "The forecast cutoff has passed. No playoff card was saved." : "The bracket is seeded from Stage 3 results. For now, here's how deep each team is likely to go."}</div>`;
     $("#sheet").innerHTML = `<div class="card scroll"><table class="tbl"><tr><th>Team</th><th class="r">Makes playoffs</th><th class="r">Semis</th><th class="r">Final</th><th class="r">Wins it</th></tr>${D.major.slice(0, 12).map(r => `<tr><td><b>${teamLabel(r.team)}</b></td>${["playoffs", "semis", "final", "champion"].map(k => `<td class="r num">${pct(r[k])}</td>`).join("")}</tr>`).join("")}</table></div>`;
@@ -954,9 +971,9 @@ function renderPlayoffs() {
     : P.status !== "upcoming" ? "Picks are locked and marked as results come in."
     : pastCutoff(P) ? "The card is frozen. Waiting for results from the feed."
     : P.p_playoff_challenges === undefined ? `Bracket set. These 7 picks get ${P.expected_correct.toFixed(1)} right on average.`
-    : `Bracket set. The card has a ${pct(P.p_playoff_challenges)} simulated chance of clearing all three playoff challenges.`;
+    : `Bracket set. The card has a ${pct(P.p_playoff_challenges)} simulated chance of passing (2+ quarter-finals, 1+ semi-final and the champion right). On average it gets ${P.expected_correct.toFixed(1)} of 7 right.`;
   $("#stageNote").innerHTML = `<div class="note">${note}</div>`;
-  $("#sheet").innerHTML = `<div class="card bracket"><div><div class="cardTitle">Quarterfinals</div>${[0, 1, 2, 3].map(box).join("")}</div><div><div class="cardTitle">Semifinals</div>${[4, 5].map(box).join("")}</div><div><div class="cardTitle">Grand Final · Bo5</div>${box(6)}</div></div>`;
+  $("#sheet").innerHTML = `<div class="card bracket"><div><div class="cardTitle">Quarter-finals</div>${[0, 1, 2, 3].map(box).join("")}</div><div><div class="cardTitle">Semi-finals</div>${[4, 5].map(box).join("")}</div><div><div class="cardTitle">Grand Final · Bo5</div>${box(6)}</div></div>`;
 }
 
 /* ---------------- round 1 ---------------- */
@@ -1014,7 +1031,7 @@ function renderNextRound(s) {
   const recOf = t => s.teams.find(x => x.team === t)?.record || [0, 0];
   $("#nrTitle").textContent = `Stage ${s.stage} · Round ${n.round}: who plays next`;
   const played = n.matches.filter(m => m.winner).length;
-  $("#nrIntro").innerHTML = `Swiss pairings follow from the results so far (teams with the same record meet, then the tiebreaker decides who plays whom), so we know them before they’re announced. ${played ? `${played} of ${n.matches.length} already played.` : ""} Win chances use our ratings as of this update${(D.market || []).some(e => e.stage === s.stage && !e.final) ? "; the betting-market line is Polymarket’s price, shown for comparison only" : ""}.`;
+  $("#nrIntro").innerHTML = `Swiss pairings follow from the results so far (teams with the same record meet, then the tiebreaker decides who plays whom), so we work them out as soon as the previous round ends. ${played ? `${played} of ${n.matches.length} already played.` : ""} Win chances use our ratings as of this update${(D.market || []).some(e => e.stage === s.stage && !e.final) ? "; the betting-market line is Polymarket’s price, shown for comparison only" : ""}.`;
   $("#nr").innerHTML = n.matches.map(m => matchRow(m, `${recOf(m.a).join("-")} vs ${recOf(m.b).join("-")} · ${m.bo === 3 ? "best-of-three" : "single map"}${m.bo === 3 ? (recOf(m.a)[0] === 2 ? " · winner advances" : recOf(m.a)[1] === 2 ? " · loser is out" : "") : ""}`, s.stage)).join("");
 }
 function scored() {
@@ -1030,7 +1047,12 @@ function renderScorecard() {
   const n = sc.length, fav = sc.filter(e => e.favWon).length, ll = sc.reduce((a, e) => a + e.ll, 0) / n;
   const brier = sc.reduce((a, e) => a + (1 - e.pw) ** 2, 0) / n;
   const expFav = sc.reduce((a, e) => a + Math.max(e.p_a, 1 - e.p_a), 0);
-  $("#scIntro").innerHTML = `We save every match forecast before it’s played, so these numbers can’t be fixed after the fact. ${n} matches scored so far. With this few matches, expect swings: a handful of upsets moves everything.`;
+  const played = D.stages.reduce((a, st) => a + (st.matches || []).length, 0) + Object.values(D.playoffs?.slots || {}).filter(m => m.winner).length;
+  $("#scIntro").innerHTML = `We save each match forecast before it’s played, so these numbers can’t be fixed after the fact. ${n} of the ${played} matches played so far were logged in time${n < played ? " (the rest were played between two updates)" : ""}. With this few matches, expect swings: a handful of upsets moves everything.`;
+  const fins = D.stages.filter(st => st.status === "complete" && st.picks).map(st => ({ st, ...finalScores(st) }));
+  $("#scPickem").innerHTML = fins.length ? `<h3>Pick’em cards</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Our card</th><th class="r">Seed-order card</th><th class="r">Expert cards (median)</th></tr>${fins.map(f =>
+    `<tr><td>Stage ${f.st.stage}</td><td class="r num"><b>${f.ours}/10</b></td><td class="r num">${f.seeds}/10</td><td class="r num">${f.experts.length ? `${f.median}/10 <span class="muted small">(${f.experts.length} cards)</span>` : "–"}</td></tr>`).join("")}</table></div>
+    <p class="small muted">5 of 10 upgrades the coin. ${fins.filter(f => f.ours >= 5).length} of ${fins.length} of our cards got there; the seed-order card managed ${fins.filter(f => f.seeds >= 5).length}. Our match odds held up better than our cards: every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or 3-2), and Bo1-heavy Swiss stages scramble those.</p>` : "";
   $("#scTiles").innerHTML = `<div class="ours"><strong class="num">${fav}/${n}</strong>Favourites won (we expected about ${expFav.toFixed(1)})</div>
     <div><strong class="num">${ll.toFixed(3)}</strong>Our log-loss. A 50/50 guess scores 0.693; lower is better</div>
     <div><strong class="num">${brier.toFixed(3)}</strong>Brier score. A 50/50 guess scores 0.250; lower is better</div>`;
@@ -1284,7 +1306,6 @@ function renderMethod() {
     `<b>Stand-ins aren't modelled</b> (${esc(si)}). The model treats these teams at full strength. Tap a team for a what-if with a stand-in penalty.`,
     `<b>New rosters are uncertain.</b> GOSH (s1mple's team) has a short track record.`,
     `<b>No player form or map vetoes.</b> The model sees results, not who played well or why.`,
-    `<b>Stage 2 and 3 picks are previews</b> until their fields are confirmed. Everything reruns as results come in.`,
   ].map(x => `<li>${x}</li>`).join("");
   const z = D.zoo;
   $("#zooBox").parentElement.hidden = !z;
@@ -1296,7 +1317,7 @@ function renderMethod() {
   const S = D.sentiment;
   $("#crowdBox").parentElement.hidden = !S?.teams;
   if (S && S.teams) { const rows = Object.entries(S.teams).sort((a, b) => b[1].share_of_voice - a[1].share_of_voice).slice(0, 12);
-    $("#crowdBox").innerHTML = `<p class="small ink2">Share of ${(S.metadata.total_mentions || 0).toLocaleString()} team mentions in public Bluesky posts (${(S.metadata.date_range || []).join(" to ")}). Buzz follows headlines, not strength, so it isn't used in the predictions. Reddit data is pending API approval.</p>
+    $("#crowdBox").innerHTML = `<p class="small ink2">Share of ${(S.metadata.total_mentions || 0).toLocaleString()} team mentions in public Bluesky posts (${(S.metadata.date_range || []).join(" to ")}). Collected before the event. Buzz follows headlines, not strength, so it isn't used in the predictions. Reddit wasn't included (no API access).</p>
       <table class="tbl"><tr><th>Team</th><th class="r">Share of chatter</th><th class="r">Mood</th></tr>${rows.map(([t, s]) => `<tr><td>${esc(t)}</td><td class="r num">${pct(s.share_of_voice, 1)}</td><td class="r small">${s.mean_compound >= .15 ? "Positive" : s.mean_compound <= -.15 ? "Negative" : "Mixed"}</td></tr>`).join("")}</table>`; }
 }
 window.addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(redraw, 150); });
