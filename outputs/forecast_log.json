@@ -774,5 +774,37 @@
   "b": "Spirit",
   "p_a": 0.4874,
   "made_at": "2026-12-05T17:13+00:00"
+ },
+ {
+  "stage": "P",
+  "round": "R1M1",
+  "a": "FURIA",
+  "b": "Spirit",
+  "p_a": 0.4664,
+  "made_at": "2026-12-08T00:02+00:00"
+ },
+ {
+  "stage": "P",
+  "round": "R1M2",
+  "a": "The One",
+  "b": "Vitality",
+  "p_a": 0.2351,
+  "made_at": "2026-12-08T00:02+00:00"
+ },
+ {
+  "stage": "P",
+  "round": "R1M3",
+  "a": "G2",
+  "b": "Ninjas in Pyjamas",
+  "p_a": 0.5849,
+  "made_at": "2026-12-08T00:02+00:00"
+ },
+ {
+  "stage": "P",
+  "round": "R1M4",
+  "a": "Natus Vincere",
+  "b": "FUT",
+  "p_a": 0.5069,
+  "made_at": "2026-12-08T00:02+00:00"
  }
 ]
