@@ -51,6 +51,9 @@ changing odds, because adjusting for roster changes did not improve past forecas
 
 ### How Singapore went
 
+The full change and audit log, including how to verify any published forecast, is in
+[`docs/HISTORY.md`](docs/HISTORY.md).
+
 Match odds held up; the Pick'em cards did not. Across the 91 Swiss matches logged before play,
 the favourite won 62 (68%) and log-loss was 0.664 (a coin flip scores 0.693). The three Swiss cards
 scored 2, 4 and 2 out of 10, so none reached the 5 needed to upgrade the coin. A card picked
