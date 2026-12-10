@@ -743,16 +743,16 @@
   "b": "Ninjas in Pyjamas",
   "p_a": 0.575,
   "start": "2026-12-10T09:00+00:00",
-  "final": false,
+  "final": true,
   "slug": "cs2-g2-nip-2026-12-10"
  },
  {
   "stage": "P",
   "a": "FUT",
   "b": "Natus Vincere",
-  "p_a": 0.495,
-  "start": "2026-12-10T12:00+00:00",
-  "final": false,
+  "p_a": 0.485,
+  "start": "2026-12-10T12:10+00:00",
+  "final": true,
   "slug": "cs2-fut-navi-2026-12-10"
  },
  {
