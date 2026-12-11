@@ -759,7 +759,7 @@
   "stage": "P",
   "a": "The One",
   "b": "Vitality",
-  "p_a": 0.145,
+  "p_a": 0.125,
   "start": "2026-12-11T09:00+00:00",
   "final": false,
   "slug": "cs2-one6-vit-2026-12-11"
@@ -777,7 +777,7 @@
   "stage": "P",
   "a": "G2",
   "b": "Natus Vincere",
-  "p_a": 0.355,
+  "p_a": 0.365,
   "start": "2026-12-12T09:00+00:00",
   "final": false,
   "slug": "cs2-g2-navi-2026-12-12"
