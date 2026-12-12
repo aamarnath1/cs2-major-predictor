@@ -790,5 +790,23 @@
   "start": "2026-12-12T12:00+00:00",
   "final": false,
   "slug": "cs2-one6-furia-2026-12-12"
+ },
+ {
+  "stage": "P",
+  "a": "G2",
+  "b": "The One",
+  "p_a": 0.595,
+  "start": "2026-12-13T06:30+00:00",
+  "final": false,
+  "slug": "cs2-g2-one6-2026-12-13"
+ },
+ {
+  "stage": "P",
+  "a": "Natus Vincere",
+  "b": "FURIA",
+  "p_a": 0.375,
+  "start": "2026-12-13T10:00+00:00",
+  "final": false,
+  "slug": "cs2-navi-furia-2026-12-13"
  }
 ]
