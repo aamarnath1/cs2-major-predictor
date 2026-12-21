@@ -38,28 +38,108 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-11-27 | #21 | Stage 2 expert Pick'em cards. |
 | 2026-12-07 | #22 | Playoff matches logged before play and scored; bracket shows win chances. |
 | 2026-12-07 | #23 | Portfolio audit: finished stages show final scores vs seed and expert cards; model comparison re-based on the shipped ensemble; Round 1 Bo1 experiment scored; stale copy fixed; UTC timestamps. |
+| 2026-12-07 | #24 | This history and audit log. |
+| 2026-12-21 | #25 | Final write-up below; the report card reads as final and scores the playoff card; refresh schedule turned off. |
 
 ## Operations log
 
 - **Refresh schedule** (Claude desktop scheduled task `cs2-major-live-refresh`, runs only on a clean
   `main`): twice daily from Nov 24; hourly during match hours from Nov 25 (whole Swiss rounds were
-  being missed); every 5 hours in December.
+  being missed); every 5 hours in December. The last refresh ran at 2026-12-15 03:15 UTC, after the
+  Grand Final, and the task was turned off on 2026-12-21. `web/data.json` at that commit is the
+  final snapshot.
 - **Gaps:** Stage 1 Round 2 (8 matches) was played between two refreshes and was never logged.
 - **Feed error, 2026-11-29 13:13 UTC:** Liquipedia briefly listed Imperial as beating PARIVISION,
   so one refresh logged six Stage 2 Round 4 pairings that never happened. Corrected an hour later;
   those entries were never scored.
 
-## Results (Swiss stages complete)
+## Final results
 
-| Stage | Our card | Seed-order card | Expert median |
-|---|---|---|---|
-| 1 | 2/10 | 4/10 | 3/10 (9 cards) |
-| 2 | 4/10 | 5/10 | 4.5/10 (10 cards) |
-| 3 | 2/10 | 2/10 | – |
+FURIA won the Major, beating Natus Vincere in the Grand Final on Dec 13. Before the event the
+model had them fourth at 12.5% (Vitality 23.9%, Spirit 20.7%, MOUZ 17.5%). When the playoff card
+locked, FURIA were third at 15.5%, behind Vitality (31.2%) and Spirit (20.1%). Vitality then lost their
+quarter-final to The One, a match we gave them 75% to win.
 
-Match forecasts: favourite won 62 of 91 logged Swiss matches; log-loss 0.664 (coin flip 0.693).
-Against Polymarket on 76 priced matches: 0.646 vs 0.662. Round 1 Bo1 experiment: raw 0.618,
-calibrated 0.617, converted 0.637.
+### Pick'em cards
+
+| Card | Ours | Seed-order card | Expert median | Our chance of 5+ when it locked | Expected correct |
+|---|---|---|---|---|---|
+| Stage 1 | 2/10 | 4/10 | 3/10 (9 cards) | 27% | 3.65 |
+| Stage 2 | 4/10 | **5/10** | 4.5/10 (10 cards) | 20% | 3.30 |
+| Stage 3 | 2/10 | 2/10 | – | 33% | 3.89 |
+| Playoffs | 2/7 | **6/7** | – | 28% (pass) | 3.39 |
+
+None of our four cards passed. The seed-order card passed two: Stage 2, and the playoffs, where it
+simply backs the higher seed in every match. We expected about 14.2 correct picks in total and got
+10. Going by our own odds, missing all four was about a 28% outcome (0.73 × 0.80 × 0.67 × 0.72),
+so the result is unlucky but not proof that the cards were mispriced.
+
+The 3-0 slot did the most damage: 0 of 6. Five of those six teams still advanced (Liquid 3-1,
+100 Thieves 3-2, Natus Vincere 3-2, Vitality 3-1, Spirit 3-2); only The MongolZ went out. The
+teams that did go 3-0 were Ninjas in Pyjamas and FlyQuest, FUT and G2, then FURIA and FUT.
+
+### Match forecasts
+
+98 of the 106 matches were logged before play. The other 8 were Stage 1 Round 2, played between
+two refreshes.
+
+| Measure | Result |
+|---|---|
+| Favourite won | 67 of 98 (68%); our odds expected 58.1 |
+| Log-loss / Brier | 0.667 / 0.237 (a coin flip scores 0.693 / 0.250) |
+| Swiss, model favourite vs seed favourite | 62 vs 57 of 91; where the two disagreed (23 matches), the model was right 14 times |
+| Polymarket, 78 matches with a final pre-start price | ours 0.645, market 0.661; where the two disagreed on the favourite (11), we were right 8 times |
+| By stage, favourite won | Stage 1 68%, Stage 2 76%, Stage 3 61%, playoffs 71% |
+| By stage, log-loss | Stage 1 0.640, Stage 2 0.655, Stage 3 0.693, playoffs 0.693 |
+| By format, log-loss | Bo1 0.645 (52), Swiss Bo3 0.690 (39), playoffs 0.693 (7) |
+
+The report page counts 83 priced matches (0.650 vs 0.668) because it also uses prices that were
+not marked final; the 78-match figure above is the stricter one.
+
+Calibration was noisy rather than one-sided. Favourites at 50–60% won 74% of 65 matches, but at
+60–70% they won only 45% of 20. Sharpening every forecast after the fact made log-loss worse
+(×1.25 in log-odds: 0.669), so the high favourite count does not mean the model was simply too
+cautious. Blending in the market price did not help either: 75% model / 25% market scored 0.645,
+the same as the model alone.
+
+### What we learned
+
+- **The match model worked, but only below the top tier.** Overall it beat seeds and beat the
+  betting market on the matches both priced, with a small edge in line with the pre-event
+  backtest (0.649 on 635 historical matches). That edge came from Stages 1 and 2. In Stage 3 and
+  the playoffs, where the field was the top 16, log-loss was 0.693: no better than a coin flip.
+- **Good match odds did not make good Pick'em cards.** A card scores only exact finishes, so a
+  small edge per match buys very little. The historical replay had already shown the ensemble
+  tying seed picks (4.36 per stage each over 11 stages); Singapore was consistent with that.
+- **Bo3 forecasts were close to a coin flip.** Bo3 should be more predictable than Bo1, yet our
+  Bo3 log-loss (0.690) was worse than Bo1 (0.645). Part of this overlaps with the point above,
+  since the later stages had both more Bo3s and closer teams. With 39 Swiss Bo3s it may be noise,
+  but it is the clearest thing to check first.
+- **Roster news cut both ways.** Five teams played with stand-ins. FUT went 3-0 twice with one;
+  Vitality (apEX in for jL) went 3-1 in Stage 3 and then lost their quarter-final. That supports
+  leaving roster flags out of the odds until a backtest shows a gain.
+- **Operations mattered more than expected.** A fixed refresh schedule missed a whole Swiss round,
+  and one Liquipedia edit briefly logged six pairings that never happened. The frozen cards,
+  append-only forecast log and pre-cutoff checks held up throughout.
+
+### What to change for the next Major
+
+1. **Choose the card against the seed-order card, not alone.** Our search maximises the chance of
+   5+ correct. Next time, also report how often our card beats the seed-order card in the same
+   simulations, and fall back toward seed picks when the edge is small.
+2. **Rethink the 3-0 picks.** Backtest whether putting the strongest teams in the advance slots
+   and taking riskier 3-0 picks raises the pass rate across past Majors.
+3. **Find out why the edge disappears among the top teams.** Backtest past Majors split by stage
+   and by format, to separate the Bo3 conversion from how well the raters tell elite teams apart.
+   Candidates: shorter rating half-life, map-pool features for top teams, and event-level form.
+4. **Track calibration while the event runs.** Show the reliability buckets on the report card,
+   and set a rule in advance for when a recalibration may ship mid-event.
+5. **Refresh from the match schedule.** Poll shortly after each scheduled match end instead of on
+   a fixed clock, and only accept a new result once two reads agree.
+6. **Collect expert cards for every stage.** Stage 3 had none. Gather them the day before each
+   cutoff, and give the playoff card its own seed-order and expert comparison from the start.
+7. **Keep the market as a check, not an input,** unless a pre-registered test shows that blending
+   helps over a whole event.
 
 ## Repository clean-up, 2026-12-07
 
