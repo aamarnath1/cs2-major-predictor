@@ -136,3 +136,81 @@ The edge did not vanish among top teams in general; it vanished at Singapore, an
 the model's own odds give a 12% chance. No rating change is justified. The rating model stays as
 it is for the next Major, and the work moves to how cards are chosen (#30, #31), where Singapore's
 real losses were.
+
+## Round 2: pre-registration
+
+Written and committed before any round 2 numbers were computed.
+
+### Why a second round
+
+The first round has five weaknesses, so its conclusion ("bad luck, not a blind spot") is not yet
+safe:
+
+1. **It split by stage, not by matchup.** A last Swiss stage mixes the invited top teams with
+   qualifiers, so many of its matches are mismatches that are easy to call. A low log-loss there
+   says nothing about separating two elite teams.
+2. **It had no baseline.** An edge means beating a simple ranking on the same matches. Beating a
+   coin flip is not enough.
+3. **Samples were small:** 132 and 40 matches, with no check of what effect could be detected.
+4. **The 12% check is circular.** It assumes the model's odds are right.
+5. **Data gaps.** 57 of the 363 past-Major matches are missing from the rating history (Shanghai,
+   Austin and Budapest Stage 1). No result conflicts: no match is recorded with the other winner.
+
+### Data
+
+Every match in the rating history from 2025-01-01 to 2026-12-14, with walk-forward forecasts: the
+four raters as in `cs2p.zoo` (online raters use prior days only; Bradley-Terry refits at the
+start of each month), averaged in log-odds. This is the production ensemble.
+
+**Tiers**, from each team's Valve (VRS) rank at the latest snapshot before the match:
+
+- **Elite:** both teams in the top 16, the size of a Major's last Swiss stage
+- **Mixed:** exactly one team in the top 16
+- **Rest:** both teams ranked 17th or lower (only matches where both teams have a VRS rank)
+
+Top 8 and top 32 are reported as a sensitivity check.
+
+**Windows.**
+
+- **Primary:** matches from 2026-03-01, after the rating-parameter tuning window (Jul 2025–Feb
+  2026). This window is fully out of sample.
+- **Secondary:** the whole 2025–2026 period, which has more matches but overlaps the tuning.
+
+**Baseline:** VRS points turned into a win chance with one logistic scale, fitted on all
+2025-01-01 to 2026-02-28 matches with both teams ranked. Caveat: snapshot dates can be earlier
+than Valve's publication dates, which slightly favours the baseline.
+
+### Measures, per tier
+
+- log-loss of the model and of the baseline
+- **edge** = baseline log-loss minus model log-loss, with a 95% paired bootstrap interval
+- the model's expected log-loss and the calibration gap, with a 95% interval
+- the share of matches the favourite won
+
+### Decision rules
+
+- **Blind spot confirmed:** in the primary window the elite edge interval includes 0 or lies
+  below it, while the rest-tier edge interval lies above 0. The model then does not separate
+  elite teams better than the ranking does, and round 1's conclusion is withdrawn.
+- **No blind spot:** the elite edge interval lies above 0.
+- **Inconclusive:** both intervals include 0, or the elite interval is wider than ±0.02. Report
+  the detectable effect and what sample would settle it.
+- **Elite overconfidence:** the elite calibration-gap interval lies above 0.
+
+### Candidates on the elite tier
+
+These are scored on the primary window with the same walk-forward forecasts, using the round 1
+pass bar. Elite replaces "top tier" and rest replaces "early stages". There is no Singapore
+holdout term: Singapore's matches sit inside the window.
+
+| | Candidate |
+|---|---|
+| R1 | Bradley-Terry half-life 90 days |
+| R2 | Bradley-Terry half-life 60 days |
+| R3 | Elo K 36 |
+| R4 | Elo inactivity decay 365 days |
+| R5 | Elite temperature: one log-odds scale for elite matches, fitted on elite matches before 2026-03-01 |
+| R6 | Elite VRS blend: average the model and the VRS baseline in log-odds on elite matches only, weight fitted before 2026-03-01 |
+
+R6 is new. If the ranking knows something about elite teams that match results miss, blending it
+in only where the model is weak is the direct fix.
