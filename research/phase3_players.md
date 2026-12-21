@@ -89,3 +89,57 @@ At most two candidates go to the holdout. These are the last two of the three sl
 - **Coverage:** the share of matches the player model forecasts.
 - **Calibration** slope and intercept of the frozen candidates.
 - **Player-key collisions** among the players actually rated.
+
+## Development results and holdout decision
+
+These are recorded before the holdout was opened. The numbers are in `phase3_dev.json`.
+
+### Lineup coverage
+
+Lineup sources over all history rows (side A / side B):
+
+| Sources | Share of rows |
+|---|---|
+| No lineup for either side | 33% |
+| VRS roster for both | 15% |
+| Event lineup for both | 13% |
+| All other mixes | 39% |
+
+The player model covered **55%** of validation matches; the rest used production's forecast.
+
+### Tuning (2025)
+
+K tuning log-loss:
+
+| K | 8 | 12 | 16 | 24 | 32 |
+|---|---|---|---|---|---|
+| Log-loss | 0.6524 | 0.6488 | 0.6464 | 0.6437 | 0.6429 |
+
+**K = 32 is the edge of the pre-registered grid**, and log-loss was still falling. The grid cannot
+be widened after seeing results, so a larger K stays untested here. A later study must
+pre-register a wider grid.
+
+Weights chosen:
+
+- P2: w = 0.2.
+- P3: w_P1 = 0.0 and w_M2 = 0.4, so the player model gets **no weight**.
+
+### Validation (Jan–May 2026, all ranked pairs, 3,537 matches)
+
+| | Improvement | 95% cluster CI | Roster-change subgroup (1,931) | Top-32 subgroup (369) |
+|---|---|---|---|---|
+| P1 | −0.0007 | −0.0060 to +0.0045 | −0.0013 (−0.0102 to +0.0071) | −0.0023 (−0.0132 to +0.0095) |
+| P2 | **+0.0020** | +0.0008 to +0.0032 | +0.0029 (+0.0010 to +0.0047) | +0.0009 (−0.0013 to +0.0033) |
+| P3 | +0.0033 | +0.0000 to +0.0068 | +0.0029 (−0.0011 to +0.0070) | +0.0052 (−0.0047 to +0.0126) |
+
+### Deviation from the decision rules
+
+Applied mechanically, rule 2 would freeze P3 and P2. With w_P1 = 0, **P3 is exactly phase 2's
+M3** (production and M2 at 0.6 / 0.4), and M3 has already had its one holdout evaluation
+(+0.0006, not detected). Rule 3 of the methods standard allows one holdout evaluation per model,
+and that rule takes precedence over this phase's decision rules. So **P3 does not go to the
+holdout**, and its holdout result is the one already reported for M3.
+
+**Frozen for the holdout: P2 only** (K = 32, w = 0.2, α = 0.05/3). The third holdout slot stays
+unused. The P3 case was not anticipated when the rules were written; for future
+pre-registrations, a candidate identical to an already-tested model is excluded by rule.
