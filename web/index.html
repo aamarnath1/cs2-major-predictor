@@ -393,9 +393,35 @@ footer a { color: var(--ink-2); }
   <h2 id="scTitle">How the model is doing this Major</h2>
   <p class="intro" id="scIntro"></p>
   <div class="compare" id="scTiles" style="margin-bottom:14px"></div>
+  <div id="scStages"></div>
   <div id="scPickem"></div>
   <details class="more"><summary>Every forecast we logged before the match</summary><div class="scroll" id="scTable"></div></details>
   </section>
+
+<section id="learned" hidden>
+  <div class="eyebrow">Takeaways</div>
+  <h2>What we learned, and what changes next time</h2>
+  <div class="explain">
+    <div class="card"><h3>What we learned</h3><ol>
+      <li><b>The match model worked below the top tier.</b> It beat seeding and the betting market overall, but all of the edge came from Stages 1 and 2. Among the top 16, in Stage 3 and the playoffs, it was no better than a coin flip.</li>
+      <li><b>Good match odds did not make good Pick’em cards.</b> A card only scores exact finishes, so a small edge per match buys very little. Past Majors had already shown our cards tying seed picks.</li>
+      <li><b>The 3-0 slot did the most damage:</b> 0 of 6. Five of those six teams still advanced.</li>
+      <li><b>Roster news cut both ways,</b> so stand-ins stay out of the odds until a test shows they help.</li>
+      <li><b>The safeguards held.</b> Cards frozen before each lock and a match log that is never rewritten kept every number checkable, even when a refresh missed a round and a feed briefly showed fake pairings.</li>
+    </ol></div>
+    <div class="card"><h3>For the next Major</h3><ol>
+      <li>Find out why the edge vanishes among top teams <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/29">#29</a></li>
+      <li>Rethink the 3-0 picks <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/30">#30</a></li>
+      <li>Choose cards against the seed-order card, not alone <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a></li>
+      <li>Optimise each playoff challenge separately <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
+      <li>Refresh from the match schedule, not a fixed clock <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/33">#33</a></li>
+      <li>Collect expert cards for every stage <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/34">#34</a></li>
+      <li>Show calibration on the report card as results arrive <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/35">#35</a></li>
+      <li>Keep the betting market as a check, not an input <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/36">#36</a></li>
+    </ol></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">Full numbers in the <a style="color:var(--accent-text);font-weight:600" href="https://github.com/aamarnath1/cs2-major-predictor/blob/main/docs/HISTORY.md#final-results">Singapore write-up</a>. Each change, with its test and pass bar, in the <a style="color:var(--accent-text);font-weight:600" href="https://github.com/aamarnath1/cs2-major-predictor/blob/main/docs/NEXT_MAJOR.md">next-Major plan</a>.</p>
+</section>
 
 <section id="more">
   <div class="eyebrow">Go deeper</div>
@@ -558,17 +584,31 @@ function teamLabel(team) {
   return `<span class="team-logo ${brand.plate}" aria-hidden="true"><img src="team-logos/${brand.asset}.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="tl" data-team="${esc(team)}">${esc(team)}</span>`;
 }
 
+const isOver = () => !isLive() && D.stages.every(st => st.status === "complete") && D.playoffs?.status === "complete";
+// once the event is over the page reads as a report: results first, then takeaways, then the cards and tools
+function finalLayout() {
+  $(".kicker").textContent = "PGL Major Singapore · Nov 24 – Dec 13 · Final report";
+  const champ = D.major[0]?.team;
+  $(".lede").textContent = `${champ ? `${champ} won the Major. ` : ""}Before every stage we rated each team from thousands of past matches, played the tournament out 5,000 times and locked a Pick’em card. Here is how those forecasts held up.`;
+  Object.assign($(".heroJump"), { href: "#scorecard", textContent: "Read how the model did ↓" });
+  $(".links").innerHTML = `<a href="#scorecard">Report card</a><a href="#learned">Takeaways</a><a href="#picks">Pick'em</a><a href="#stageGuide">Matches</a><a href="#more">Explore</a><a href="#trust">How it works</a>`;
+  $("header.hero").after($("#scorecard"), $("#learned"));
+  $("#learned").hidden = false;
+  $("#picks .eyebrow").textContent = "Pick'em cards";
+  $("#picks h2").textContent = "The cards we locked";
+}
 function init() {
   const active = D.stages.find(s => s.status !== "complete");
   cur = active ? active.stage : 4;
   const confirmed = D.stages.filter(s => s.seeds_known && s.round1?.length);
   guide = (confirmed.find(s => s.stage === cur) || confirmed.at(-1))?.stage ?? 1;
   const sc = scored();
-  $("#updated").innerHTML = `Updated ${esc(D.generated)} UTC · match history through ${esc(D.data_through)}${isLive() ? `<span class="livebadge"><i></i>Live</span>` : ""}${sc.length ? ` · <a href="#scorecard">our favourites have won ${sc.filter(e => e.favWon).length} of ${sc.length}</a>` : ""}`;
+  $("#updated").innerHTML = `${isOver() ? "Final update" : "Updated"} ${esc(D.generated)} UTC · match history through ${esc(D.data_through)}${isLive() ? `<span class="livebadge"><i></i>Live</span>` : ""}${sc.length ? ` · <a href="#scorecard">our favourites have won ${sc.filter(e => e.favWon).length} of ${sc.length}</a>` : ""}`;
   survSel = new Set(D.major.slice(0, 3).map(r => r.team));
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (a) openTo(a.getAttribute("href")); });
   document.querySelectorAll("details.xp").forEach(d => d.addEventListener("toggle", () => d.open && redraw()));
-  renderSince(); renderRace(); renderTimeline(); renderTabs(); renderExperts(); renderScorecard();
+  if (isOver()) finalLayout(); else renderSince();
+  renderRace(); renderTimeline(); renderTabs(); renderExperts(); renderScorecard();
   $("#histBox").hidden = !(D.history?.length > 1);
   $("#histBox").addEventListener("toggle", renderHistory);
   document.addEventListener("click", e => {
@@ -1072,7 +1112,7 @@ function renderScorecard() {
   const n = sc.length, fav = sc.filter(e => e.favWon).length, ll = sc.reduce((a, e) => a + e.ll, 0) / n;
   const brier = sc.reduce((a, e) => a + (1 - e.pw) ** 2, 0) / n;
   const expFav = sc.reduce((a, e) => a + Math.max(e.p_a, 1 - e.p_a), 0);
-  const over = !isLive() && D.stages.every(st => st.status === "complete") && D.playoffs?.status === "complete";
+  const over = isOver();
   if (over) { $("#scEyebrow").textContent = "Final report card"; $("#scTitle").textContent = "How the model did at this Major"; }
   const played = D.stages.reduce((a, st) => a + (st.matches || []).length, 0) + Object.values(D.playoffs?.slots || {}).filter(m => m.winner).length;
   $("#scIntro").innerHTML = `We save each match forecast before it’s played, so these numbers can’t be fixed after the fact. ${n} of the ${played} matches ${over ? "played" : "played so far"} were logged in time${n < played ? " (the rest were played between two updates)" : ""}. ${over ? "That is still a small sample: a handful of upsets moves these numbers a lot." : "With this few matches, expect swings: a handful of upsets moves everything."}`;
@@ -1080,10 +1120,17 @@ function renderScorecard() {
   const po = D.playoffs?.status === "complete" && D.playoffs.picks ? playoffScores(D.playoffs) : null;
   $("#scPickem").innerHTML = fins.length ? `<h3>Pick’em cards</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Our card</th><th class="r">Seed-order card</th><th class="r">Expert cards (median)</th></tr>${fins.map(f =>
     `<tr><td>Stage ${f.st.stage}</td><td class="r num"><b>${f.ours}/10</b></td><td class="r num">${f.seeds}/10</td><td class="r num">${f.experts.length ? `${f.median}/10 <span class="muted small">(${f.experts.length} cards)</span>` : "–"}</td></tr>`).join("")}${po ? `<tr><td>Playoffs</td><td class="r num"><b>${po.ours}/7</b> <span class="muted small">(${po.oursCh} of 3 challenges)</span></td><td class="r num">${po.seeds}/7 <span class="muted small">(${po.seedsCh} of 3)</span></td><td class="r num">–</td></tr>` : ""}</table></div>
-    <p class="small muted">Each Swiss stage is one challenge: 5 of 10 right${po ? ". The playoffs are three: 2+ quarter-finals, 1+ semi-final and the champion" : ""}. Our cards cleared ${fins.filter(f => f.ours >= 5).length + (po?.oursCh || 0)} of ${fins.length + (po ? 3 : 0)} challenges; the seed-order card cleared ${fins.filter(f => f.seeds >= 5).length + (po?.seedsCh || 0)}. Our match odds held up better than our cards: every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or 3-2), and Bo1-heavy Swiss stages scramble those.${over ? ` The full write-up, including what we would change for the next Major, is in <a style="color:var(--accent-text);font-weight:600" href="https://github.com/aamarnath1/cs2-major-predictor/blob/main/docs/HISTORY.md#final-results">the project history</a>.` : ""}</p>` : "";
+    <p class="small muted">Each Swiss stage is one challenge: 5 of 10 right${po ? ". The playoffs are three: 2+ quarter-finals, 1+ semi-final and the champion" : ""}. Our cards cleared ${fins.filter(f => f.ours >= 5).length + (po?.oursCh || 0)} of ${fins.length + (po ? 3 : 0)} challenges; the seed-order card cleared ${fins.filter(f => f.seeds >= 5).length + (po?.seedsCh || 0)}. Our match odds held up better than our cards: every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or 3-2), so a small edge per match buys very little.</p>` : "";
   $("#scTiles").innerHTML = `<div class="ours"><strong class="num">${fav}/${n}</strong>Favourites won (we expected about ${expFav.toFixed(1)})</div>
     <div><strong class="num">${ll.toFixed(3)}</strong>Our log-loss. A 50/50 guess scores 0.693; lower is better</div>
     <div><strong class="num">${brier.toFixed(3)}</strong>Brier score. A 50/50 guess scores 0.250; lower is better</div>`;
+  // the headline finding: where the edge came from, stage by stage (a coin flip scores 0.693)
+  const groups = [...D.stages.map(st => [String(st.stage), `Stage ${st.stage}`]), ["P", "Playoffs"]]
+    .map(([k, label]) => { const g = sc.filter(e => String(e.stage) === k); return { label, n: g.length, fav: g.filter(e => e.favWon).length, ll: g.reduce((a, e) => a + e.ll, 0) / g.length }; })
+    .filter(g => g.n);
+  $("#scStages").innerHTML = groups.length > 1 ? `<h3>Match forecasts by stage</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Matches</th><th class="r">Favourite won</th><th class="r">Log-loss</th></tr>${groups.map(g =>
+    `<tr><td>${g.label}</td><td class="r num">${g.n}</td><td class="r num">${pct(g.fav / g.n)}</td><td class="r num">${g.ll >= .6925 ? `<span class="res upset">${g.ll.toFixed(3)}</span>` : `<b>${g.ll.toFixed(3)}</b>`}</td></tr>`).join("")}</table></div>
+    <p class="small muted">A 50/50 guess scores 0.693. ${over ? "The edge came from Stages 1 and 2. Among the top 16, in Stage 3 and the playoffs, the odds did no better than a coin flip." : "Lower is better."}</p>` : "";
   const both = sc.map(e => ({ ...e, pm: marketP(e.stage, e.a, e.b) })).filter(e => e.pm != null);
   if (both.length) {
     const mll = both.reduce((a, e) => a - Math.log(Math.max(e.winner === e.a ? e.pm : 1 - e.pm, 1e-6)), 0) / both.length;

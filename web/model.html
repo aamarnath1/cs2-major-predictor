@@ -327,10 +327,11 @@ function renderStatic() {
     `<b>Random seeds are fixed</b> so runs are reproducible. Monte Carlo error on headline odds is about ±0.5 percentage points.`,
   ].map(x => `<li>${x}</li>`).join("");
   $("#research").innerHTML = [
-    `<b>Event-by-event benchmark.</b> Tune using only earlier events, then compare ensemble vs Elo+BT vs tuned VRS on the same fixtures, scoring both match probabilities and the resulting Pick'em cards.`,
-    `<b>Bo1 odds by tier.</b> Raw odds beat the converted ones on S-tier Bo1s but lost on B-tier Bo1s. The Major is S-tier, so it uses raw odds. On Singapore's eight Round 1 matches, raw scored 0.618 log-loss against 0.637 for converted.`,
-    `<b>Uncertainty for roster changes.</b> Test whether shrinking odds toward 50% for stand-ins, new rosters and thin histories improves log-loss.`,
-    `<b>Calibration of the ensemble.</b> Logit averaging can be slightly over- or under-confident, so fit a temperature on the tuning window and check it on the test set.`,
+    `<b>Why the edge vanishes among top teams.</b> At Singapore, log-loss was 0.640 and 0.655 in Stages 1 and 2 but 0.693 in Stage 3 and the playoffs. Test a shorter rating half-life, map-pool features and event form on top-16 matches only. <a style="color:var(--accent)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/29">#29</a>`,
+    `<b>Better 3-0 picks.</b> Our 3-0 picks went 0 of 6, yet five of those teams advanced. Replay past Majors with the strongest teams in the advance slots instead. <a style="color:var(--accent)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/30">#30</a>`,
+    `<b>Cards that beat the seed-order card.</b> Report how often our card beats the seed card in the same simulations, and fall back toward seeds when the edge is small. <a style="color:var(--accent)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a>`,
+    `<b>Calibration during the event.</b> Sharpening Singapore's odds after the fact (×1.25 in log-odds) made log-loss worse, 0.669. Track reliability live, with a recalibration rule set in advance. <a style="color:var(--accent)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/35">#35</a>`,
+    `The full list, with each test and its pass bar, is in the <a style="color:var(--accent)" href="https://github.com/aamarnath1/cs2-major-predictor/blob/main/docs/NEXT_MAJOR.md">next-Major plan</a>.`,
   ].map(x => `<li>${x}</li>`).join("");
   $("#foot").innerHTML = `Source, tests and full methodology on <a href="https://github.com/aamarnath1/cs2-major-predictor">GitHub</a>. Data: Valve Regional Standings, Liquipedia (CC-BY-SA). Not affiliated with Valve or PGL. Generated ${esc(D.generated)}.`;
 }

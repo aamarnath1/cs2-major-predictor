@@ -43,6 +43,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-21 | #26 | Final-state link preview (champion and final scorecard), closing copy on the report and model page, result line in the README. |
 | 2026-12-21 | #27 | Full-site audit: playoff Pick'em scored as Valve's three challenges; corrected the Bo1/Bo3 split (Stage 3 was all Bo3); odds-history axis capped at 100%; team names open their card from the keyboard. |
 | 2026-12-21 | #28 | Display nits: finished stages list teams by final record; the experts panel shows each team's result instead of 0%/100% odds; team names in match results, the report-card table, the bracket picks and the chatter table open their card. |
+| 2026-12-21 | #37 | Report-first layout: once the event is over the homepage leads with the report card (now with a by-stage table) and a takeaways section; README rewritten as a front door; rebuild commands moved to `docs/REPRODUCE.md`; next-Major plan in `docs/NEXT_MAJOR.md`, tracked as issues #29–#36. |
 
 ## Operations log
 
@@ -128,6 +129,8 @@ the same as the model alone.
   append-only forecast log and pre-cutoff checks held up throughout.
 
 ### What to change for the next Major
+
+These are scoped, put in order and tracked as issues #29–#36 in [NEXT_MAJOR.md](NEXT_MAJOR.md).
 
 1. **Choose the card against the seed-order card, not alone.** Our search maximises the chance of
    5+ correct. Next time, also report how often our card beats the seed-order card in the same
