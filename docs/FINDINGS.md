@@ -14,20 +14,20 @@ each result can bear under the [research methods standard](RESEARCH_METHODS.md).
 | Needs redo | Computed before the standard. Usually the interval resampled single matches instead of whole events, so it is probably too narrow. |
 | Data issue | A defect in the inputs that limits other results. |
 
-All earlier intervals resampled single matches. Under the standard they must be recomputed with
+Phase 1 ([research/phase1_data.md](../research/phase1_data.md)) recomputed F1, F3, F4, F5 and F7 with cluster intervals. The other earlier intervals resampled single matches. Under the standard they must be recomputed with
 a cluster bootstrap before they are quoted as evidence, so most rows also carry **Needs redo**.
 
 ## Match forecasts
 
 | # | Finding | Numbers | Sample | Status |
 |---|---|---|---|---|
-| F1 | The four-rater ensemble beats the VRS baseline on top-tier matches (both teams ≥1400 VRS points) | log-loss 0.649 vs 0.673; difference 0.024 (0.009 to 0.040); winner picked 62% vs 59% | 635 matches, Mar–Dec 2026 | Measured · Needs redo |
+| F1 | The four-rater ensemble beats the VRS baseline on top-tier matches (both teams ≥1400 VRS points) | log-loss 0.649 vs 0.673; difference +0.024; cluster CI +0.008 to +0.041 | 643 matches, 50 clusters, Mar–Dec 2026 | Measured (phase 1) |
 | F2 | The four raters, Elo+BT, a logistic regression, gradient boosting and a stack all score within ±0.008 of the ensemble | every interval includes 0 | same 635 | Not detected · Needs redo |
-| F3 | Among both-top-16 pairs, the edge over VRS | +0.015 (−0.006 to +0.036) | 296, Mar–Dec 2026 | Not detected · Needs redo |
-| F4 | Among both-top-32 pairs, the edge over VRS | +0.013 (+0.001 to +0.025) | 704, Mar–Dec 2026 | Measured · Needs redo |
-| F5 | Among pairs where both teams rank 17th or lower, the edge over VRS | +0.010 (+0.004 to +0.017) | 5,641, Mar–Dec 2026 | Measured · Needs redo |
+| F3 | Among both-top-16 pairs, the edge over VRS | +0.015; cluster CI −0.004 to +0.034 | 296 matches, 30 clusters, Mar–Dec 2026 | Not detected (phase 1) |
+| F4 | Among both-top-32 pairs, the edge over VRS | +0.013; cluster CI +0.001 to +0.024 | 704 matches, 67 clusters, Mar–Dec 2026 | Measured (phase 1) |
+| F5 | Among pairs where both teams rank 17th or lower, the edge over VRS | +0.010; cluster CI +0.002 to +0.019 | 5,641 matches, 238 clusters, Mar–Dec 2026 | Measured (phase 1) |
 | F6 | Elite edge minus lower-tier edge | +0.005 (−0.017 to +0.027), post hoc | 296 / 5,641 | Not detected |
-| F7 | Calibration gap (observed minus expected log-loss), lower tier | +0.010 (+0.002 to +0.019) | 5,641 | Measured · Needs redo (rule 8 asks for slope and intercept) |
+| F7 | Calibration on lower-tier pairs | slope 0.91 (0.83 to 1.01); the earlier gap measure was +0.010 | 5,641 | Not detected (phase 1, slope test) |
 | F8 | Calibration gap, elite pairs | +0.019 (−0.015 to +0.054) | 296 | Not detected |
 | F9 | Twelve rating changes for top teams: half-lives, Elo K, decay, temperature, an elite-only VRS blend | none passed the pre-registered bar | #29 rounds 1 and 2 | Not detected |
 | F10 | Map-pool and veto offsets | map log-loss 0.66479 vs 0.66477; Bo1 0.6416 vs 0.6406 | 2,193 maps, 116 Bo1 | Not detected (no interval computed) |
@@ -63,3 +63,6 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 | D3 | `ingest_vrs.build_matches` keeps each match's roster from the **latest** VRS snapshot that lists it, up to about six months after the match | 42% of the 69,984 roster entries differ between the first and last snapshot that lists the match. For example, G2's 2024-08-03 win over NiP is stored with HeavyGod, who joined in January 2025, instead of NiKo. Affected: the Elo `roster_shrink` grid search in `cs2p.backtest`, which chose 0, and `cs2p.bo1_walkforward`. Not affected: production, which uses `roster_shrink = 0`, and F11 |
 | D4 | VRS snapshots start on 2024-08-06 and come every 2–3 weeks | Matches before August 2024 only have rosters from later snapshots |
 | D5 | Valve's per-match lineup data in the VRS repository is a sample covering Aug 2022 – Aug 2023 only | It cannot supply lineups for the 2024–26 window |
+| D6 | Lineup coverage. Rosters public before the match cover 70% of team sides; median age 16 days; they match the event lineup exactly 56% of the time. Liquipedia event lineups cover 36% of series | Limits any player model (phase 1) |
+| D7 | Maps in a Bo3 are not independent given pre-match strength: first-map coefficient +0.49 (+0.39 to +0.59) | Series odds built from map odds must model this (phase 1) |
+| D8 | Only 34% of rating-history matches link to a Liquipedia event; the rest are clustered by week | Cluster intervals may still understate dependence (phase 1) |
