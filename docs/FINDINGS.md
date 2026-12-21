@@ -31,7 +31,7 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 | F8 | Calibration gap, elite pairs | +0.019 (−0.015 to +0.054) | 296 | Not detected |
 | F9 | Twelve rating changes for top teams: half-lives, Elo K, decay, temperature, an elite-only VRS blend | none passed the pre-registered bar | #29 rounds 1 and 2 | Not detected |
 | F10 | Map-pool and veto offsets | map log-loss 0.66479 vs 0.66477; Bo1 0.6416 vs 0.6406 | 2,193 maps, 116 Bo1 | Not detected (no interval computed) |
-| F11 | Roster-change shrinkage | no gain in `cs2p.roster_research` | — | Superseded by D3: the roster data it used were misdated |
+| F11 | Roster-change shrinkage, using VRS rosters published before match day | no gain in `cs2p.roster_research` | Mar–Nov 2026 | Not detected · Needs redo. Not affected by D3: the module dates its own rosters |
 | F12 | Bo1 conversion: raw series odds against converted single-map odds on Singapore Round 1 | 0.618 vs 0.637 | 8 matches | Descriptive |
 
 ## Singapore (Nov 24 – Dec 13, 2026)
@@ -60,6 +60,6 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 |---|---|---|
 | D1 | 57 of 363 past-Major Swiss matches (Shanghai, Austin, Budapest Stage 1) are missing from the rating history | Ratings before later stages miss those results |
 | D2 | Singapore Stage 1 Round 2 (8 matches) was never logged before play | Singapore scores cover 98 of 106 matches |
-| D3 | `ingest_vrs.build_matches` keeps each match's roster from the **latest** VRS snapshot that lists it, up to about six months after the match | 42% of the 69,984 roster entries differ between the first and last snapshot that lists the match. For example, G2's 2024-08-03 win over NiP is stored with HeavyGod, who joined in January 2025, instead of NiKo. Every roster-based result so far (F11, the Elo roster shrink) used future information and must be redone |
+| D3 | `ingest_vrs.build_matches` keeps each match's roster from the **latest** VRS snapshot that lists it, up to about six months after the match | 42% of the 69,984 roster entries differ between the first and last snapshot that lists the match. For example, G2's 2024-08-03 win over NiP is stored with HeavyGod, who joined in January 2025, instead of NiKo. Affected: the Elo `roster_shrink` grid search in `cs2p.backtest`, which chose 0, and `cs2p.bo1_walkforward`. Not affected: production, which uses `roster_shrink = 0`, and F11 |
 | D4 | VRS snapshots start on 2024-08-06 and come every 2–3 weeks | Matches before August 2024 only have rosters from later snapshots |
 | D5 | Valve's per-match lineup data in the VRS repository is a sample covering Aug 2022 – Aug 2023 only | It cannot supply lineups for the 2024–26 window |
