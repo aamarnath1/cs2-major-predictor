@@ -41,6 +41,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-07 | #24 | This history and audit log. |
 | 2026-12-21 | #25 | Final write-up below; the report card reads as final and scores the playoff card; refresh schedule turned off. |
 | 2026-12-21 | #26 | Final-state link preview (champion and final scorecard), closing copy on the report and model page, result line in the README. |
+| 2026-12-21 | #27 | Full-site audit: playoff Pick'em scored as Valve's three challenges; corrected the Bo1/Bo3 split (Stage 3 was all Bo3); odds-history axis capped at 100%; team names open their card from the keyboard. |
 
 ## Operations log
 
@@ -63,17 +64,19 @@ quarter-final to The One, a match we gave them 75% to win.
 
 ### Pick'em cards
 
-| Card | Ours | Seed-order card | Expert median | Our chance of 5+ when it locked | Expected correct |
+| Card | Ours | Seed-order card | Expert median | Our pass chance when it locked | Expected correct |
 |---|---|---|---|---|---|
 | Stage 1 | 2/10 | 4/10 | 3/10 (9 cards) | 27% | 3.65 |
 | Stage 2 | 4/10 | **5/10** | 4.5/10 (10 cards) | 20% | 3.30 |
 | Stage 3 | 2/10 | 2/10 | – | 33% | 3.89 |
-| Playoffs | 2/7 | **6/7** | – | 28% (pass) | 3.39 |
+| Playoffs | 2/7 (1 of 3 challenges) | **6/7 (3 of 3)** | – | 28% (all three) | 3.39 |
 
-None of our four cards passed. The seed-order card passed two: Stage 2, and the playoffs, where it
-simply backs the higher seed in every match. We expected about 14.2 correct picks in total and got
-10. Going by our own odds, missing all four was about a 28% outcome (0.73 × 0.80 × 0.67 × 0.72),
-so the result is unlucky but not proof that the cards were mispriced.
+Valve scores six challenges here: one per Swiss stage (5 of 10 right) and three in the playoffs
+(2+ quarter-finals, 1+ semi-final, the champion). Our cards cleared one, the playoff
+quarter-finals. The seed-order card cleared four: Stage 2 and all three playoff challenges, where
+it simply backs the higher seed in every match. We expected about 14.2 correct picks in total and
+got 10. Going by our own odds, missing all three Swiss challenges was about a 39% outcome
+(0.73 × 0.80 × 0.67), so the result is unlucky but not proof that the cards were mispriced.
 
 The 3-0 slot did the most damage: 0 of 6. Five of those six teams still advanced (Liquid 3-1,
 100 Thieves 3-2, Natus Vincere 3-2, Vitality 3-1, Spirit 3-2); only The MongolZ went out. The
@@ -92,7 +95,7 @@ two refreshes.
 | Polymarket, 78 matches with a final pre-start price | ours 0.645, market 0.661; where the two disagreed on the favourite (11), we were right 8 times |
 | By stage, favourite won | Stage 1 68%, Stage 2 76%, Stage 3 61%, playoffs 71% |
 | By stage, log-loss | Stage 1 0.640, Stage 2 0.655, Stage 3 0.693, playoffs 0.693 |
-| By format, log-loss | Bo1 0.645 (52), Swiss Bo3 0.690 (39), playoffs 0.693 (7) |
+| By format, log-loss | Stages 1–2: Bo1 0.636 (32), Bo3 0.664 (26). Stage 3, all Bo3: 0.693 (33). Playoffs: 0.693 (7) |
 
 The report page counts 83 priced matches (0.650 vs 0.668) because it also uses prices that were
 not marked final; the 78-match figure above is the stricter one.
@@ -112,10 +115,10 @@ the same as the model alone.
 - **Good match odds did not make good Pick'em cards.** A card scores only exact finishes, so a
   small edge per match buys very little. The historical replay had already shown the ensemble
   tying seed picks (4.36 per stage each over 11 stages); Singapore was consistent with that.
-- **Bo3 forecasts were close to a coin flip.** Bo3 should be more predictable than Bo1, yet our
-  Bo3 log-loss (0.690) was worse than Bo1 (0.645). Part of this overlaps with the point above,
-  since the later stages had both more Bo3s and closer teams. With 39 Swiss Bo3s it may be noise,
-  but it is the clearest thing to check first.
+- **The format is not the main problem; the field is.** In Stages 1 and 2, Bo3 forecasts (0.664)
+  were a little worse than Bo1 (0.636) but still well ahead of a coin flip. Stage 3 was all Bo3
+  among the strongest teams and scored 0.693. With 26 and 33 matches this may be noise, but the
+  pattern points at telling top teams apart, not at the Bo3 conversion.
 - **Roster news cut both ways.** Five teams played with stand-ins. FUT went 3-0 twice with one;
   Vitality (apEX in for jL) went 3-1 in Stage 3 and then lost their quarter-final. That supports
   leaving roster flags out of the odds until a backtest shows a gain.
@@ -131,15 +134,18 @@ the same as the model alone.
 2. **Rethink the 3-0 picks.** Backtest whether putting the strongest teams in the advance slots
    and taking riskier 3-0 picks raises the pass rate across past Majors.
 3. **Find out why the edge disappears among the top teams.** Backtest past Majors split by stage
-   and by format, to separate the Bo3 conversion from how well the raters tell elite teams apart.
+   and by format, to confirm whether the raters tell elite teams apart worse than the rest.
    Candidates: shorter rating half-life, map-pool features for top teams, and event-level form.
 4. **Track calibration while the event runs.** Show the reliability buckets on the report card,
    and set a rule in advance for when a recalibration may ship mid-event.
-5. **Refresh from the match schedule.** Poll shortly after each scheduled match end instead of on
+5. **Optimise the playoff card per challenge.** The search maximises the chance of clearing all
+   three playoff challenges at once, but Valve scores them separately. Maximise the expected number
+   of challenges cleared instead.
+6. **Refresh from the match schedule.** Poll shortly after each scheduled match end instead of on
    a fixed clock, and only accept a new result once two reads agree.
-6. **Collect expert cards for every stage.** Stage 3 had none. Gather them the day before each
+7. **Collect expert cards for every stage.** Stage 3 had none. Gather them the day before each
    cutoff, and give the playoff card its own seed-order and expert comparison from the start.
-7. **Keep the market as a check, not an input,** unless a pre-registered test shows that blending
+8. **Keep the market as a check, not an input,** unless a pre-registered test shows that blending
    helps over a whole event.
 
 ## Repository clean-up, 2026-12-07

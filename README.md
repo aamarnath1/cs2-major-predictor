@@ -8,7 +8,7 @@ the Swiss stages and playoffs. The report lets you compare cards, follow a team'
 Swiss, and see how the forecast changed as real results arrived.
 
 **Result:** FURIA won the Major. The match model edged both seeding and the betting market (log-loss
-0.645 vs 0.661 on 78 priced matches), but none of its four Pick'em cards passed. See
+0.645 vs 0.661 on 78 priced matches), but its cards cleared just one of six Pick'em challenges. See
 [How Singapore went](#how-singapore-went) and the [final write-up](docs/HISTORY.md#final-results).
 
 ## From match history to a Pick'em card
@@ -61,8 +61,9 @@ FURIA won the Major, beating Natus Vincere in the final; the model had them four
 event at 12.5%. Match odds held up; the Pick'em cards did not. Across the 98 matches logged before
 play, the favourite won 67 (68%) and log-loss was 0.667 (a coin flip scores 0.693). The edge came
 from Stages 1 and 2; in Stage 3 and the playoffs it was no better than a coin flip. The three Swiss
-cards scored 2, 4 and 2 out of 10 and the playoff card 2 out of 7, so none passed. A card picked
-purely by seed scored 4, 5, 2 and 6, passing twice. Every Swiss pick needs an exact finish (3-0,
+cards scored 2, 4 and 2 out of 10, so none reached the 5 needed, and the playoff card got 2 of 7,
+clearing only the quarter-final challenge. A card picked purely by seed scored 4, 5, 2 and 6,
+clearing four of the six challenges. Every Swiss pick needs an exact finish (3-0,
 0-3, or advancing with exactly 3-1 or 3-2), and Bo1-heavy Swiss stages scramble those: before
 Stage 1, the model gave the two teams that actually went 3-0 a 0.7% chance of both doing so.
 The [final write-up](docs/HISTORY.md#final-results) covers the details and what to change for the
