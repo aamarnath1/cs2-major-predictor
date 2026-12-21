@@ -5,7 +5,11 @@
 How would you fill out a Pick'em card if you could play the Major thousands of times? This project
 starts with public match results, estimates how likely each team is to win a series, and plays out
 the Swiss stages and playoffs. The report lets you compare cards, follow a team's path through
-Swiss, and see how the forecast changes as real results arrive.
+Swiss, and see how the forecast changed as real results arrived.
+
+**Result:** FURIA won the Major. The match model edged both seeding and the betting market (log-loss
+0.645 vs 0.661 on 78 priced matches), but none of its four Pick'em cards passed. See
+[How Singapore went](#how-singapore-went) and the [final write-up](docs/HISTORY.md#final-results).
 
 ## From match history to a Pick'em card
 

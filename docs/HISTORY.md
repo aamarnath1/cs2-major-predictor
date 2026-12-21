@@ -40,6 +40,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-07 | #23 | Portfolio audit: finished stages show final scores vs seed and expert cards; model comparison re-based on the shipped ensemble; Round 1 Bo1 experiment scored; stale copy fixed; UTC timestamps. |
 | 2026-12-07 | #24 | This history and audit log. |
 | 2026-12-21 | #25 | Final write-up below; the report card reads as final and scores the playoff card; refresh schedule turned off. |
+| 2026-12-21 | #26 | Final-state link preview (champion and final scorecard), closing copy on the report and model page, result line in the README. |
 
 ## Operations log
 
