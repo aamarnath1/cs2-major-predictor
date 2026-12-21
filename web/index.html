@@ -551,6 +551,7 @@ function delta(now, before, invert = false) {
   return `<span class="delta ${(d > 0) !== invert ? "up" : "down"}" title="Change since the previous update">${d > 0 ? "▲" : "▼"}${Math.abs(d)}</span>`;
 }
 const moved = () => D.movement ? `Arrows show the change since ${esc(D.movement.generated)}, before the latest results.` : "";
+const tn = team => `<span class="tl" data-team="${esc(team)}">${esc(team)}</span>`;
 function teamLabel(team) {
   const brand = TEAM_BRANDING[team];
   if (!brand) return `<span class="tl" data-team="${esc(team)}">${esc(team)}</span>`;
@@ -660,7 +661,7 @@ function renderSince() {
   const line = m => {
     const loser = m.winner === m.a ? m.b : m.a, e = fc[`${m.stage}|${m.round}|${[m.a, m.b].sort().join("|")}`];
     const pw = e ? (m.winner === e.a ? e.p_a : 1 - e.p_a) : null;
-    return `<li><span class="muted small">${where(m)}</span> ${teamLabel(m.winner)} beat ${esc(loser)}${pw != null && pw < .45 ? ` <span class="res upset">${pw < .4 ? "upset" : "underdog"}, we gave them ${pct(pw)}</span>` : ""}</li>`;
+    return `<li><span class="muted small">${where(m)}</span> ${teamLabel(m.winner)} beat ${tn(loser)}${pw != null && pw < .45 ? ` <span class="res upset">${pw < .4 ? "upset" : "underdog"}, we gave them ${pct(pw)}</span>` : ""}</li>`;
   };
   const cap = innerWidth < 560 ? 4 : 6, shown = fresh.slice(-cap).reverse();
   $("#sinceTitle").textContent = title;
@@ -969,7 +970,7 @@ function renderExperts() {
     const t = byT[d.t];
     return `<div><b class="t">${teamLabel(d.t)}${t.record && live ? ` <span class="muted small">(${t.record.join("-")})</span>` : ""}</b>
       Experts: ${chip(d.top)} on ${d.c[d.top]} of ${cards.length} cards. We say ${chip(d.mine)}, and so do ${d.agree} of ${cards.length}.<br>
-      <span class="small muted">Our model${live ? " now" : ""}: ${pct(t.p_3_0)} 3-0 · ${pct(t.p_qualify)} advance · ${pct(t.p_0_3)} 0-3</span></div>`;
+      <span class="small muted">${done ? `Result: ${t.record[0] === 3 ? (t.record[1] === 0 ? "went 3-0" : "advanced") : t.record[1] === 3 && t.record[0] === 0 ? "went 0-3" : "eliminated"}.` : `Our model${live ? " now" : ""}: ${pct(t.p_3_0)} 3-0 · ${pct(t.p_qualify)} advance · ${pct(t.p_0_3)} 0-3`}</span></div>`;
   }).join("") : `<p class="details-copy">Our card matches the experts’ most common pick for every team.</p>`;
   $("#expertsNote").innerHTML = `Cards copied from the linked articles, published before the stage began. Only complete 10-team cards are included. The 5+ chance comes from our own simulations, which naturally favour the card built from them; the right/wrong count is the neutral scoreboard.`;
 }
@@ -989,7 +990,7 @@ function renderPlayoffs() {
     [winner(0), winner(1)], [winner(2), winner(3)], [winner(4), winner(5)]];
   const box = i => { const real = slots[order[i]] || {}, a = real.a || pairs[i][0], b = real.b || pairs[i][1], w = real.winner;
     const odds = p => !w && real.p_a != null && real.a === a && real.b === b ? `<span class="num muted">${pct(p)}</span>` : "";
-    return `<div class="bm"><div class="${w === a && a ? "w" : ""}"><span>${teamLabel(a || "TBD")}</span>${w === a && a ? "<span>W</span>" : odds(real.p_a)}</div><div class="${w === b && b ? "w" : ""}"><span>${teamLabel(b || "TBD")}</span>${w === b && b ? "<span>W</span>" : odds(1 - real.p_a)}</div>${pk[i] ? `<span class="pk">${st[i] ? `<span class="mark ${st[i]}">${sym[st[i]]}</span>` : ""}Our pick: <b>${esc(pk[i])}</b></span>` : ""}</div>`; };
+    return `<div class="bm"><div class="${w === a && a ? "w" : ""}"><span>${teamLabel(a || "TBD")}</span>${w === a && a ? "<span>W</span>" : odds(real.p_a)}</div><div class="${w === b && b ? "w" : ""}"><span>${teamLabel(b || "TBD")}</span>${w === b && b ? "<span>W</span>" : odds(1 - real.p_a)}</div>${pk[i] ? `<span class="pk">${st[i] ? `<span class="mark ${st[i]}">${sym[st[i]]}</span>` : ""}Our pick: <b>${tn(pk[i])}</b></span>` : ""}</div>`; };
   const note = !P.picks ? "No valid pre-cutoff card is available to score."
     : P.status === "complete" ? (sc => `Playoffs finished. Our card got ${sc.ours} of 7 right and cleared ${sc.oursCh} of the 3 challenges (2+ quarter-finals, 1+ semi-final, the champion).`)(playoffScores(P))
     : P.status !== "upcoming" ? "Picks are locked and marked as results come in."
@@ -1043,7 +1044,7 @@ function matchRow(m, fmt, stage) {
   const labels = splitLabels(m.p_a);
   const tag = pf < .55 ? `<span class="tag flip">Coin flip</span>` : pf < .6 ? `<span class="tag upset">Upset alert: ${esc(dog)}</span>` : `<span class="tag fav">Favoured: ${esc(fav)}</span>`;
   const upset = w && pf >= .55 && w !== fav;
-  const result = w ? `<div class="meta"><span class="res ${upset ? "upset" : ""}">${upset ? `${pf >= .6 ? "Upset!" : "Underdog won:"} ${esc(w)} (had a ${pct(1 - pf)} chance)` : `✓ ${esc(w)} won`}</span>${fmt ? `<span class="small muted">${fmt}</span>` : ""}</div>`
+  const result = w ? `<div class="meta"><span class="res ${upset ? "upset" : ""}">${upset ? `${pf >= .6 ? "Upset!" : "Underdog won:"} ${tn(w)} (had a ${pct(1 - pf)} chance)` : `✓ ${tn(w)} won`}</span>${fmt ? `<span class="small muted">${fmt}</span>` : ""}</div>`
     : `<div class="split" aria-hidden="true"><i style="width:${100 * m.p_a}%;background-color:${teamColor(m.a)}"></i><i class="${similarColors(m.a, m.b) ? "striped" : ""}" style="width:${100 * (1 - m.p_a)}%;background-color:${teamColor(m.b)}"></i></div>
       <div class="meta"><span class="num">${labels[0]}</span>${tag}<span class="num">${labels[1]}</span></div>${stage ? marketLine(stage, m) : ""}${fmt ? `<div class="small muted" style="text-align:center">${fmt}</div>` : ""}`;
   return `<div class="mu"><div class="names"><span>${teamLabel(m.a)}${flagMark(m.a)}</span><span>${teamLabel(m.b)}${flagMark(m.b)}</span></div>${result}</div>`;
@@ -1089,7 +1090,7 @@ function renderScorecard() {
     const oll = both.reduce((a, e) => a + e.ll, 0) / both.length;
     $("#scTiles").innerHTML += `<div><strong class="num">${mll.toFixed(3)}</strong>Betting market’s log-loss on the ${both.length} of these it priced (ours: ${oll.toFixed(3)}). ${oll < mll ? (over ? "We finished ahead" : "We’re ahead so far") : (over ? "The market finished ahead" : "The market is ahead so far")}</div>`;
   }
-  $("#scTable").innerHTML = `<table class="tbl"><tr><th>Stage · round</th><th>Match</th><th class="r">Our odds</th><th class="r">Market</th><th>Winner</th></tr>${sc.map(e => { const pm = marketP(e.stage, e.a, e.b); return `<tr><td>${e.stage === "P" ? ({ R1: "Quarter-final", R2: "Semi-final", R3: "Grand Final" }[e.round.slice(0, 2)]) : `S${e.stage} · R${e.round}`}</td><td>${esc(e.a)} vs ${esc(e.b)}</td><td class="r num">${pct(e.p_a)} / ${pct(1 - e.p_a)}</td><td class="r num">${pm == null ? "–" : split2(pm)}</td><td class="${e.favWon ? "" : "res upset"}">${esc(e.winner)}${e.favWon ? "" : " (upset)"}</td></tr>`; }).join("")}</table>`;
+  $("#scTable").innerHTML = `<table class="tbl"><tr><th>Stage · round</th><th>Match</th><th class="r">Our odds</th><th class="r">Market</th><th>Winner</th></tr>${sc.map(e => { const pm = marketP(e.stage, e.a, e.b); return `<tr><td>${e.stage === "P" ? ({ R1: "Quarter-final", R2: "Semi-final", R3: "Grand Final" }[e.round.slice(0, 2)]) : `S${e.stage} · R${e.round}`}</td><td>${tn(e.a)} vs ${tn(e.b)}</td><td class="r num">${pct(e.p_a)} / ${pct(1 - e.p_a)}</td><td class="r num">${pm == null ? "–" : split2(pm)}</td><td class="${e.favWon ? "" : "res upset"}">${esc(e.winner)}${e.favWon ? "" : " (upset)"}</td></tr>`; }).join("")}</table>`;
 }
 function renderRound1(s) {
   const fmt = s.stage === 3 ? "best-of-three" : "single map";
@@ -1103,7 +1104,7 @@ function renderRound1(s) {
     const dog = fav === m.a ? m.b : m.a;
     const tag = pf < .55 ? `<span class="tag flip">Coin flip</span>` : pf < .6 ? `<span class="tag upset">Upset alert: ${esc(dog)}</span>` : `<span class="tag fav">Favoured: ${esc(fav)}</span>`;
     const upset = w && pf >= .55 && w !== fav;
-    const result = w ? `<div class="meta"><span class="res ${upset ? "upset" : ""}">${upset ? `${pf >= .6 ? "Upset!" : "Underdog won:"} ${esc(w)} (had a ${pct(1 - pf)} chance)` : `✓ ${esc(w)} won`}</span></div>`
+    const result = w ? `<div class="meta"><span class="res ${upset ? "upset" : ""}">${upset ? `${pf >= .6 ? "Upset!" : "Underdog won:"} ${tn(w)} (had a ${pct(1 - pf)} chance)` : `✓ ${tn(w)} won`}</span></div>`
       : `<div class="split" aria-hidden="true"><i style="width:${100 * m.p_a}%;background-color:${teamColor(m.a)}"></i><i class="${similarColors(m.a, m.b) ? "striped" : ""}" style="width:${100 * (1 - m.p_a)}%;background-color:${teamColor(m.b)}"></i></div>
       <div class="meta"><span class="num">${labels[0]}</span>${tag}<span class="num">${labels[1]}</span></div>${marketLine(s.stage, m)}`;
     return `<div class="mu"><div class="names"><span>${teamLabel(m.a)}${flagMark(m.a)}</span><span>${teamLabel(m.b)}${flagMark(m.b)}</span></div>
@@ -1157,7 +1158,7 @@ function pathDiagram(s, team) {
   const heads = COLHEAD.map((h, i) => `<text class="colh" x="${52 + i * cw}" y="14" text-anchor="middle">${h.toUpperCase()}</text>`).join("");
   const width = 52 * 2 + 5 * cw, height = top + 6 * dy + 24;
   const t = s.teams.find(x => x.team === team);
-  const status = real.length > 1 ? `${esc(team)} is ${here} after ${real.length - 1} match${real.length > 2 ? "es" : ""}.` : `${esc(team)} hasn’t played yet.`;
+  const status = real.length > 1 ? `${tn(team)} is ${here} after ${real.length - 1} match${real.length > 2 ? "es" : ""}.` : `${tn(team)} hasn’t played yet.`;
   return `<p class="pathNote">${status} <b>${pct(t.p_qualify)}</b> to advance: ${pct(t.p_3_0)} to go 3-0, ${pct(t.p_0_3)} to go 0-3. Green lines are wins, red are losses, and the dark line is the real path so far.</p>
     <svg class="pathSvg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Routes through the Swiss stage for ${esc(team)}">${heads}${edges}${nodes}</svg>`;
 }
@@ -1199,11 +1200,13 @@ function renderOdds(s) {
   $("#finishLegend").innerHTML = `<div><strong>Advance</strong>${recs.slice(0, 3).map(key).join("")}</div>
     <div><strong>Eliminated</strong>${recs.slice(3).map(key).join("")}</div>`;
   const before = D.movement?.qualify?.[String(s.stage)] || {};
+  // a finished stage lists teams by final record (3-0 first, 0-3 last), not by odds that are now 0% or 100%
+  const done = s.status === "complete", recKey = t => t.record ? t.record[0] - t.record[1] : 0;
   const rows = s.teams.map(team => ({ ...team, finishes: V[cols.indexOf(team.team)] }))
-    .sort((a, b) => b.p_qualify - a.p_qualify);
+    .sort((a, b) => done ? recKey(b) - recKey(a) || b.p_qualify - a.p_qualify : b.p_qualify - a.p_qualify);
   $("#finishStage").textContent = `Stage ${s.stage}`;
   const nearHalf = rows.filter(r => r.p_qualify >= .4 && r.p_qualify <= .6).length;
-  $("#oddsIntro").innerHTML = (nearHalf
+  $("#oddsIntro").innerHTML = done ? "Stage finished. Teams are listed by final record. " + moved() : (nearHalf
     ? `${nearHalf} of ${rows.length} teams have a 40–60% chance to advance. Tap a row for the exact chance of each record. `
     : "Win three matches to advance. Lose three and you’re out. Tap a row for the exact chance of each record. ") + moved();
   $("#oddsRows").innerHTML = rows.map(r => {
@@ -1345,7 +1348,7 @@ function renderMethod() {
   $("#crowdBox").parentElement.hidden = !S?.teams;
   if (S && S.teams) { const rows = Object.entries(S.teams).sort((a, b) => b[1].share_of_voice - a[1].share_of_voice).slice(0, 12);
     $("#crowdBox").innerHTML = `<p class="small ink2">Share of ${(S.metadata.total_mentions || 0).toLocaleString()} team mentions in public Bluesky posts (${(S.metadata.date_range || []).join(" to ")}). Collected before the event. Buzz follows headlines, not strength, so it isn't used in the predictions. Reddit wasn't included (no API access).</p>
-      <table class="tbl"><tr><th>Team</th><th class="r">Share of chatter</th><th class="r">Mood</th></tr>${rows.map(([t, s]) => `<tr><td>${esc(t)}</td><td class="r num">${pct(s.share_of_voice, 1)}</td><td class="r small">${s.mean_compound >= .15 ? "Positive" : s.mean_compound <= -.15 ? "Negative" : "Mixed"}</td></tr>`).join("")}</table>`; }
+      <table class="tbl"><tr><th>Team</th><th class="r">Share of chatter</th><th class="r">Mood</th></tr>${rows.map(([t, s]) => `<tr><td>${tn(t)}</td><td class="r num">${pct(s.share_of_voice, 1)}</td><td class="r small">${s.mean_compound >= .15 ? "Positive" : s.mean_compound <= -.15 ? "Negative" : "Mixed"}</td></tr>`).join("")}</table>`; }
 }
 window.addEventListener("resize", () => { clearTimeout(window._rt); window._rt = setTimeout(redraw, 150); });
 </script>

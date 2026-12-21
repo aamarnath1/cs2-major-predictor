@@ -42,6 +42,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-21 | #25 | Final write-up below; the report card reads as final and scores the playoff card; refresh schedule turned off. |
 | 2026-12-21 | #26 | Final-state link preview (champion and final scorecard), closing copy on the report and model page, result line in the README. |
 | 2026-12-21 | #27 | Full-site audit: playoff Pick'em scored as Valve's three challenges; corrected the Bo1/Bo3 split (Stage 3 was all Bo3); odds-history axis capped at 100%; team names open their card from the keyboard. |
+| 2026-12-21 | #28 | Display nits: finished stages list teams by final record; the experts panel shows each team's result instead of 0%/100% odds; team names in match results, the report-card table, the bracket picks and the chatter table open their card. |
 
 ## Operations log
 
