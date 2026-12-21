@@ -1,0 +1,123 @@
+# Plan for the next Major
+
+What we will change before the next CS2 Major, based on the
+[Singapore results](HISTORY.md#final-results). Each item has a GitHub issue that tracks it.
+
+Singapore in one line: the match odds beat seeding and the betting market, but only in Stages 1
+and 2. Among the top 16 they were no better than a coin flip. The Pick'em cards cleared 1 of 6
+challenges, while a card picked purely by seed cleared 4.
+
+## Order of work
+
+The model research comes first because it decides what the cards look like. Operations work can
+run in parallel. Every model change must beat the current model on the historical replay
+(`python -m cs2p.replay`) and the match benchmarks (`python -m cs2p.event_benchmark`) before it
+ships. The test and its pass bar are written down before the test is run.
+
+| # | Change | Area | Must be done | Issue |
+|---|---|---|---|---|
+| 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Before the field is known | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
+| 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Before the field is known | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
+| 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Before Stage 1 locks | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
+| 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Before the playoffs lock | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
+| 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Before Stage 1 starts | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
+| 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
+| 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Before Stage 1 starts | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
+| 8 | [Keep the market as a check, not an input](#8-keep-the-market-as-a-check-not-an-input) | Policy | Before Stage 1 starts | [#36](https://github.com/aamarnath1/cs2-major-predictor/issues/36) |
+
+## 1. Explain why the edge vanishes among top teams
+
+**Evidence:** log-loss was 0.640 and 0.655 in Stages 1 and 2, but 0.693 in Stage 3 and the
+playoffs, the same as a coin flip. Format is not the explanation: Stage 1–2 Bo3s still scored
+0.664.
+
+**Work:** split the historical match backtest by the rating tier of both teams (both top 16, one
+top 16, neither) and by format. Then test the candidates on the top-16 slice only:
+
+- a shorter rating half-life (`half_life_days` in `cs2p/bt.py`, `k` and `decay_days` in `cs2p/elo.py`)
+- map-pool features for top teams (`cs2p/maps.py` already has a veto model that showed no gain overall)
+- event-level form: results earlier in the same event
+
+**Done when:** we know whether past Majors show the same top-tier drop. If one candidate lowers
+top-16 log-loss without hurting the rest, it ships. If none does, the report says plainly that the
+model cannot separate elite teams.
+
+## 2. Rethink the 3-0 picks
+
+**Evidence:** our 3-0 picks went 0 of 6, yet five of those six teams still advanced. Those picks
+would have scored in the advance slots.
+
+**Work:** in the historical replay, compare the current search with a rule that puts the
+strongest teams in the advance slots and takes higher-variance teams for 3-0. Measure the pass
+rate (5+ correct), not the average number correct.
+
+**Done when:** the replay across past Majors shows whether the rule raises the pass rate. If it
+does, add it to the search in `cs2p/pickem.py`.
+
+## 3. Choose cards against the seed-order card
+
+**Evidence:** the seed-order card cleared 4 challenges to our 1. The historical replay had already
+shown the ensemble tying seed picks (4.36 correct per stage each).
+
+**Work:** in the same simulations, report how often our card beats the seed-order card and by
+how much. If the edge is below a threshold set in advance, move the card toward seed picks.
+Both numbers appear on the report next to the card.
+
+**Done when:** `cs2p/pickem.py` returns the head-to-head win rate against the seed card, the card
+falls back toward seeds when that rate is too low, and the report shows both numbers.
+
+## 4. Optimise each playoff challenge separately
+
+**Evidence:** Valve scores the playoffs as three separate challenges (2+ quarter-finals right,
+1+ semi-final, the champion). The search in `cs2p/playoffs.py` (`optimise_bracket`,
+`playoff_challenge`) maximises the chance of clearing all three at once.
+
+**Work:** change the objective to the expected number of challenges cleared, and replace
+`p_playoff_challenges` in `web/data.json` with the chance of clearing each one.
+
+**Done when:** the playoff card is chosen per challenge, and the report and the link preview
+(`cs2p/og_image.py`) show the three chances.
+
+## 5. Refresh from the match schedule
+
+**Evidence:** the fixed refresh clock missed all of Stage 1 Round 2 (8 matches never logged).
+One Liquipedia edit briefly logged six pairings that never happened.
+
+**Work:** read the scheduled match times and poll shortly after each expected match end.
+Accept a new result only once two reads, a few minutes apart, agree. Main code: `cs2p/live.py`
+(`fetch_state`) and the scheduled task that runs `python -m cs2p.run`.
+
+**Done when:** a dry run over the Singapore schedule logs every match before the next round
+starts, and a test shows that a single conflicting read is held back.
+
+## 6. Collect expert cards for every stage
+
+**Evidence:** Stage 3 had no expert cards to compare against, and the playoff card had no seed or
+expert comparison until the event ended.
+
+**Work:** gather published cards into `research/pundits.json` the day before each cutoff. Give the
+playoff card the same seed-order and expert comparison as the Swiss stages from the start.
+
+**Done when:** every stage, the playoffs included, shows the expert comparison before it locks.
+
+## 7. Track calibration during the event
+
+**Evidence:** favourites at 50–60% won 74% of 65 matches, while those at 60–70% won only 45%
+of 20. We only saw this after the event.
+
+**Work:** add reliability buckets to the live report card, built from `outputs/forecast_log.json`.
+Write down before the event when a mid-event recalibration may ship. For example: at least 40
+matches, and the change must also improve the pre-event backtest.
+
+**Done when:** the report card shows calibration as results arrive, and the recalibration rule is
+in this file before Stage 1.
+
+## 8. Keep the market as a check, not an input
+
+**Evidence:** over 78 matches with a final pre-match price, the market scored 0.661 to our 0.645.
+A 75/25 blend scored 0.645, no better than the model alone.
+
+**Work:** keep showing Polymarket prices beside our odds (`cs2p/market.py`). Blending is
+reconsidered only through a test registered before the event and scored over the whole event.
+
+**Done when:** no change to the model; the policy is stated on the model page.
