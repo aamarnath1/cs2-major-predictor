@@ -35,6 +35,7 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 | F12 | Bo1 conversion: raw series odds against converted single-map odds on Singapore Round 1 | 0.618 vs 0.637 | 8 matches | Descriptive |
 | F13 | Map-level Elo with round margins, blended with production (M3, frozen after validation) | holdout improvement +0.0006; 98.33% cluster CI −0.0026 to +0.0039. Validation: +0.0033 (+0.0000 to +0.0068). Map Elo alone, M1 and M2: −0.008 and −0.006 in validation | 3,992 holdout matches, 160 clusters, Jun–Dec 2026 | Not detected (phase 2) |
 | F14 | Production calibration slope on all ranked pairs | Jan–May 2026: 0.84 (0.74 to 0.95). Jun–Dec 2026: 0.95 (0.84 to 1.06) | 3,537 / 3,992 | Measured in Jan–May (too extreme); not detected in Jun–Dec (phase 2) |
+| F15 | Player Elo (team = mean of the five listed players, forecast-time lineups) blended with production (P2, frozen after validation) | holdout improvement +0.0002; 98.33% cluster CI −0.0009 to +0.0012. Validation: +0.0020 (+0.0008 to +0.0032). Player Elo alone: −0.0007 in validation | 3,992 holdout matches, 160 clusters, Jun–Dec 2026; 58% covered by the player model | Not detected (phase 3); gains above 0.0012 excluded |
 
 ## Singapore (Nov 24 – Dec 13, 2026)
 

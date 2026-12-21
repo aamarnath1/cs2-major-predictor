@@ -143,3 +143,52 @@ holdout**, and its holdout result is the one already reported for M3.
 **Frozen for the holdout: P2 only** (K = 32, w = 0.2, α = 0.05/3). The third holdout slot stays
 unused. The P3 case was not anticipated when the rules were written; for future
 pre-registrations, a candidate identical to an already-tested model is excluded by rule.
+
+## Holdout results
+
+Scored once with `python -m cs2p.player_model holdout`, after commit 3c5af2c froze P2. The numbers
+are in `phase3_holdout.json`. A leakage spot check passed beforehand: when every result from June
+2026 on was reversed, none of the 32,873 earlier forecasts changed.
+
+Sealed holdout, Jun 1 – Dec 14, 2026. Improvement = production log-loss minus candidate log-loss.
+
+| P2 (player Elo K = 32, w = 0.2) | Matches (clusters) | Production | P2 | Improvement | 98.33% cluster CI |
+|---|---|---|---|---|---|
+| All ranked pairs | 3,992 (160) | 0.6368 | 0.6367 | +0.0002 | −0.0009 to +0.0012 |
+| Roster-change subgroup | 2,194 (149) | 0.6316 | 0.6312 | +0.0004 | −0.0014 to +0.0020 |
+| Top-32 subgroup | 462 (43) | 0.6451 | 0.6447 | +0.0004 | −0.0018 to +0.0029 |
+
+The player model covered 58% of holdout matches.
+
+**Decision: rule 2b, not detected in the holdout.** The interval is narrow: at this confidence
+level it excludes improvements larger than 0.0012 log-loss for this model.
+
+As in phase 2, the validation estimate (+0.0020) was larger than the holdout estimate (+0.0002).
+
+### Secondary measures (descriptive)
+
+- **P2 calibration slope:** 0.88 (0.77 to 0.99) in validation; 0.97 (0.87 to 1.10) in the holdout.
+- **Player keys:** 3,668 rated. 239 of them (7%) correspond to more than one Liquipedia player page,
+  so some ratings merge different players who share a nickname.
+
+## Outcome of the map and player plan
+
+| Phase | Candidate sent to the holdout | Holdout improvement (98.33% CI) | Result |
+|---|---|---|---|
+| 2 | M3: map Elo with round margin, blended | +0.0006 (−0.0026 to +0.0039) | Not detected |
+| 3 | P2: player Elo, blended | +0.0002 (−0.0009 to +0.0012) | Not detected |
+
+Neither map-level nor player-level evidence, as built here, improved series forecasts by a
+detectable amount on the sealed holdout. The production ensemble stays as it is. Two of three
+holdout slots were used. The holdout's results are now known for all of these model families, so
+any further work on them needs a new holdout, which means the next Major and later matches.
+
+### Limits of these tests
+
+- Lineups were known for only part of the matches: the player model covered 55–58%.
+- Player keys merge some players who share a nickname (7% of rated players).
+- K = 32 was the edge of the pre-registered grid.
+- No individual player performance statistics were used; only which five players took part.
+
+Each of these is a design choice for a future pre-registered study, not an explanation of the
+result.

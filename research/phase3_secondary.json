@@ -1,0 +1,30 @@
+{
+  "calibration_P2_validation": {
+    "intercept": -0.029306393429987487,
+    "intercept_ci": [
+      -0.10651690995696472,
+      0.05796887339172278
+    ],
+    "slope": 0.8755237334208845,
+    "slope_ci": [
+      0.7741309666966573,
+      0.9904708203338962
+    ],
+    "resamples": 2000
+  },
+  "calibration_P2_holdout": {
+    "intercept": 0.03485009307759927,
+    "intercept_ci": [
+      -0.03329601004748588,
+      0.09894094815297576
+    ],
+    "slope": 0.9722913702501322,
+    "slope_ci": [
+      0.8649526984741638,
+      1.096921771481988
+    ],
+    "resamples": 2000
+  },
+  "rated_players": 3668,
+  "rated_players_with_several_liquipedia_pages": 239
+}

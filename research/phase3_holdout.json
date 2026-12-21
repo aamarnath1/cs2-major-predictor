@@ -1,0 +1,47 @@
+{
+  "P2": {
+    "matches": 3992,
+    "clusters": 160,
+    "production_logloss": 0.6368477149047214,
+    "candidate_logloss": 0.6366868193494994,
+    "improvement": 0.00016089555522188007,
+    "ci": [
+      -0.0008535257316824689,
+      0.0012037983865802952
+    ],
+    "ci_level": 0.9833333333333333,
+    "coverage": 0.5824148296593187,
+    "roster_change_subgroup": {
+      "matches": 2194,
+      "clusters": 149,
+      "production_logloss": 0.6315780153812687,
+      "candidate_logloss": 0.6312223316918899,
+      "improvement": 0.0003556836893788239,
+      "ci": [
+        -0.0014425054670249495,
+        0.002013126815585762
+      ],
+      "ci_level": 0.9833333333333333
+    },
+    "top32_subgroup": {
+      "matches": 462,
+      "clusters": 43,
+      "production_logloss": 0.645133204485012,
+      "candidate_logloss": 0.6447301782108639,
+      "improvement": 0.00040302627414812126,
+      "ci": [
+        -0.001824876020818818,
+        0.002930393247178027
+      ],
+      "ci_level": 0.9833333333333333
+    },
+    "frozen": {
+      "candidate": "P2",
+      "k": 32,
+      "w": 0.2,
+      "alpha": 0.016666666666666666
+    },
+    "passes": false,
+    "decision": "Rule 2b: not detected in the holdout."
+  }
+}
