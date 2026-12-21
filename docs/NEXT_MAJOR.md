@@ -47,7 +47,7 @@ pre-registered rounds. Round 1 split past Majors by stage and was superseded, be
 mismatches with elite matchups and had no baseline. Round 2 split every 2025–26 match by both teams'
 Valve rank and scored the model against the ranking out of sample. Among top-16 pairs the model's
 edge is +0.015 log-loss (−0.006 to +0.036): about the same as elsewhere, but not provably above 0
-with about 370 such matches a year. At Singapore the ranking did just as badly on elite matches.
+with about 370 such matches a year. On Singapore's Stage 3 and playoffs the ranking scored 0.696 to the model's 0.694.
 None of twelve rating changes passed. No rating change for the next Major. The ways to learn more
 are map-level scoring (more elite evidence per match) and player-level data, both larger projects.
 

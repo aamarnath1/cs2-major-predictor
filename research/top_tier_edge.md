@@ -107,7 +107,8 @@ Each of the four raters alone tells the same story: on past top-tier stages they
 ### How unusual was Singapore? (post hoc)
 
 This check was not pre-registered. If the model's odds were exactly right, how often would 40
-matches score at least as badly as 0.697? **12% of the time.** That is unlucky, but not rare. Over
+matches score at least as badly as 0.697? **12% of the time.** This assumes the model's odds are
+right, so it is a consistency check only (methods standard, rule 1). Over
 the eleven past stages, one stage was far less likely: Austin Stage 2 (0.771, a 0.4% chance), which
 was an early stage. A single bad stage is not evidence of a tier problem.
 
@@ -262,8 +263,8 @@ The same split, for the matches played during the Major (top-16 tiers):
 
 The Valve ranking did no better on Singapore's elite matches: its favourite won fewer than half of
 them. On exactly Singapore's Stage 3 and playoff matches (40), the model scored 0.694 and the
-ranking 0.696; the model's favourite won 63% of them and the ranking's 50%. This answers the round 1 weakness that the 12% check was circular. An independent ranking
-failed on the same matches, so the drop was not specific to our model.
+ranking 0.696; the model's favourite won 63% of them and the ranking's 50%. This is a
+descriptive comparison on 40 matches; it does not establish why either scored near a coin flip.
 
 ### Candidates
 
@@ -283,17 +284,16 @@ odds; after March, sharper odds hurt. The elite tier is too small and too change
 
 ## Conclusion (rounds 1 and 2)
 
-1. **No evidence of an elite blind spot, and no proof against one.** Out of sample, the model
-   beats the Valve ranking among top-16 pairs by about as much as it does elsewhere (+0.015 against
-   +0.010). With about 370 such matches a year, the data cannot show that edge is above 0. That
-   would take about seven years of matches at the current rate.
-2. **Singapore's top-tier drop was not specific to our model.** The Valve ranking did just as
-   badly on the same elite matches.
-3. **None of twelve rating changes helped.** Six were tested in each round: shorter memory, faster
-   Elo, inactivity decay, temperature, and a VRS blend. Every one landed within noise of
-   production or worse.
-4. **What would change this:** more elite evidence per match, not more tuning. Scoring each map
-   rather than each series roughly doubles the elite sample. Player-level information (rosters,
-   form) is a source that neither the current raters nor the Valve ranking use. Both
-   are larger projects. Until one of them shows a gain, the ratings stay as they are, and the
-   Pick'em work (#30, #31) is where Singapore's losses can be recovered.
+Revised on 2026-12-21 to follow the [research methods standard](../docs/RESEARCH_METHODS.md),
+which bans explanations the data did not test. The numbers are unchanged. The intervals resample
+single matches, so under the standard they are provisional until they are recomputed with a
+cluster bootstrap ([findings register](../docs/FINDINGS.md), F3–F9).
+
+1. **Elite pairs:** out of sample, the model's log-loss edge over the VRS baseline among top-16
+   pairs was +0.015 (−0.006 to +0.036, 296 matches). Among lower-tier pairs it was +0.010
+   (+0.004 to +0.017, 5,641 matches). The difference between the two, +0.005 (−0.017 to +0.027,
+   post hoc), was not detected. An interval of ±0.007 on the elite edge would need about 2,700
+   elite matches; there are about 370 a year.
+2. **Singapore Stage 3 and playoffs:** model 0.694, VRS 0.696, coin flip 0.693 (40 matches).
+3. **Rating changes:** none of the twelve candidates met the pre-registered bar.
+4. **Next:** map-level and player-level evidence ([plan](map_player_plan.md)).
