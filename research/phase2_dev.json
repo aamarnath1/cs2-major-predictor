@@ -1,0 +1,161 @@
+{
+  "tuning": {
+    "M1": {
+      "grid": {
+        "8": {
+          "tune_logloss": 0.6460987827048823,
+          "delta": 0.3445846535553273
+        },
+        "12": {
+          "tune_logloss": 0.6418345681671982,
+          "delta": 0.32616708275738193
+        },
+        "16": {
+          "tune_logloss": 0.6412373249101401,
+          "delta": 0.3121608919346613
+        },
+        "24": {
+          "tune_logloss": 0.6458645005629761,
+          "delta": 0.29245852672735584
+        },
+        "32": {
+          "tune_logloss": 0.6545066266523342,
+          "delta": 0.2794946222737812
+        }
+      },
+      "chosen_k": 16,
+      "delta": 0.3121608919346613
+    },
+    "M2": {
+      "grid": {
+        "8": {
+          "tune_logloss": 0.6448455414243955,
+          "delta": 0.34206903330765337
+        },
+        "12": {
+          "tune_logloss": 0.6402264812634294,
+          "delta": 0.3224125283422463
+        },
+        "16": {
+          "tune_logloss": 0.6391600320180066,
+          "delta": 0.30720242200528763
+        },
+        "24": {
+          "tune_logloss": 0.642697878383557,
+          "delta": 0.2852690324780489
+        },
+        "32": {
+          "tune_logloss": 0.6501827999589521,
+          "delta": 0.27031184611909814
+        }
+      },
+      "chosen_k": 16,
+      "delta": 0.30720242200528763
+    },
+    "M3": {
+      "chosen_w": 0.4,
+      "grid": {
+        "0.0": 0.631742320807538,
+        "0.1": 0.6300727918725357,
+        "0.2": 0.6289229760276256,
+        "0.3": 0.6283010829900862,
+        "0.4": 0.6282142631302312,
+        "0.5": 0.6286684652682609,
+        "0.6": 0.6296682884528949,
+        "0.7": 0.631216828378752,
+        "0.8": 0.6333155232872615,
+        "0.9": 0.6359640128205315,
+        "1.0": 0.6391600320180066
+      }
+    }
+  },
+  "validation": {
+    "M1": {
+      "matches": 3537,
+      "clusters": 131,
+      "production_logloss": 0.6376499286145152,
+      "candidate_logloss": 0.646008100573756,
+      "improvement": -0.00835817195924092,
+      "ci": [
+        -0.016498799718251595,
+        0.000368102179095023
+      ],
+      "ci_level": 0.95,
+      "coverage": 0.7568560927339554,
+      "top32_subgroup": {
+        "matches": 369,
+        "clusters": 37,
+        "production_logloss": 0.6429210401348447,
+        "candidate_logloss": 0.6491776997819354,
+        "improvement": -0.006256659647090669,
+        "ci": [
+          -0.03284909728455469,
+          0.014459535923151315
+        ],
+        "ci_level": 0.95
+      }
+    },
+    "M2": {
+      "matches": 3537,
+      "clusters": 131,
+      "production_logloss": 0.6376499286145152,
+      "candidate_logloss": 0.6438738113832323,
+      "improvement": -0.006223882768717226,
+      "ci": [
+        -0.014350864403629376,
+        0.0024628808958851276
+      ],
+      "ci_level": 0.95,
+      "coverage": 0.7568560927339554,
+      "top32_subgroup": {
+        "matches": 369,
+        "clusters": 37,
+        "production_logloss": 0.6429210401348447,
+        "candidate_logloss": 0.6417351599069016,
+        "improvement": 0.0011858802279433498,
+        "ci": [
+          -0.024798802476037895,
+          0.02060566079829341
+        ],
+        "ci_level": 0.95
+      }
+    },
+    "M3": {
+      "matches": 3537,
+      "clusters": 131,
+      "production_logloss": 0.6376499286145152,
+      "candidate_logloss": 0.6343950218883411,
+      "improvement": 0.0032549067261740607,
+      "ci": [
+        1.290017012717894e-05,
+        0.006828306194569913
+      ],
+      "ci_level": 0.95,
+      "coverage": 0.7568560927339554,
+      "top32_subgroup": {
+        "matches": 369,
+        "clusters": 37,
+        "production_logloss": 0.6429210401348447,
+        "candidate_logloss": 0.6377502051512036,
+        "improvement": 0.005170834983641152,
+        "ci": [
+          -0.004718528749988711,
+          0.012630624012150145
+        ],
+        "ci_level": 0.95
+      }
+    }
+  },
+  "validation_format_check": {
+    "linked_matches": 1755,
+    "share_bo1": 0.041595441595441596
+  },
+  "decision": "Rule 2: M3 has the largest validation improvement and is frozen for the holdout.",
+  "candidates_tried_in_development": 3,
+  "inputs_sha256": {
+    "matches.csv": "192205e8c77baa5b2c7362a9dd2fa0849835ea3a3573d0eade690d1fbad69927",
+    "matches_liquipedia.csv": "703628ce148a4c0627a42696d111457567bd8bcb57b2c0e004f1710e815733cf",
+    "liquipedia_team_map.csv": "2d8fcf29bcbb4c59c9e6be599871184c7d3d83edd2847400b89c33cc5e383bf3",
+    "vrs_points.csv": "3615a6c024ced9558bae37335df4cce724c8899f5c05997117189ef26517ce70"
+  }
+}
