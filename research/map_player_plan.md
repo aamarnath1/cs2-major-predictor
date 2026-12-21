@@ -41,9 +41,11 @@ player performed individually.
   new map and player models have not been.
 - **Prospective test:** the next Major, with forecasts logged before each match.
 
-**Primary endpoint for every phase:** series log-loss on matches where both teams are VRS top 32
-(the Major field size), against the production ensemble, with a paired cluster bootstrap by event.
-Phase 1 measures how large an effect this endpoint can detect before any model is built.
+**Primary endpoint for every phase** (revised 2026-12-21, before any phase 2 number was computed):
+series log-loss on all VRS-ranked pairs, against the production ensemble, with a paired cluster
+bootstrap. Development runs 2025-01-01 to 2026-05-31; the sealed holdout is 2026-06-01 to
+2026-12-14. The original choice, top-32 pairs with a Sep–Dec holdout, could only detect effects of
+0.016 log-loss ([phase 1](phase1_data.md)), so top-32 pairs are now a reported subgroup.
 
 ## Phase 1: data foundation (descriptive, no model claims)
 
