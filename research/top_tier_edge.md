@@ -130,7 +130,7 @@ shorter-memory candidates (C2, C3, C5) help a little on Singapore and hurt on th
 which looks like fitting one event's noise. C6 sharpens top-tier odds, because past top-tier stages
 went well, and that made Singapore worse.
 
-### Conclusion
+### Round 1 conclusion (superseded by round 2)
 
 The edge did not vanish among top teams in general; it vanished at Singapore, and by an amount
 the model's own odds give a 12% chance. No rating change is justified. The rating model stays as
@@ -214,3 +214,86 @@ holdout term: Singapore's matches sit inside the window.
 
 R6 is new. If the ranking knows something about elite teams that match results miss, blending it
 in only where the model is weak is the direct fix.
+
+## Round 2: results
+
+Run with `python -m cs2p.tier_split`; the numbers are in [`tier_split.json`](tier_split.json).
+13,221 matches had both teams ranked by Valve. Edge = VRS baseline log-loss minus model log-loss;
+positive means the model is better.
+
+### Primary window (from 2026-03-01, out of sample), top-16 tiers
+
+| Tier | Matches | Model | VRS baseline | Edge (95% CI) | Calibration gap (95% CI) | Favourite won: model / VRS |
+|---|---|---|---|---|---|---|
+| Elite (both top 16) | 296 | 0.665 | 0.681 | +0.015 (−0.006 to +0.036) | +0.019 (−0.015 to +0.054) | 60% / 56% |
+| Mixed | 489 | 0.597 | 0.613 | +0.016 (−0.000 to +0.033) | −0.019 (−0.048 to +0.012) | 70% / 68% |
+| Rest (both 17th or lower) | 5,641 | 0.636 | 0.647 | +0.010 (+0.004 to +0.017) | +0.010 (+0.002 to +0.019) | 63% / 62% |
+
+Sensitivity: among top-8 pairs (88 matches) the edge is +0.009 (−0.038 to +0.055). Among top-32
+pairs (704 matches) it is +0.013 (+0.001 to +0.025), clearly above 0. Over the whole 2025–26 period
+the top-16 elite edge is +0.014 (−0.001 to +0.029) on 727 matches.
+
+### Reading it against the rules
+
+The pre-registered rules conflict here, and that has to be said plainly. By the letter of the
+first rule the blind spot is *confirmed*: the elite edge interval includes 0 while the rest-tier
+interval lies above 0. But the third rule's width condition also holds: the elite interval is
+±0.021, wider than ±0.02, which makes the result *inconclusive*. The rules did not say which wins.
+
+The numbers favour "inconclusive". The elite edge (+0.015) is, if anything, larger than the rest
+edge (+0.010). Post hoc (not pre-registered), the difference is +0.005 (−0.017 to +0.027), so
+there is no sign that the model is weaker against the ranking among top teams. The interval
+includes 0 only because there are few elite matches. Pinning the elite edge to ±0.007 would take
+about 2,700 elite matches; there are about 370 a year.
+
+- **Elite overconfidence:** not found. The calibration-gap interval includes 0.
+- **Unplanned finding:** the model is slightly overconfident in the *rest* tier (gap +0.010,
+  interval above 0). That matters little for Majors, but it belongs in calibration tracking (#35).
+
+### What happened at Singapore
+
+The same split, for the matches played during the Major (top-16 tiers):
+
+| Tier | Matches | Model | VRS baseline | Favourite won: model / VRS |
+|---|---|---|---|---|
+| Elite | 46 | 0.713 | 0.715 | 59% / 48% |
+| Mixed | 26 | 0.622 | 0.576 | 85% / 88% |
+| Rest | 165 | 0.586 | 0.610 | 68% / 68% |
+
+The Valve ranking did no better on Singapore's elite matches: its favourite won fewer than half of
+them. On exactly Singapore's Stage 3 and playoff matches (40), the model scored 0.694 and the
+ranking 0.696; the model's favourite won 63% of them and the ranking's 50%. This answers the round 1 weakness that the 12% check was circular. An independent ranking
+failed on the same matches, so the drop was not specific to our model.
+
+### Candidates
+
+None passed. Differences are candidate minus production on the primary window; negative is better.
+
+| | Candidate | Elite (95% CI) | Rest | Passes |
+|---|---|---|---|---|
+| R1 | BT half-life 90 days | +0.0003 (−0.0025 to +0.0030) | +0.0001 | No |
+| R2 | BT half-life 60 days | +0.0001 (−0.0046 to +0.0049) | +0.0003 | No |
+| R3 | Elo K 36 | −0.0005 (−0.0022 to +0.0011) | −0.0010 | No |
+| R4 | Elo decay 365 days | −0.0017 (−0.0057 to +0.0022) | −0.0005 | No |
+| R5 | Elite temperature (slope 1.23, fitted before March) | +0.0063 (−0.0015 to +0.0144) | 0 | No |
+| R6 | Elite VRS blend (weight 0.24, fitted before March) | +0.0006 (−0.0046 to +0.0055) | 0 | No |
+
+R5 is worth noting. Before March, elite favourites won often enough that the fit wanted sharper
+odds; after March, sharper odds hurt. The elite tier is too small and too changeable to tune on.
+
+## Conclusion (rounds 1 and 2)
+
+1. **No evidence of an elite blind spot, and no proof against one.** Out of sample, the model
+   beats the Valve ranking among top-16 pairs by about as much as it does elsewhere (+0.015 against
+   +0.010). With about 370 such matches a year, the data cannot show that edge is above 0. That
+   would take about seven years of matches at the current rate.
+2. **Singapore's top-tier drop was not specific to our model.** The Valve ranking did just as
+   badly on the same elite matches.
+3. **None of twelve rating changes helped.** Six were tested in each round: shorter memory, faster
+   Elo, inactivity decay, temperature, and a VRS blend. Every one landed within noise of
+   production or worse.
+4. **What would change this:** more elite evidence per match, not more tuning. Scoring each map
+   rather than each series roughly doubles the elite sample. Player-level information (rosters,
+   form) is a source that neither the current raters nor the Valve ranking use. Both
+   are larger projects. Until one of them shows a gain, the ratings stay as they are, and the
+   Pick'em work (#30, #31) is where Singapore's losses can be recovered.

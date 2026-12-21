@@ -44,7 +44,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-21 | #27 | Full-site audit: playoff Pick'em scored as Valve's three challenges; corrected the Bo1/Bo3 split (Stage 3 was all Bo3); odds-history axis capped at 100%; team names open their card from the keyboard. |
 | 2026-12-21 | #28 | Display nits: finished stages list teams by final record; the experts panel shows each team's result instead of 0%/100% odds; team names in match results, the report-card table, the bracket picks and the chatter table open their card. |
 | 2026-12-21 | #37 | Report-first layout: once the event is over the homepage leads with the report card (now with a by-stage table) and a takeaways section; README rewritten as a front door; rebuild commands moved to `docs/REPRODUCE.md`; next-Major plan in `docs/NEXT_MAJOR.md`, tracked as issues #29–#36. |
-| 2026-12-21 | #38 | Issue #29: the top-tier drop does not appear at four earlier Majors (top-tier stages 0.599, early stages 0.657) and Singapore's was a 12% outcome under the model's own odds. None of six rating changes passed the pre-registered bar; the ratings stay as they are. `cs2p/top_tier.py`, `research/top_tier_edge.md`. |
+| 2026-12-21 | #38 | Issue #29, two pre-registered rounds. Round 1 (by Major stage) was superseded: it split by stage, had no baseline and was underpowered. Round 2 (13,221 ranked matches, out-of-sample window): among top-16 pairs the model beats the Valve ranking by +0.015 log-loss (−0.006 to +0.036), about as much as elsewhere, but not provably; the ranking did just as badly on Singapore's elite matches. None of twelve rating changes passed. `cs2p/top_tier.py`, `cs2p/tier_split.py`, `research/top_tier_edge.md`. |
 
 ## Operations log
 
@@ -115,16 +115,17 @@ the same as the model alone.
   betting market on the matches both priced, with a small edge in line with the pre-event
   backtest (0.649 on 635 historical matches). That edge came from Stages 1 and 2. In Stage 3 and
   the playoffs, where the field was the top 16, log-loss was 0.693: no better than a coin flip.
-  A follow-up ([#29](../research/top_tier_edge.md)) found no such pattern at four earlier Majors,
-  where the top-tier stage was the model's best (0.599 against 0.657 for early stages), and put
-  Singapore's result at a 12% chance under the model's own odds: bad luck, not a blind spot.
+  A follow-up ([#29](../research/top_tier_edge.md)) found the Valve ranking did just as badly on
+  Singapore's top-16 matches, so the drop was not specific to our model. Across 2025–26 the model
+  beats the ranking among top-16 pairs by about as much as elsewhere, but with about 370 such
+  matches a year that edge cannot yet be proven, and no rating change helped.
 - **Good match odds did not make good Pick'em cards.** A card scores only exact finishes, so a
   small edge per match buys very little. The historical replay had already shown the ensemble
   tying seed picks (4.36 per stage each over 11 stages); Singapore was consistent with that.
 - **The format is not the main problem; the field is.** In Stages 1 and 2, Bo3 forecasts (0.664)
   were a little worse than Bo1 (0.636) but still well ahead of a coin flip. Stage 3 was all Bo3
   among the strongest teams and scored 0.693. With 26 and 33 matches this may be noise; the
-  follow-up on past Majors (#29, above) says it most likely was.
+  follow-up (#29, above) found the Valve ranking struggled on the same matches.
 - **Roster news cut both ways.** Five teams played with stand-ins. FUT went 3-0 twice with one;
   Vitality (apEX in for jL) went 3-1 in Stage 3 and then lost their quarter-final. That supports
   leaving roster flags out of the odds until a backtest shows a gain.

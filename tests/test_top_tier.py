@@ -24,3 +24,18 @@ def test_tail_prob_bounds():
     assert tail_prob(sure, n=2_000)["p_at_least_this_bad"] > .6  # the likeliest outcome is not a bad one
     upset = frame(["holdout"] * 4, ["H"] * 4, [.9] * 4, [False] * 4)
     assert tail_prob(upset, n=2_000)["p_at_least_this_bad"] < .01
+
+
+def test_tiers_split_by_both_ranks():
+    from cs2p.tier_split import tiers
+    ra = np.array([1, 3, 20, 20, np.nan])
+    rb = np.array([16, 30, 5, 40, 2])
+    assert tiers(ra, rb, 16).tolist() == ["elite", "mixed", "mixed", "rest", ""]
+
+
+def test_fit_blend_finds_the_better_source():
+    from cs2p.tier_split import fit_blend
+    # Every match goes to the favourite of the second source, so the blend should lean on it.
+    model, vrs = np.full(50, .5), np.full(50, .8)
+    assert fit_blend(model, vrs) == 1.0
+    assert fit_blend(vrs, model) == 0.0
