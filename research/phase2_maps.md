@@ -84,3 +84,15 @@ fixed now. That way phase 2 can be evaluated before phase 3 exists.
 - the top-32 subgroup
 - calibration slope and intercept for the chosen candidate
 - coverage: the share of matches where the candidate used map ratings rather than falling back
+
+### Clarification (committed before any phase 2 number)
+
+Rating-history matches carry no series format. A candidate uses the format of the linked
+Liquipedia series when one exists. Otherwise it assumes Bo3, the same convention production
+uses (its matrix is Bo3).
+
+The rating-history matches from Jan–May 2026 that link to Liquipedia are compared once to check
+how often this matters: the share that were Bo1. Development runs as `python -m cs2p.map_model
+develop`, which writes `research/phase2_dev.json` and the frozen choice to
+`research/phase2_frozen.json`. The holdout runs only through `python -m cs2p.map_model holdout`,
+after the frozen choice is committed.
