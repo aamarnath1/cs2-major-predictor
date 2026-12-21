@@ -683,7 +683,7 @@ function renderHistory() {
     return `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${H.map((x, i) => `${X(i)},${Y(x.champion[t] || 0)}`).join(" ")}"/>${H.map((x, i) => `<circle cx="${X(i)}" cy="${Y(x.champion[t] || 0)}" r="3" fill="${c}"><title>${esc(t)} · ${esc(x.generated)}: ${pct(x.champion[t] || 0, 1)}</title></circle>`).join("")}`; }).join("");
   el.innerHTML = `<svg width="${W}" height="${h}" role="img" aria-label="Title odds over time">${grid}${ticks}${lines}</svg>`;
   $("#histLegend").innerHTML = top.map(t => `<span><i style="background:${teamColor(t)}"></i>${esc(t)} ${pct(H.at(-1).champion[t] || 0)}</span>`).join("");
-  $("#histNote").textContent = `One point per update with new results (${H.length} so far, ${H.at(-1).n_results} matches played).`;
+  $("#histNote").textContent = `One point per update with new results (${H.length}${isLive() ? " so far" : ""}, ${H.at(-1).n_results} matches played).`;
 }
 function openTeam(team) {
   const r = D.major.find(x => x.team === team);
@@ -979,6 +979,7 @@ function renderPlayoffs() {
     const odds = p => !w && real.p_a != null && real.a === a && real.b === b ? `<span class="num muted">${pct(p)}</span>` : "";
     return `<div class="bm"><div class="${w === a && a ? "w" : ""}"><span>${teamLabel(a || "TBD")}</span>${w === a && a ? "<span>W</span>" : odds(real.p_a)}</div><div class="${w === b && b ? "w" : ""}"><span>${teamLabel(b || "TBD")}</span>${w === b && b ? "<span>W</span>" : odds(1 - real.p_a)}</div>${pk[i] ? `<span class="pk">${st[i] ? `<span class="mark ${st[i]}">${sym[st[i]]}</span>` : ""}Our pick: <b>${esc(pk[i])}</b></span>` : ""}</div>`; };
   const note = !P.picks ? "No valid pre-cutoff card is available to score."
+    : P.status === "complete" ? (sc => `Playoffs finished. Our card got ${sc.ours} of 7 right and ${sc.oursPass ? "passed" : "did not pass"} (it needed 2+ quarter-finals, 1+ semi-final and the champion).`)(playoffScores(P))
     : P.status !== "upcoming" ? "Picks are locked and marked as results come in."
     : pastCutoff(P) ? "The card is frozen. Waiting for results from the feed."
     : P.p_playoff_challenges === undefined ? `Bracket set. These 7 picks get ${P.expected_correct.toFixed(1)} right on average.`
