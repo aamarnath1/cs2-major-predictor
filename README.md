@@ -41,9 +41,8 @@ Once a stage reaches its scheduled opener, the report scores only a card saved b
 
 [Polymarket](https://polymarket.com)'s public match prices appear next to our odds for comparison
 only; they do not feed the model. For a match that has started, the site uses the last price
-before the scheduled start. Across the 76 Swiss matches with a pre-match price (as of Dec 7), the
-market's log-loss was 0.662 against the model's 0.646; on Stage 1, blending the two made forecasts
-worse.
+before the scheduled start. Across the 78 matches with a final pre-match price, the market's
+log-loss was 0.661 against the model's 0.645, and blending the two did not improve on the model.
 Roster news in
 [`research/roster_flags.json`](research/roster_flags.json) is shown on team cards without
 changing odds, because adjusting for roster changes did not improve past forecasts
@@ -54,13 +53,16 @@ changing odds, because adjusting for roster changes did not improve past forecas
 The full change and audit log, including how to verify any published forecast, is in
 [`docs/HISTORY.md`](docs/HISTORY.md).
 
-Match odds held up; the Pick'em cards did not. Across the 91 Swiss matches logged before play,
-the favourite won 62 (68%) and log-loss was 0.664 (a coin flip scores 0.693). The three Swiss cards
-scored 2, 4 and 2 out of 10, so none reached the 5 needed to upgrade the coin. A card picked
-purely by seed scored 4, 5 and 2, and the median published expert card scored 3 in Stage 1 and
-4.5 in Stage 2. Every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or
-3-2), and Bo1-heavy Swiss stages scramble those: before Stage 1, the model gave the two teams that actually went 3-0 a 0.7% chance
-of both doing so. Playoff forecasts are logged and scored the same way as the Swiss matches.
+FURIA won the Major, beating Natus Vincere in the final; the model had them fourth before the
+event at 12.5%. Match odds held up; the Pick'em cards did not. Across the 98 matches logged before
+play, the favourite won 67 (68%) and log-loss was 0.667 (a coin flip scores 0.693). The edge came
+from Stages 1 and 2; in Stage 3 and the playoffs it was no better than a coin flip. The three Swiss
+cards scored 2, 4 and 2 out of 10 and the playoff card 2 out of 7, so none passed. A card picked
+purely by seed scored 4, 5, 2 and 6, passing twice. Every Swiss pick needs an exact finish (3-0,
+0-3, or advancing with exactly 3-1 or 3-2), and Bo1-heavy Swiss stages scramble those: before
+Stage 1, the model gave the two teams that actually went 3-0 a 0.7% chance of both doing so.
+The [final write-up](docs/HISTORY.md#final-results) covers the details and what to change for the
+next Major.
 
 ### What we learned
 

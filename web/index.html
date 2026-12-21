@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>We played the Singapore Major 5,000 times</title>
-<meta name="description" content="Data-driven predictions and Pick'em picks for the CS2 PGL Major Singapore 2026: title odds, every team's path through the Swiss stages, and a live tracker.">
+<meta name="description" content="Data-driven predictions and Pick'em picks for the CS2 PGL Major Singapore 2026: title odds, every team's path through the Swiss stages, and how the forecasts held up once the results were in.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="We played the CS2 Singapore Major 5,000 times">
-<meta property="og:description" content="Title odds, Pick'em cheat sheet, every Swiss path, updated live during the event.">
+<meta property="og:description" content="Title odds, Pick'em cheat sheet, every Swiss path, and how the forecasts held up.">
 <meta property="og:image" content="https://aamarnath1.github.io/cs2-major-predictor/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -388,8 +388,8 @@ footer a { color: var(--ink-2); }
 
 
 <section id="scorecard" hidden>
-  <div class="eyebrow">Live report card</div>
-  <h2>How the model is doing this Major</h2>
+  <div class="eyebrow" id="scEyebrow">Live report card</div>
+  <h2 id="scTitle">How the model is doing this Major</h2>
   <p class="intro" id="scIntro"></p>
   <div class="compare" id="scTiles" style="margin-bottom:14px"></div>
   <div id="scPickem"></div>
@@ -885,6 +885,17 @@ function finalScores(s) {  // correct picks once a stage is over: ours, a seed-o
   const m = experts.length, median = m ? (m % 2 ? experts[(m - 1) / 2] : (experts[m / 2 - 1] + experts[m / 2]) / 2) : null;
   return { ours: sc(s.picks), seeds: sc(bySeed), experts, median };
 }
+function playoffScores(p) {  // final playoff card: ours and a card that always picks the better playoff seed
+  const order = ["R1M1", "R1M2", "R1M3", "R1M4", "R2M1", "R2M2", "R3M1"];
+  const better = (a, b) => p.seeds.indexOf(a) <= p.seeds.indexOf(b) ? a : b;
+  const seedPicks = order.slice(0, 4).map(k => better(p.slots[k].a, p.slots[k].b));
+  seedPicks.push(better(seedPicks[0], seedPicks[1]), better(seedPicks[2], seedPicks[3]));
+  seedPicks.push(better(seedPicks[4], seedPicks[5]));
+  const hits = picks => picks.map((t, i) => t === p.slots[order[i]].winner);
+  const pass = h => h.slice(0, 4).filter(Boolean).length >= 2 && h.slice(4, 6).some(Boolean) && h[6];
+  const o = hits(p.picks), sd = hits(seedPicks);
+  return { ours: o.filter(Boolean).length, seeds: sd.filter(Boolean).length, oursPass: pass(o), seedsPass: pass(sd) };
+}
 function scoreSet(s, picks) {
   const want = s.outcome_cols.map(t => picks[t] === undefined ? -1 : picks[t]);
   let ge5 = 0, sum = 0;
@@ -1047,12 +1058,15 @@ function renderScorecard() {
   const n = sc.length, fav = sc.filter(e => e.favWon).length, ll = sc.reduce((a, e) => a + e.ll, 0) / n;
   const brier = sc.reduce((a, e) => a + (1 - e.pw) ** 2, 0) / n;
   const expFav = sc.reduce((a, e) => a + Math.max(e.p_a, 1 - e.p_a), 0);
+  const over = !isLive() && D.stages.every(st => st.status === "complete") && D.playoffs?.status === "complete";
+  if (over) { $("#scEyebrow").textContent = "Final report card"; $("#scTitle").textContent = "How the model did at this Major"; }
   const played = D.stages.reduce((a, st) => a + (st.matches || []).length, 0) + Object.values(D.playoffs?.slots || {}).filter(m => m.winner).length;
-  $("#scIntro").innerHTML = `We save each match forecast before it’s played, so these numbers can’t be fixed after the fact. ${n} of the ${played} matches played so far were logged in time${n < played ? " (the rest were played between two updates)" : ""}. With this few matches, expect swings: a handful of upsets moves everything.`;
+  $("#scIntro").innerHTML = `We save each match forecast before it’s played, so these numbers can’t be fixed after the fact. ${n} of the ${played} matches ${over ? "played" : "played so far"} were logged in time${n < played ? " (the rest were played between two updates)" : ""}. ${over ? "That is still a small sample: a handful of upsets moves these numbers a lot." : "With this few matches, expect swings: a handful of upsets moves everything."}`;
   const fins = D.stages.filter(st => st.status === "complete" && st.picks).map(st => ({ st, ...finalScores(st) }));
+  const po = D.playoffs?.status === "complete" && D.playoffs.picks ? playoffScores(D.playoffs) : null;
   $("#scPickem").innerHTML = fins.length ? `<h3>Pick’em cards</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Our card</th><th class="r">Seed-order card</th><th class="r">Expert cards (median)</th></tr>${fins.map(f =>
-    `<tr><td>Stage ${f.st.stage}</td><td class="r num"><b>${f.ours}/10</b></td><td class="r num">${f.seeds}/10</td><td class="r num">${f.experts.length ? `${f.median}/10 <span class="muted small">(${f.experts.length} cards)</span>` : "–"}</td></tr>`).join("")}</table></div>
-    <p class="small muted">5 of 10 upgrades the coin. ${fins.filter(f => f.ours >= 5).length} of ${fins.length} of our cards got there; the seed-order card managed ${fins.filter(f => f.seeds >= 5).length}. Our match odds held up better than our cards: every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or 3-2), and Bo1-heavy Swiss stages scramble those.</p>` : "";
+    `<tr><td>Stage ${f.st.stage}</td><td class="r num"><b>${f.ours}/10</b></td><td class="r num">${f.seeds}/10</td><td class="r num">${f.experts.length ? `${f.median}/10 <span class="muted small">(${f.experts.length} cards)</span>` : "–"}</td></tr>`).join("")}${po ? `<tr><td>Playoffs</td><td class="r num"><b>${po.ours}/7</b></td><td class="r num">${po.seeds}/7</td><td class="r num">–</td></tr>` : ""}</table></div>
+    <p class="small muted">5 of 10 upgrades the coin${po ? "; the playoff card needs 2 quarter-finals, 1 semi-final and the champion" : ""}. ${fins.filter(f => f.ours >= 5).length + (po?.oursPass ? 1 : 0)} of ${fins.length + (po ? 1 : 0)} of our cards got there; the seed-order card managed ${fins.filter(f => f.seeds >= 5).length + (po?.seedsPass ? 1 : 0)}. Our match odds held up better than our cards: every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or 3-2), and Bo1-heavy Swiss stages scramble those.${over ? ` The full write-up, including what we would change for the next Major, is in <a style="color:var(--accent-text);font-weight:600" href="https://github.com/aamarnath1/cs2-major-predictor/blob/main/docs/HISTORY.md#final-results">the project history</a>.` : ""}</p>` : "";
   $("#scTiles").innerHTML = `<div class="ours"><strong class="num">${fav}/${n}</strong>Favourites won (we expected about ${expFav.toFixed(1)})</div>
     <div><strong class="num">${ll.toFixed(3)}</strong>Our log-loss. A 50/50 guess scores 0.693; lower is better</div>
     <div><strong class="num">${brier.toFixed(3)}</strong>Brier score. A 50/50 guess scores 0.250; lower is better</div>`;
@@ -1060,7 +1074,7 @@ function renderScorecard() {
   if (both.length) {
     const mll = both.reduce((a, e) => a - Math.log(Math.max(e.winner === e.a ? e.pm : 1 - e.pm, 1e-6)), 0) / both.length;
     const oll = both.reduce((a, e) => a + e.ll, 0) / both.length;
-    $("#scTiles").innerHTML += `<div><strong class="num">${mll.toFixed(3)}</strong>Betting market’s log-loss on the ${both.length} of these it priced (ours: ${oll.toFixed(3)}). ${oll < mll ? "We’re ahead so far" : "The market is ahead so far"}</div>`;
+    $("#scTiles").innerHTML += `<div><strong class="num">${mll.toFixed(3)}</strong>Betting market’s log-loss on the ${both.length} of these it priced (ours: ${oll.toFixed(3)}). ${oll < mll ? (over ? "We finished ahead" : "We’re ahead so far") : (over ? "The market finished ahead" : "The market is ahead so far")}</div>`;
   }
   $("#scTable").innerHTML = `<table class="tbl"><tr><th>Stage · round</th><th>Match</th><th class="r">Our odds</th><th class="r">Market</th><th>Winner</th></tr>${sc.map(e => { const pm = marketP(e.stage, e.a, e.b); return `<tr><td>${e.stage === "P" ? ({ R1: "Quarter-final", R2: "Semi-final", R3: "Grand Final" }[e.round.slice(0, 2)]) : `S${e.stage} · R${e.round}`}</td><td>${esc(e.a)} vs ${esc(e.b)}</td><td class="r num">${pct(e.p_a)} / ${pct(1 - e.p_a)}</td><td class="r num">${pm == null ? "–" : split2(pm)}</td><td class="${e.favWon ? "" : "res upset"}">${esc(e.winner)}${e.favWon ? "" : " (upset)"}</td></tr>`; }).join("")}</table>`;
 }
