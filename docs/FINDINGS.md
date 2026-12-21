@@ -33,6 +33,8 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 | F10 | Map-pool and veto offsets | map log-loss 0.66479 vs 0.66477; Bo1 0.6416 vs 0.6406 | 2,193 maps, 116 Bo1 | Not detected (no interval computed) |
 | F11 | Roster-change shrinkage, using VRS rosters published before match day | no gain in `cs2p.roster_research` | Mar–Nov 2026 | Not detected · Needs redo. Not affected by D3: the module dates its own rosters |
 | F12 | Bo1 conversion: raw series odds against converted single-map odds on Singapore Round 1 | 0.618 vs 0.637 | 8 matches | Descriptive |
+| F13 | Map-level Elo with round margins, blended with production (M3, frozen after validation) | holdout improvement +0.0006; 98.33% cluster CI −0.0026 to +0.0039. Validation: +0.0033 (+0.0000 to +0.0068). Map Elo alone, M1 and M2: −0.008 and −0.006 in validation | 3,992 holdout matches, 160 clusters, Jun–Dec 2026 | Not detected (phase 2) |
+| F14 | Production calibration slope on all ranked pairs | Jan–May 2026: 0.84 (0.74 to 0.95). Jun–Dec 2026: 0.95 (0.84 to 1.06) | 3,537 / 3,992 | Measured in Jan–May (too extreme); not detected in Jun–Dec (phase 2) |
 
 ## Singapore (Nov 24 – Dec 13, 2026)
 

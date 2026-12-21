@@ -1,0 +1,36 @@
+{
+  "matches": 3992,
+  "clusters": 160,
+  "production_logloss": 0.6368477149047214,
+  "candidate_logloss": 0.636253970837687,
+  "improvement": 0.000593744067034407,
+  "ci": [
+    -0.0026478635882001217,
+    0.003939048447323662
+  ],
+  "ci_level": 0.9833333333333333,
+  "coverage": 0.7592685370741483,
+  "top32_subgroup": {
+    "matches": 462,
+    "clusters": 43,
+    "production_logloss": 0.645133204485012,
+    "candidate_logloss": 0.6426901025305453,
+    "improvement": 0.0024431019544666806,
+    "ci": [
+      -0.002863450728273614,
+      0.008328421194280174
+    ],
+    "ci_level": 0.9833333333333333
+  },
+  "frozen": {
+    "candidate": "M3",
+    "k": 16,
+    "margin": true,
+    "delta": 0.30720242200528763,
+    "w": 0.4,
+    "min_maps": 10,
+    "alpha": 0.016666666666666666
+  },
+  "passes": false,
+  "decision": "Rule 2b: not detected in the holdout."
+}

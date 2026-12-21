@@ -244,5 +244,35 @@ def holdout() -> None:
     print(json.dumps(res, indent=2))
 
 
+def secondary() -> None:
+    """Pre-registered secondary measures (descriptive): calibration of the frozen candidate and map log-loss."""
+    from cs2p.data_quality import calibration
+    frozen = json.loads((ROOT / "research" / "phase2_frozen.json").read_text())
+    S = setup()
+    F, ranked = S["F"], S["ranked"]
+    p, _, _ = candidate_probs(S, frozen["k"], frozen["margin"], frozen["delta"], None)
+    p = sig((1 - frozen["w"]) * logit(S["pw"]) + frozen["w"] * logit(p))
+    a_first = F.a.values <= F.b.values
+    out = {}
+    for wname, w in (("validation", VALID), ("holdout", HOLD)):
+        m = window(F, w) & ranked
+        y = a_first[m].astype(float)
+        out[f"calibration_{wname}"] = {
+            "candidate": calibration(np.where(a_first, p, 1 - p)[m], y, S["cluster"][m]),
+            "production": calibration(np.where(a_first, S["pw"], 1 - S["pw"])[m], y, S["cluster"][m])}
+    # Map log-loss in validation for M1 and M2 (production has no map forecasts), clustered by series.
+    maps = S["maps"]
+    vm = maps[(maps.date >= VALID[0]) & (maps.date < VALID[1])].reset_index(drop=True)
+    q = vm[["date", "w", "l"]].rename(columns={"w": "a", "l": "b"})
+    for name, margin in (("M1", False), ("M2", True)):
+        qa, n, _ = run_map_elo(maps, 16, margin, q)
+        keep = (n >= MIN_MAPS).all(1)
+        pw_map = np.where(vm.series_winner_won, qa, 1 - qa)[keep]
+        out[f"map_logloss_validation_{name}"] = {"maps": int(keep.sum()), "logloss": float(ll(pw_map).mean()),
+                                                 "ci": cluster_mean_ci(ll(pw_map), vm.series.values[keep])}
+    (ROOT / "research" / "phase2_secondary.json").write_text(json.dumps(out, indent=2) + "\n")
+    print(json.dumps(out, indent=2))
+
+
 if __name__ == "__main__":
-    {"develop": develop, "holdout": holdout}[sys.argv[1]]()
+    {"develop": develop, "holdout": holdout, "secondary": secondary}[sys.argv[1]]()

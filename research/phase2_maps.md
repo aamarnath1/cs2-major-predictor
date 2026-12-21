@@ -96,3 +96,71 @@ how often this matters: the share that were Bo1. Development runs as `python -m 
 develop`, which writes `research/phase2_dev.json` and the frozen choice to
 `research/phase2_frozen.json`. The holdout runs only through `python -m cs2p.map_model holdout`,
 after the frozen choice is committed.
+
+## Results
+
+Produced by `python -m cs2p.map_model develop`, `holdout` and `secondary`. The numbers are in
+`phase2_dev.json`, `phase2_frozen.json`, `phase2_holdout.json` and `phase2_secondary.json`.
+Commit 937cbf1 froze the candidate before the holdout was scored. A spot check confirmed that no
+forecast before a cutoff changes when every result after it is flipped.
+
+### Tuning (2025)
+
+| | Chosen | Tuning log-loss |
+|---|---|---|
+| M1 | K = 16, δ = 0.31 | 0.6412 |
+| M2 | K = 16, δ = 0.31 | 0.6392 |
+| M3 | weight on M2 w = 0.4 | 0.6282 |
+
+δ is the log-odds shift per map lead. Its positive value agrees with phase 1: within a Bo3, the
+team that is ahead on maps wins the next map more often than pre-match strength predicts.
+
+### Validation (Jan–May 2026, all ranked pairs, 3,537 matches, 131 clusters)
+
+Improvement = production log-loss minus candidate log-loss; positive means the candidate is better.
+
+| | Improvement | 95% cluster CI | Top-32 subgroup (369) |
+|---|---|---|---|
+| M1 | −0.0084 | −0.0165 to +0.0004 | −0.0063 (−0.0328 to +0.0145) |
+| M2 | −0.0062 | −0.0144 to +0.0025 | +0.0012 (−0.0248 to +0.0206) |
+| M3 | **+0.0033** | +0.0000 to +0.0068 | +0.0052 (−0.0047 to +0.0126) |
+
+Map ratings covered 76% of matches; the rest used production's forecast. Of the validation
+matches linked to Liquipedia, 4% were Bo1, so the Bo3 assumption for unlinked matches affects few
+matches. **Decision:** rule 2. M3 was frozen.
+
+### Sealed holdout (Jun 1 – Dec 14, 2026, all ranked pairs, 3,992 matches, 160 clusters)
+
+| | Production | M3 | Improvement | 98.33% cluster CI |
+|---|---|---|---|---|
+| All ranked pairs | 0.6368 | 0.6363 | +0.0006 | −0.0026 to +0.0039 |
+| Top-32 subgroup (462) | | | +0.0024 | −0.0029 to +0.0083 |
+
+**Decision: rule 2b, not detected in the holdout.** The design could detect an improvement of
+about 0.0058 (phase 1), and the observed +0.0006 is well below that. M3 does not go into
+production.
+
+The holdout estimate (+0.0006) is smaller than the validation estimate (+0.0033). Choosing the
+best of three candidates on the validation window makes that window's estimate for the winner
+biased upward, which is why the decision rests on the holdout.
+
+### Secondary measures (descriptive)
+
+| | Calibration slope (95% CI), validation | Calibration slope, holdout |
+|---|---|---|
+| Production | 0.84 (0.74 to 0.95) | 0.95 (0.84 to 1.06) |
+| M3 | 0.87 (0.77 to 0.98) | 0.94 (0.83 to 1.06) |
+
+A slope below 1 means the forecasts were too extreme. Production's interval in Jan–May 2026
+excludes 1; in Jun–Dec it does not. This belongs to calibration tracking (#35).
+
+Map log-loss in validation, clustered by series (5,961 maps): M1 0.6591 (0.6524 to 0.6659),
+M2 0.6573 (0.6504 to 0.6643). The difference was not tested.
+
+### What this means for the plan
+
+- Map-level ratings with round margins, alone or blended with production, did not produce a
+  detectable gain on the sealed holdout.
+- One of the three holdout slots (α = 0.05 / 3 each) has now been used, and two remain for phase 3.
+- The holdout's team-level results are now known, so it is no longer unseen for any model built
+  on map data. Phase 3 candidates must not be tuned on it.
