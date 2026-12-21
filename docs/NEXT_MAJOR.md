@@ -16,7 +16,7 @@ ships. The test and its pass bar are written down before the test is run.
 
 | # | Change | Area | Must be done | Issue |
 |---|---|---|---|---|
-| 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Before the field is known | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
+| 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Done: no fix found; not provable either way | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
 | 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Before the field is known | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
 | 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Before Stage 1 locks | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
 | 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Before the playoffs lock | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
@@ -41,6 +41,15 @@ top 16, neither) and by format. Then test the candidates on the top-16 slice onl
 **Done when:** we know whether past Majors show the same top-tier drop. If one candidate lowers
 top-16 log-loss without hurting the rest, it ships. If none does, the report says plainly that the
 model cannot separate elite teams.
+
+**Result (done):** see [research/top_tier_edge.md](../research/top_tier_edge.md). Two
+pre-registered rounds. Round 1 split past Majors by stage and was superseded, because a stage mixes
+mismatches with elite matchups and had no baseline. Round 2 split every 2025–26 match by both teams'
+Valve rank and scored the model against the ranking out of sample. Among top-16 pairs the model's
+edge is +0.015 log-loss (−0.006 to +0.036): about the same as elsewhere, but not provably above 0
+with about 370 such matches a year. On Singapore's Stage 3 and playoffs the ranking scored 0.696 to the model's 0.694.
+None of twelve rating changes passed. No rating change for the next Major. The ways to learn more
+are map-level scoring (more elite evidence per match) and player-level data, both larger projects.
 
 ## 2. Rethink the 3-0 picks
 

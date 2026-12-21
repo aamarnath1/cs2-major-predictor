@@ -1,0 +1,65 @@
+# Findings register
+
+This file lists everything the project has measured, with the sample size and how much weight
+each result can bear under the [research methods standard](RESEARCH_METHODS.md). The
+[history](HISTORY.md) has the full narrative.
+
+**Status key**
+
+| Status | Meaning |
+|---|---|
+| Measured | Estimate with an interval that excludes zero, from out-of-sample data. |
+| Not detected | The interval includes zero. The sample could not separate the result from no difference. |
+| Descriptive | A count or score from one event, with no test attached. |
+| Needs redo | Computed before the standard. Usually the interval resampled single matches instead of whole events, so it is probably too narrow. |
+| Data issue | A defect in the inputs that limits other results. |
+
+All earlier intervals resampled single matches. Under the standard they must be recomputed with
+a cluster bootstrap before they are quoted as evidence, so most rows also carry **Needs redo**.
+
+## Match forecasts
+
+| # | Finding | Numbers | Sample | Status |
+|---|---|---|---|---|
+| F1 | The four-rater ensemble beats the VRS baseline on top-tier matches (both teams ≥1400 VRS points) | log-loss 0.649 vs 0.673; difference 0.024 (0.009 to 0.040); winner picked 62% vs 59% | 635 matches, Mar–Dec 2026 | Measured · Needs redo |
+| F2 | The four raters, Elo+BT, a logistic regression, gradient boosting and a stack all score within ±0.008 of the ensemble | every interval includes 0 | same 635 | Not detected · Needs redo |
+| F3 | Among both-top-16 pairs, the edge over VRS | +0.015 (−0.006 to +0.036) | 296, Mar–Dec 2026 | Not detected · Needs redo |
+| F4 | Among both-top-32 pairs, the edge over VRS | +0.013 (+0.001 to +0.025) | 704, Mar–Dec 2026 | Measured · Needs redo |
+| F5 | Among pairs where both teams rank 17th or lower, the edge over VRS | +0.010 (+0.004 to +0.017) | 5,641, Mar–Dec 2026 | Measured · Needs redo |
+| F6 | Elite edge minus lower-tier edge | +0.005 (−0.017 to +0.027), post hoc | 296 / 5,641 | Not detected |
+| F7 | Calibration gap (observed minus expected log-loss), lower tier | +0.010 (+0.002 to +0.019) | 5,641 | Measured · Needs redo (rule 8 asks for slope and intercept) |
+| F8 | Calibration gap, elite pairs | +0.019 (−0.015 to +0.054) | 296 | Not detected |
+| F9 | Twelve rating changes for top teams: half-lives, Elo K, decay, temperature, an elite-only VRS blend | none passed the pre-registered bar | #29 rounds 1 and 2 | Not detected |
+| F10 | Map-pool and veto offsets | map log-loss 0.66479 vs 0.66477; Bo1 0.6416 vs 0.6406 | 2,193 maps, 116 Bo1 | Not detected (no interval computed) |
+| F11 | Roster-change shrinkage | no gain in `cs2p.roster_research` | — | Superseded by D3: the roster data it used were misdated |
+| F12 | Bo1 conversion: raw series odds against converted single-map odds on Singapore Round 1 | 0.618 vs 0.637 | 8 matches | Descriptive |
+
+## Singapore (Nov 24 – Dec 13, 2026)
+
+| # | Finding | Numbers | Sample | Status |
+|---|---|---|---|---|
+| S1 | Match forecasts overall | log-loss 0.667, Brier 0.237; favourites won 67 (58.1 expected) | 98 | Descriptive |
+| S2 | By stage | log-loss: Stage 1 0.640, Stage 2 0.655, Stage 3 0.693, playoffs 0.693 | 25 / 33 / 33 / 7 | Descriptive |
+| S3 | Stage 3 and playoffs against VRS on the same matches | model 0.694, VRS 0.696; favourite won 63% vs 50% | 40 | Descriptive |
+| S4 | Against Polymarket, final pre-match prices | model 0.645, market 0.661; a 75/25 blend scored 0.645 | 78 | Descriptive |
+| S5 | Calibration buckets | 50–60% favourites won 74% of 65; 60–70% won 45% of 20; sharpening ×1.25 gave 0.669 | 98 | Descriptive |
+| S6 | Pick'em challenges cleared | ours 1 of 6; seed-order card 4 of 6 | 6 challenges | Descriptive |
+| S7 | Correct picks | 10 against 14.2 expected by our own simulations | 37 picks | Descriptive |
+
+## Pick'em cards
+
+| # | Finding | Numbers | Sample | Status |
+|---|---|---|---|---|
+| P1 | Ensemble cards against seed-order cards at past Majors | mean difference 0.0 picks per stage (−1.0 to +1.0); 5 wins, 2 ties, 4 losses | 11 stages | Not detected |
+| P2 | Card forecasts against outcomes at past Majors | 43.0 correct picks expected, 48 observed; 3.7 coins expected, 5 observed | 11 stages | Descriptive |
+| P3 | Our 3-0 picks at Singapore | 0 of 6 went 3-0; 5 of the 6 advanced | 6 | Descriptive |
+
+## Data issues
+
+| # | Issue | Effect |
+|---|---|---|
+| D1 | 57 of 363 past-Major Swiss matches (Shanghai, Austin, Budapest Stage 1) are missing from the rating history | Ratings before later stages miss those results |
+| D2 | Singapore Stage 1 Round 2 (8 matches) was never logged before play | Singapore scores cover 98 of 106 matches |
+| D3 | `ingest_vrs.build_matches` keeps each match's roster from the **latest** VRS snapshot that lists it, up to about six months after the match | 42% of the 69,984 roster entries differ between the first and last snapshot that lists the match. For example, G2's 2024-08-03 win over NiP is stored with HeavyGod, who joined in January 2025, instead of NiKo. Every roster-based result so far (F11, the Elo roster shrink) used future information and must be redone |
+| D4 | VRS snapshots start on 2024-08-06 and come every 2–3 weeks | Matches before August 2024 only have rosters from later snapshots |
+| D5 | Valve's per-match lineup data in the VRS repository is a sample covering Aug 2022 – Aug 2023 only | It cannot supply lineups for the 2024–26 window |

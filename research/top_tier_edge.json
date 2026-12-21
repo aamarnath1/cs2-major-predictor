@@ -1,0 +1,306 @@
+{
+  "stages": [
+    "Perfect World Shanghai Major 2024 Opening Stage (early)",
+    "Perfect World Shanghai Major 2024 Elimination Stage (top)",
+    "BLAST.tv Austin Major 2025 Stage 1 (early)",
+    "BLAST.tv Austin Major 2025 Stage 2 (early)",
+    "BLAST.tv Austin Major 2025 Stage 3 (top)",
+    "StarLadder Budapest Major 2025 Stage 1 (early)",
+    "StarLadder Budapest Major 2025 Stage 2 (early)",
+    "StarLadder Budapest Major 2025 Stage 3 (top)",
+    "IEM Cologne Major 2026 Stage 1 (early)",
+    "IEM Cologne Major 2026 Stage 2 (early)",
+    "IEM Cologne Major 2026 Stage 3 (top)",
+    "PGL Major Singapore 2026 Stage 3 (holdout)",
+    "PGL Major Singapore 2026 Playoffs (holdout)"
+  ],
+  "diagnosis": {
+    "top": {
+      "matches": 132,
+      "logloss": 0.598492432686405,
+      "logloss_ci": [
+        0.5419092767730362,
+        0.6589943598409496
+      ],
+      "expected_logloss": 0.6266926010296829,
+      "gap": -0.028200168343278004,
+      "gap_ci": [
+        -0.08274687686238726,
+        0.03303702509296139
+      ],
+      "favourite_won": 0.6893939393939394,
+      "mean_abs_logit": 0.6445769875171169,
+      "raters": {
+        "Elo": 0.6165828278145483,
+        "Glicko-2": 0.6024796177511892,
+        "TrueSkill": 0.5958618576089268,
+        "Bradley-Terry": 0.5969745073523338
+      },
+      "by_format": {
+        "1": {
+          "matches": 60,
+          "logloss": 0.6089091829888994,
+          "expected_logloss": 0.6028652572060966
+        },
+        "3": {
+          "matches": 72,
+          "logloss": 0.5898118074343263,
+          "expected_logloss": 0.6465487208826715
+        }
+      }
+    },
+    "early": {
+      "matches": 231,
+      "logloss": 0.6566457581328196,
+      "logloss_ci": [
+        0.6292659732618663,
+        0.6845955053298941
+      ],
+      "expected_logloss": 0.6659011694398432,
+      "gap": -0.00925541130702371,
+      "gap_ci": [
+        -0.03557947052819935,
+        0.017883863504636485
+      ],
+      "favourite_won": 0.5930735930735931,
+      "mean_abs_logit": 0.38533317178194526,
+      "raters": {
+        "Elo": 0.6744248514685468,
+        "Glicko-2": 0.6622250208510987,
+        "TrueSkill": 0.6565862839439608,
+        "Bradley-Terry": 0.6525177834792596
+      },
+      "by_format": {
+        "1": {
+          "matches": 140,
+          "logloss": 0.6404398862414655,
+          "expected_logloss": 0.6651388613956336
+        },
+        "3": {
+          "matches": 91,
+          "logloss": 0.6815778687349027,
+          "expected_logloss": 0.6670739510463197
+        }
+      }
+    },
+    "holdout": {
+      "matches": 40,
+      "logloss": 0.6964845761774857,
+      "logloss_ci": [
+        0.5937301794787898,
+        0.8058404301162779
+      ],
+      "expected_logloss": 0.6354273706345899,
+      "gap": 0.06105720554289584,
+      "gap_ci": [
+        -0.041160070818282955,
+        0.17309141041067855
+      ],
+      "favourite_won": 0.625,
+      "mean_abs_logit": 0.608962835412661,
+      "raters": {
+        "Elo": 0.6784533027559624,
+        "Glicko-2": 0.6848562217643297,
+        "TrueSkill": 0.7119365154479853,
+        "Bradley-Terry": 0.7231454568933413
+      },
+      "by_format": {
+        "3": {
+          "matches": 40,
+          "logloss": 0.6964845761774857,
+          "expected_logloss": 0.6354273706345899
+        }
+      }
+    }
+  },
+  "by_stage": {
+    "Perfect World Shanghai Major 2024 Opening Stage": {
+      "logloss": 0.6084258525421287,
+      "expected_logloss": 0.6629521003924408
+    },
+    "Perfect World Shanghai Major 2024 Elimination Stage": {
+      "logloss": 0.5930879580073939,
+      "expected_logloss": 0.638889343218186
+    },
+    "BLAST.tv Austin Major 2025 Stage 1": {
+      "logloss": 0.6586022555593818,
+      "expected_logloss": 0.6614300648296069
+    },
+    "BLAST.tv Austin Major 2025 Stage 2": {
+      "logloss": 0.7711436423177878,
+      "expected_logloss": 0.6699145806649426
+    },
+    "BLAST.tv Austin Major 2025 Stage 3": {
+      "logloss": 0.6290631747062634,
+      "expected_logloss": 0.5953763184328861
+    },
+    "StarLadder Budapest Major 2025 Stage 1": {
+      "logloss": 0.6822791166549804,
+      "expected_logloss": 0.6590031278896299
+    },
+    "StarLadder Budapest Major 2025 Stage 2": {
+      "logloss": 0.6511464717850018,
+      "expected_logloss": 0.6694591882183641
+    },
+    "StarLadder Budapest Major 2025 Stage 3": {
+      "logloss": 0.5600552429048276,
+      "expected_logloss": 0.6291172758341971
+    },
+    "IEM Cologne Major 2026 Stage 1": {
+      "logloss": 0.6192171527590502,
+      "expected_logloss": 0.6740216715373528
+    },
+    "IEM Cologne Major 2026 Stage 2": {
+      "logloss": 0.6057058153114061,
+      "expected_logloss": 0.6645274525465658
+    },
+    "IEM Cologne Major 2026 Stage 3": {
+      "logloss": 0.6117633551271346,
+      "expected_logloss": 0.6433874666334622
+    },
+    "PGL Major Singapore 2026 Stage 3": {
+      "logloss": 0.6961972699697316,
+      "expected_logloss": 0.6317181185283116
+    },
+    "PGL Major Singapore 2026 Playoffs": {
+      "logloss": 0.6978390197283268,
+      "expected_logloss": 0.6529138448499019
+    }
+  },
+  "candidates": {
+    "C1": {
+      "top": {
+        "logloss": 0.5970964905841889,
+        "diff": -0.0013959421022160525,
+        "diff_ci": [
+          -0.004938451744668123,
+          0.0019084679443385488
+        ]
+      },
+      "early": {
+        "logloss": 0.6549374391650088,
+        "diff": -0.001708318967810749
+      },
+      "holdout": {
+        "logloss": 0.6928781704446134,
+        "diff": -0.003606405732872342
+      },
+      "passes": false
+    },
+    "C2": {
+      "top": {
+        "logloss": 0.6004922352793561,
+        "diff": 0.0019998025929513163,
+        "diff_ci": [
+          -0.0021294147732169853,
+          0.006035786804900065
+        ]
+      },
+      "early": {
+        "logloss": 0.6593744261568029,
+        "diff": 0.002728668023983234
+      },
+      "holdout": {
+        "logloss": 0.6922090899977389,
+        "diff": -0.00427548617974689
+      },
+      "passes": false
+    },
+    "C3": {
+      "top": {
+        "logloss": 0.6026096008859887,
+        "diff": 0.00411716819958365,
+        "diff_ci": [
+          -0.002972614591871043,
+          0.010990254213342775
+        ]
+      },
+      "early": {
+        "logloss": 0.6618610280628832,
+        "diff": 0.0052152699300636015
+      },
+      "holdout": {
+        "logloss": 0.6876408392068502,
+        "diff": -0.008843736970635558
+      },
+      "passes": false
+    },
+    "C4": {
+      "top": {
+        "logloss": 0.5981878541659352,
+        "diff": -0.00030457852046961143,
+        "diff_ci": [
+          -0.003704496029100583,
+          0.0032944070434177534
+        ]
+      },
+      "early": {
+        "logloss": 0.6577188632405079,
+        "diff": 0.0010731051076882845
+      },
+      "holdout": {
+        "logloss": 0.6929936337854153,
+        "diff": -0.0034909423920704563
+      },
+      "passes": false
+    },
+    "C5": {
+      "top": {
+        "logloss": 0.601757550636334,
+        "diff": 0.0032651179499290153,
+        "diff_ci": [
+          -0.0025873980904238146,
+          0.008430963987007399
+        ]
+      },
+      "early": {
+        "logloss": 0.6591886744172449,
+        "diff": 0.0025429162844253566
+      },
+      "holdout": {
+        "logloss": 0.6892953815860552,
+        "diff": -0.007189194591430542
+      },
+      "passes": false
+    },
+    "C6": {
+      "top": {
+        "logloss": 0.6051904482333558,
+        "diff": 0.006698015546950868,
+        "diff_ci": [
+          -0.012018935687598752,
+          0.030054360684964355
+        ]
+      },
+      "early": {
+        "logloss": 0.6566457581328196,
+        "diff": 0.0
+      },
+      "holdout": {
+        "logloss": 0.7174325188120522,
+        "diff": 0.020947942634566435
+      },
+      "passes": false
+    }
+  },
+  "post_hoc": {
+    "singapore_top_tier_tail": {
+      "matches": 40,
+      "logloss": 0.6964845761774857,
+      "p_at_least_this_bad": 0.11849
+    },
+    "past_stages_tail": {
+      "Perfect World Shanghai Major 2024 Opening Stage": 0.90961,
+      "Perfect World Shanghai Major 2024 Elimination Stage": 0.79403,
+      "BLAST.tv Austin Major 2025 Stage 1": 0.50591,
+      "BLAST.tv Austin Major 2025 Stage 2": 0.004,
+      "BLAST.tv Austin Major 2025 Stage 3": 0.2902,
+      "StarLadder Budapest Major 2025 Stage 1": 0.29254,
+      "StarLadder Budapest Major 2025 Stage 2": 0.68154,
+      "StarLadder Budapest Major 2025 Stage 3": 0.88515,
+      "IEM Cologne Major 2026 Stage 1": 0.97165,
+      "IEM Cologne Major 2026 Stage 2": 0.9425,
+      "IEM Cologne Major 2026 Stage 3": 0.71733
+    }
+  }
+}

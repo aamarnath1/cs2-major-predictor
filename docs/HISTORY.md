@@ -44,6 +44,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-21 | #27 | Full-site audit: playoff Pick'em scored as Valve's three challenges; corrected the Bo1/Bo3 split (Stage 3 was all Bo3); odds-history axis capped at 100%; team names open their card from the keyboard. |
 | 2026-12-21 | #28 | Display nits: finished stages list teams by final record; the experts panel shows each team's result instead of 0%/100% odds; team names in match results, the report-card table, the bracket picks and the chatter table open their card. |
 | 2026-12-21 | #37 | Report-first layout: once the event is over the homepage leads with the report card (now with a by-stage table) and a takeaways section; README rewritten as a front door; rebuild commands moved to `docs/REPRODUCE.md`; next-Major plan in `docs/NEXT_MAJOR.md`, tracked as issues #29–#36. |
+| 2026-12-21 | #38 | Issue #29, two pre-registered rounds. Round 1 (by Major stage) was superseded: it split by stage, had no baseline and was underpowered. Round 2 (13,221 ranked matches, out-of-sample window): among top-16 pairs the model beats the Valve ranking by +0.015 log-loss (−0.006 to +0.036), about as much as elsewhere, but not distinguishable from zero; on Singapore's Stage 3 and playoffs the ranking scored 0.696 to the model's 0.694. None of twelve rating changes passed. `cs2p/top_tier.py`, `cs2p/tier_split.py`, `research/top_tier_edge.md`. |
 
 ## Operations log
 
@@ -78,7 +79,8 @@ Valve scores six challenges here: one per Swiss stage (5 of 10 right) and three 
 quarter-finals. The seed-order card cleared four: Stage 2 and all three playoff challenges, where
 it simply backs the higher seed in every match. We expected about 14.2 correct picks in total and
 got 10. Going by our own odds, missing all three Swiss challenges was about a 39% outcome
-(0.73 × 0.80 × 0.67), so the result is unlucky but not proof that the cards were mispriced.
+(0.73 × 0.80 × 0.67). That figure assumes our odds were right, so it is a consistency check, not
+evidence about whether the cards were mispriced.
 
 The 3-0 slot did the most damage: 0 of 6. Five of those six teams still advanced (Liquid 3-1,
 100 Thieves 3-2, Natus Vincere 3-2, Vitality 3-1, Spirit 3-2); only The MongolZ went out. The
@@ -114,13 +116,17 @@ the same as the model alone.
   betting market on the matches both priced, with a small edge in line with the pre-event
   backtest (0.649 on 635 historical matches). That edge came from Stages 1 and 2. In Stage 3 and
   the playoffs, where the field was the top 16, log-loss was 0.693: no better than a coin flip.
+  A follow-up ([#29](../research/top_tier_edge.md)) scored the same 40 matches with the Valve
+  ranking: 0.696. Among pairs of top-16 teams in 2026 the model's edge over the ranking was +0.015
+  (−0.006 to +0.036, 296 matches), not distinguishable from zero at that sample size, and none of
+  twelve rating changes passed their pre-registered bar.
 - **Good match odds did not make good Pick'em cards.** A card scores only exact finishes, so a
   small edge per match buys very little. The historical replay had already shown the ensemble
   tying seed picks (4.36 per stage each over 11 stages); Singapore was consistent with that.
 - **The format is not the main problem; the field is.** In Stages 1 and 2, Bo3 forecasts (0.664)
   were a little worse than Bo1 (0.636) but still well ahead of a coin flip. Stage 3 was all Bo3
-  among the strongest teams and scored 0.693. With 26 and 33 matches this may be noise, but the
-  pattern points at telling top teams apart, not at the Bo3 conversion.
+  among the strongest teams and scored 0.693. With 26 and 33 matches this may be noise; the
+  ranking scored 0.696 on the same matches (#29, above).
 - **Roster news cut both ways.** Five teams played with stand-ins. FUT went 3-0 twice with one;
   Vitality (apEX in for jL) went 3-1 in Stage 3 and then lost their quarter-final. That supports
   leaving roster flags out of the odds until a backtest shows a gain.
