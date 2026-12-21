@@ -28,15 +28,16 @@ def tuned_bt(**change) -> dict:
     return {**json.loads((PROC / "bt_params.json").read_text()), **change}
 
 
-# C6 (tier temperature) is applied afterwards from C0's forecasts, so it needs no rebuild.
-CANDIDATES = {
-    "C0": {},
-    "C1": {"per_date": True},
-    "C2": {"bt_params": tuned_bt(half_life_days=90)},
-    "C3": {"bt_params": tuned_bt(half_life_days=60)},
-    "C4": {"elo_params": tuned_elo(k=36)},
-    "C5": {"elo_params": tuned_elo(decay_days=365)},
-}
+def candidates() -> dict:
+    """C6 (tier temperature) is applied afterwards from C0's forecasts, so it needs no rebuild."""
+    return {
+        "C0": {},
+        "C1": {"per_date": True},
+        "C2": {"bt_params": tuned_bt(half_life_days=90)},
+        "C3": {"bt_params": tuned_bt(half_life_days=60)},
+        "C4": {"elo_params": tuned_elo(k=36)},
+        "C5": {"elo_params": tuned_elo(decay_days=365)},
+    }
 
 
 def past_stages(history: pd.DataFrame) -> list[dict]:
@@ -169,7 +170,7 @@ def main() -> None:
     history = load_matches()
     stages = past_stages(history) + singapore_holdout()
     runs = {name: pd.concat([forecast(history, st, **kw) for st in stages], ignore_index=True)
-            for name, kw in CANDIDATES.items()}
+            for name, kw in candidates().items()}
     c0 = runs["C0"]
     probs = {name: df.Ensemble.astype(float) for name, df in runs.items()}
     probs["C6"] = tier_temperature(c0)
