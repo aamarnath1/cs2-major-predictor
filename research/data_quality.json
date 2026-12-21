@@ -1,0 +1,308 @@
+{
+  "inputs_sha256": {
+    "matches.csv": "192205e8c77baa5b2c7362a9dd2fa0849835ea3a3573d0eade690d1fbad69927",
+    "matches_liquipedia.csv": "703628ce148a4c0627a42696d111457567bd8bcb57b2c0e004f1710e815733cf",
+    "rosters_dated.csv": "9122e9011772ffba03dcb4be36411c29cc5436c2192534033249854e1bfe8a6c",
+    "lineups.csv": "3e687026df1d489e0b689012bafbbdeb08dc2f34b75470ba78b991dc2765a5bb",
+    "liquipedia_team_map.csv": "2d8fcf29bcbb4c59c9e6be599871184c7d3d83edd2847400b89c33cc5e383bf3",
+    "vrs_points.csv": "3615a6c024ced9558bae37335df4cce724c8899f5c05997117189ef26517ce70"
+  },
+  "seed": 0,
+  "resamples": 10000,
+  "1_rosters": {
+    "matches": 36396,
+    "both_sides_dated": 0.9228486646884273,
+    "gap_days": {
+      "10": 4.0,
+      "25": 11.0,
+      "50": 26.0,
+      "75": 78.0,
+      "90": 135.0
+    },
+    "share_gap_at_most_21_days": 0.42223936899862824,
+    "joined_to_matches_csv": 31694,
+    "winner_roster_differs_from_stored": 0.4063759033062608
+  },
+  "2_lineups": {
+    "team_cards": 41610,
+    "pages": 3282,
+    "cards_with_more_than_5": 0.019658735880797886,
+    "cards_with_fewer_than_5": 0.008795962509012257,
+    "series": 21456,
+    "series_with_both_lineups": 0.3564504101416853,
+    "by_year": {
+      "2023": 0.26181818181818184,
+      "2024": 0.32206142941523924,
+      "2025": 0.336085626911315,
+      "2026": 0.4171334881814456
+    },
+    "by_tier": {
+      "A-Tier": 0.4246031746031746,
+      "B-Tier": 0.3519367684324846,
+      "C-Tier": 0.4736111111111111,
+      "S-Tier": 0.3139622641509434
+    }
+  },
+  "3_identity": {
+    "liquipedia_player_keys": 21425,
+    "vrs_player_nicks": 2980,
+    "vrs_nicks_found_on_liquipedia": 0.9684563758389262,
+    "nicks_with_several_liquipedia_pages": 547,
+    "collision_examples": {
+      "0z": [
+        "0z",
+        "0z (csgo player)"
+      ],
+      "1uke": [
+        "1uke",
+        "1uke (australian player)"
+      ],
+      "3": [
+        "3",
+        "3 (zhi li)"
+      ],
+      "9": [
+        "9",
+        "9 (chinese player)"
+      ],
+      "aaron": [
+        "aaron",
+        "aaron (american player)",
+        "aaron (british player)",
+        "aaron (chinese player)"
+      ],
+      "abr": [
+        "abr",
+        "abr (brazilian player)"
+      ],
+      "ace": [
+        "ace",
+        "ace (british player)",
+        "ace (czech player)",
+        "ace (french player)",
+        "ace (russian player)",
+        "ace (uk player)"
+      ],
+      "adex": [
+        "adex",
+        "adex (polish player)"
+      ],
+      "adk": [
+        "adk",
+        "adk (canadian player)"
+      ],
+      "adr": [
+        "adr",
+        "adr (canadian player)",
+        "adr (dutch player)",
+        "adr (swedish player)"
+      ]
+    }
+  },
+  "4_links": {
+    "features_rows": 27973,
+    "linked_to_liquipedia": 0.3365745540342473,
+    "by_year": {
+      "2025": 0.34221533694810224,
+      "2026": 0.33174002522737833
+    },
+    "roster_agreement": {
+      "compared": 6190,
+      "share_5_in_common": 0.7877221324717286,
+      "share_4_in_common": 0.17592891760904686,
+      "share_3_in_common": 0.031179321486268174,
+      "share_at_most_2_in_common": 0.005169628432956382
+    }
+  },
+  "5_maps": {
+    "series": 21456,
+    "maps_per_series": {
+      "0": 8,
+      "1": 5471,
+      "2": 9338,
+      "3": 6539,
+      "4": 57,
+      "5": 43
+    },
+    "share_with_round_scores": 0.9996271439224459,
+    "bo3_dependence": {
+      "series": 8015,
+      "events": 458,
+      "map1_coefficient": 0.4921052767913757,
+      "map1_coefficient_ci": [
+        0.3944690155714355,
+        0.58806304674748
+      ],
+      "strength_coefficient": 0.7418785077624187,
+      "resamples": 2000
+    }
+  },
+  "1b_rosters_before_match": {
+    "team_sides": 55946,
+    "share_with_roster_before": 0.7031601901833912,
+    "age_days": {
+      "10": 4.0,
+      "25": 8.0,
+      "50": 16.0,
+      "75": 24.0,
+      "90": 31.0
+    },
+    "share_age_at_most_21_days": 0.66592948473525,
+    "agreement_with_liquipedia": {
+      "compared": 7093,
+      "share_5_in_common": 0.5615395460312984,
+      "share_4_in_common": 0.28492880304525586,
+      "share_3_in_common": 0.12082334696179332,
+      "share_at_most_2_in_common": 0.032708303961652335
+    }
+  },
+  "6_planning": {
+    "endpoint": "series log-loss, both teams VRS top 32",
+    "dev": {
+      "matches": 1355,
+      "clusters": 128
+    },
+    "holdout": {
+      "matches": 284,
+      "clusters": 31
+    },
+    "se_paired_diff_dev_elo_vs_ensemble": 0.0027442824989426856,
+    "minimum_detectable_effect_holdout": 0.015613885319877431
+  },
+  "6b_planning_alternatives": {
+    "top32_pairs/holdout_sep_dec": {
+      "dev_matches": 1355,
+      "holdout_matches": 284,
+      "holdout_clusters": 31,
+      "mde": 0.015613885319877431
+    },
+    "top32_pairs/holdout_jun_dec": {
+      "dev_matches": 1177,
+      "holdout_matches": 462,
+      "holdout_clusters": 43,
+      "mde": 0.014165033883334273
+    },
+    "top32_pairs/holdout_mar_dec": {
+      "dev_matches": 935,
+      "holdout_matches": 704,
+      "holdout_clusters": 67,
+      "mde": 0.011738311826291075
+    },
+    "all_ranked_pairs/holdout_sep_dec": {
+      "dev_matches": 10814,
+      "holdout_matches": 2407,
+      "holdout_clusters": 113,
+      "mde": 0.006800599973724201
+    },
+    "all_ranked_pairs/holdout_jun_dec": {
+      "dev_matches": 9229,
+      "holdout_matches": 3992,
+      "holdout_clusters": 160,
+      "mde": 0.005835940387707327
+    },
+    "all_ranked_pairs/holdout_mar_dec": {
+      "dev_matches": 6795,
+      "holdout_matches": 6426,
+      "holdout_clusters": 248,
+      "mde": 0.004703240217654425
+    }
+  },
+  "7_recomputed": {
+    "F1": {
+      "matches": 643,
+      "clusters": 50,
+      "model_logloss": 0.6492966720235024,
+      "baseline_logloss": 0.673157475065677,
+      "diff": 0.02386080304217474,
+      "row_ci": [
+        0.008422174398827694,
+        0.0391721755728652
+      ],
+      "cluster_ci": [
+        0.007556106226534731,
+        0.04045487663882145
+      ],
+      "week_cluster_ci": [
+        0.007303644947479232,
+        0.04120762538825562
+      ],
+      "status": "Measured"
+    },
+    "F3": {
+      "matches": 296,
+      "clusters": 30,
+      "model_logloss": 0.6653731049498895,
+      "baseline_logloss": 0.6805340765316682,
+      "diff": 0.015160971581778681,
+      "row_ci": [
+        -0.006280211687871439,
+        0.0359686148811367
+      ],
+      "cluster_ci": [
+        -0.004359647064803682,
+        0.03399888610192305
+      ],
+      "week_cluster_ci": [
+        -0.006913949373796411,
+        0.03532723746445751
+      ],
+      "status": "Not detected"
+    },
+    "F4": {
+      "matches": 704,
+      "clusters": 67,
+      "model_logloss": 0.6493427406598941,
+      "baseline_logloss": 0.66204369632551,
+      "diff": 0.012700955665615894,
+      "row_ci": [
+        0.0005203211977325212,
+        0.024743333308748332
+      ],
+      "cluster_ci": [
+        0.0007754653500276396,
+        0.024334201682375843
+      ],
+      "week_cluster_ci": [
+        0.0018716401227504165,
+        0.022732673447337683
+      ],
+      "status": "Measured"
+    },
+    "F5": {
+      "matches": 5641,
+      "clusters": 238,
+      "model_logloss": 0.6362266986352915,
+      "baseline_logloss": 0.6466482614815428,
+      "diff": 0.010421562846251346,
+      "row_ci": [
+        0.0037066055944313813,
+        0.017054110283736473
+      ],
+      "cluster_ci": [
+        0.0022793876059015073,
+        0.018621598063776723
+      ],
+      "week_cluster_ci": [
+        0.002458553144430788,
+        0.018199766721043814
+      ],
+      "status": "Measured"
+    },
+    "F7": {
+      "matches": 5641,
+      "intercept": 0.018435201152772897,
+      "intercept_ci": [
+        -0.03951085084960092,
+        0.07749617770715106
+      ],
+      "slope": 0.9070694234291771,
+      "slope_ci": [
+        0.8271507377403654,
+        1.0072468151251526
+      ],
+      "resamples": 2000,
+      "note": "Intercept is near 0 by construction: neither side is home, so orientation is arbitrary.",
+      "status": "Not detected"
+    }
+  }
+}
