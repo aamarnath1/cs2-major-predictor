@@ -16,7 +16,7 @@ ships. The test and its pass bar are written down before the test is run.
 
 | # | Change | Area | Must be done | Issue |
 |---|---|---|---|---|
-| 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Before the field is known | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
+| 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Done: bad luck, no change | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
 | 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Before the field is known | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
 | 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Before Stage 1 locks | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
 | 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Before the playoffs lock | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
@@ -41,6 +41,13 @@ top 16, neither) and by format. Then test the candidates on the top-16 slice onl
 **Done when:** we know whether past Majors show the same top-tier drop. If one candidate lowers
 top-16 log-loss without hurting the rest, it ships. If none does, the report says plainly that the
 model cannot separate elite teams.
+
+**Result (done):** see [research/top_tier_edge.md](../research/top_tier_edge.md). The split was
+made by stage (each Major's last Swiss stage against the earlier ones) rather than by rating tier,
+because past Major stages are the setting that matters and a stage keeps a fixed field. At four
+earlier Majors the top-tier stage was the model's best, 0.599 against 0.657, and Singapore's 0.697
+was a 12% outcome under the model's own odds. None of the six candidates passed the bar set in
+advance. No rating change for the next Major.
 
 ## 2. Rethink the 3-0 picks
 

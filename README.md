@@ -18,8 +18,10 @@ event, at 12.5%.
 - **The match odds held up.** The favourite won 67 of the 98 matches logged before play.
   Log-loss was 0.667; a coin flip scores 0.693. On the 78 matches with a final Polymarket price,
   we scored 0.645 to the market's 0.661.
-- **The edge was lost among the top teams.** Stages 1 and 2 scored 0.640 and 0.655. Stage 3 and
-  the playoffs, played between the strongest 16 teams, scored 0.693, the same as a coin flip.
+- **Stage 3 and the playoffs went against the odds.** Stages 1 and 2 scored 0.640 and 0.655, but
+  Stage 3 and the playoffs scored 0.693, the same as a coin flip. This was most likely bad luck,
+  not a blind spot: at four earlier Majors the top-tier stage was the model's best (0.599), and its
+  own odds gave a result this bad a 12% chance ([analysis](research/top_tier_edge.md)).
 - **The Pick'em cards missed.** Valve scores six challenges: one per Swiss stage and three in the
   playoffs. Our cards cleared one. A card picked purely by seed cleared four. Every Swiss pick
   needs an exact finish, so a small edge per match buys very little.

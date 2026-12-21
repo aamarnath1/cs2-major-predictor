@@ -70,3 +70,69 @@ Five or more candidates are tested on 132 matches, so one may pass by chance. A 
 a reason to keep the change for the next Major's pre-event backtest, not to ship it at once.
 If nothing passes, the report says plainly that the model cannot separate the top teams any
 better than it does now.
+
+## Results
+
+Run with `python -m cs2p.top_tier`; the numbers are in
+[`top_tier_edge.json`](top_tier_edge.json). Log-loss: lower is better, and a coin flip scores 0.693.
+
+### The pattern does not hold at past Majors
+
+| Slice | Matches | Log-loss (95% CI) | Model's expected log-loss | Gap (95% CI) | Favourite won |
+|---|---|---|---|---|---|
+| Top tier, past Majors | 132 | **0.599** (0.542–0.659) | 0.627 | −0.028 (−0.083 to +0.033) | 69% |
+| Early stages, past Majors | 231 | 0.657 (0.629–0.685) | 0.666 | −0.009 (−0.036 to +0.018) | 59% |
+| Singapore Stage 3 + playoffs | 40 | 0.697 (0.594–0.806) | 0.635 | +0.061 (−0.041 to +0.173) | 63% |
+
+At the four earlier Majors the model did **better** in the top-tier stage than in the early
+stages, not worse. Every past top-tier stage beat a coin flip: Shanghai 0.593, Austin 0.629,
+Budapest 0.560, Cologne 0.612. Leaving out Budapest, which falls inside the tuning window, does not
+change that. Past top-tier stages were also less even than expected: the invited teams usually
+beat the qualifiers, so the favourite won 69% of the time.
+
+Under the decision rules above:
+
+- **Is the pattern real at past Majors? No.** Top-tier log-loss was lower than early-stage
+  log-loss, and well below 0.693.
+- **Is the model miscalibrated among top teams? No.** The gap between observed and expected
+  log-loss includes 0 in every slice, Singapore included.
+
+So the model's forecasts were neither overconfident nor uninformative among the top teams.
+Singapore's top-tier stages simply went against them.
+
+Each of the four raters alone tells the same story: on past top-tier stages they scored
+0.596–0.617, and on early stages 0.653–0.674. By format, past top-tier Bo1s scored 0.609 and Bo3s
+0.590.
+
+### How unusual was Singapore? (post hoc)
+
+This check was not pre-registered. If the model's odds were exactly right, how often would 40
+matches score at least as badly as 0.697? **12% of the time.** That is unlucky, but not rare. Over
+the eleven past stages, one stage was far less likely: Austin Stage 2 (0.771, a 0.4% chance), which
+was an early stage. A single bad stage is not evidence of a tier problem.
+
+### Candidates
+
+None passed. Differences are candidate minus production (C0); negative is better.
+
+| | Candidate | Top tier (95% CI) | Early stages | Singapore holdout | Passes |
+|---|---|---|---|---|---|
+| C1 | Event form: rebuild ratings before each match date | −0.0014 (−0.0049 to +0.0019) | −0.0017 | −0.0036 | No |
+| C2 | BT half-life 90 days | +0.0020 (−0.0021 to +0.0060) | +0.0027 | −0.0043 | No |
+| C3 | BT half-life 60 days | +0.0041 (−0.0030 to +0.0110) | +0.0052 | −0.0088 | No |
+| C4 | Elo K 36 | −0.0003 (−0.0037 to +0.0033) | +0.0011 | −0.0035 | No |
+| C5 | Elo inactivity decay 365 days | +0.0033 (−0.0026 to +0.0084) | +0.0025 | −0.0072 | No |
+| C6 | Tier temperature | +0.0067 (−0.0120 to +0.0301) | 0 | +0.0209 | No |
+
+C1 is slightly better everywhere, but nowhere near the 0.005 bar. The live refresh already rebuilds
+ratings after each round, so production at Singapore already behaved much like C1. The
+shorter-memory candidates (C2, C3, C5) help a little on Singapore and hurt on the past Majors,
+which looks like fitting one event's noise. C6 sharpens top-tier odds, because past top-tier stages
+went well, and that made Singapore worse.
+
+### Conclusion
+
+The edge did not vanish among top teams in general; it vanished at Singapore, and by an amount
+the model's own odds give a 12% chance. No rating change is justified. The rating model stays as
+it is for the next Major, and the work moves to how cards are chosen (#30, #31), where Singapore's
+real losses were.

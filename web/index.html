@@ -403,14 +403,14 @@ footer a { color: var(--ink-2); }
   <h2>What we learned, and what changes next time</h2>
   <div class="explain">
     <div class="card"><h3>What we learned</h3><ol>
-      <li><b>The match model worked below the top tier.</b> It beat seeding and the betting market overall, but all of the edge came from Stages 1 and 2. Among the top 16, in Stage 3 and the playoffs, it was no better than a coin flip.</li>
+      <li><b>The match odds held up, until the last stages.</b> They beat seeding and the betting market overall, but Stage 3 and the playoffs scored no better than a coin flip. At four earlier Majors the top-tier stage was the model’s best, and its own odds gave a result this bad a 12% chance: bad luck, not a blind spot.</li>
       <li><b>Good match odds did not make good Pick’em cards.</b> A card only scores exact finishes, so a small edge per match buys very little. Past Majors had already shown our cards tying seed picks.</li>
       <li><b>The 3-0 slot did the most damage:</b> 0 of 6. Five of those six teams still advanced.</li>
       <li><b>Roster news cut both ways,</b> so stand-ins stay out of the odds until a test shows they help.</li>
       <li><b>The safeguards held.</b> Cards frozen before each lock and a match log that is never rewritten kept every number checkable, even when a refresh missed a round and a feed briefly showed fake pairings.</li>
     </ol></div>
     <div class="card"><h3>For the next Major</h3><ol>
-      <li>Find out why the edge vanishes among top teams <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/29">#29</a></li>
+      <li>Checked: the top-tier drop was bad luck, not a blind spot <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/29">#29</a></li>
       <li>Rethink the 3-0 picks <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/30">#30</a></li>
       <li>Choose cards against the seed-order card, not alone <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a></li>
       <li>Optimise each playoff challenge separately <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
@@ -1130,7 +1130,7 @@ function renderScorecard() {
     .filter(g => g.n);
   $("#scStages").innerHTML = groups.length > 1 ? `<h3>Match forecasts by stage</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Matches</th><th class="r">Favourite won</th><th class="r">Log-loss</th></tr>${groups.map(g =>
     `<tr><td>${g.label}</td><td class="r num">${g.n}</td><td class="r num">${pct(g.fav / g.n)}</td><td class="r num">${g.ll >= .6925 ? `<span class="res upset">${g.ll.toFixed(3)}</span>` : `<b>${g.ll.toFixed(3)}</b>`}</td></tr>`).join("")}</table></div>
-    <p class="small muted">A 50/50 guess scores 0.693. ${over ? "The edge came from Stages 1 and 2. Among the top 16, in Stage 3 and the playoffs, the odds did no better than a coin flip." : "Lower is better."}</p>` : "";
+    <p class="small muted">A 50/50 guess scores 0.693. ${over ? "The edge came from Stages 1 and 2. In Stage 3 and the playoffs the odds did no better than a coin flip; at past Majors that stage was the model’s best, so this was most likely bad luck." : "Lower is better."}</p>` : "";
   const both = sc.map(e => ({ ...e, pm: marketP(e.stage, e.a, e.b) })).filter(e => e.pm != null);
   if (both.length) {
     const mll = both.reduce((a, e) => a - Math.log(Math.max(e.winner === e.a ? e.pm : 1 - e.pm, 1e-6)), 0) / both.length;
