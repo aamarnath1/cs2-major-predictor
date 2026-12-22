@@ -1,6 +1,6 @@
 # Plan: map-level scoring and player-level ratings
 
-Status: **plan only.** Every phase below gets its own pre-registration before any numbers are
+Status: **complete (2026-12-21).** Neither candidate that reached the holdout passed: phase 2's M3 scored +0.0006 (−0.0026 to +0.0039) and phase 3's P2 +0.0002 (−0.0009 to +0.0012); see [phase 3](phase3_players.md#outcome-of-the-map-and-player-plan). Originally: plan only. Every phase below gets its own pre-registration before any numbers are
 computed. All of it follows the [research methods standard](../docs/RESEARCH_METHODS.md) and
 builds on the [findings register](../docs/FINDINGS.md).
 
