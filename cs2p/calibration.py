@@ -12,7 +12,7 @@ from hashlib import sha256
 import numpy as np
 import pandas as pd
 
-from cs2p.data_quality import calibration
+from cs2p.data_quality import calibration, mde
 from cs2p.elo import PROC
 from cs2p.event_benchmark import fit_slope
 from cs2p.map_model import HOLD, VALID, improvement, setup, window
@@ -117,8 +117,8 @@ def develop() -> None:
     for name, p in cands.items():
         out["development"][name] = improvement(S, p, dev)
         out["descriptive_jun_dec"][name] = improvement(S, p, hold)
-        out["calibration_development"][name] = calibration(np.where(flip, p, 1 - p)[dev], ~flip[dev], S["cluster"][dev])
-    out["calibration_development"]["production"] = calibration(np.where(flip, pw, 1 - pw)[dev], ~flip[dev], S["cluster"][dev])
+        out["calibration_development"][name] = calibration(np.where(flip, p, 1 - p)[dev], flip[dev], S["cluster"][dev])
+    out["calibration_development"]["production"] = calibration(np.where(flip, pw, 1 - pw)[dev], flip[dev], S["cluster"][dev])
     ok = {k: v for k, v in out["development"].items() if v["improvement"] > 0 and v["ci"][0] > 0}
     if ok:
         chosen = max(ok, key=lambda k: ok[k]["improvement"])
@@ -129,6 +129,12 @@ def develop() -> None:
     else:
         out["decision"] = "Rule 2: neither candidate's development interval excludes zero. Nothing is frozen."
         frozen = None
+    if frozen:
+        d = out["development"][chosen]
+        se = (d["ci"][1] - d["ci"][0]) / (2 * 1.96)
+        out["prospective_mde"] = {"assumed_clusters": out["descriptive_jun_dec"][chosen]["clusters"],
+                                  "mde": mde(se, d["clusters"], out["descriptive_jun_dec"][chosen]["clusters"]),
+                                  "note": "Jun-Dec 2026 cluster count used as a stand-in for the prospective window"}
     out["candidates_tried_in_development"] = 2
     out["inputs_sha256"] = {f: sha256((PROC / f).read_bytes()).hexdigest()
                             for f in ("matches.csv", "matches_liquipedia.csv", "liquipedia_team_map.csv", "vrs_points.csv")}

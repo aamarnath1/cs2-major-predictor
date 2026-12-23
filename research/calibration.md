@@ -82,3 +82,55 @@ This is a simulation, built from the production forecast values in the developme
 - The slope fitted by C1 each month.
 - Jun–Dec 2026 improvement of each candidate, labelled descriptive.
 - Calibration slope and intercept of each candidate in the development window (rule 8).
+
+## Results
+
+Computed 2026-12-21. Files: `calibration_power.json`, `calibration_dev.json`,
+`calibration_frozen.json`. Production is unchanged.
+
+### Event-size power (question 2)
+
+| True slope | Matches fitted | Median width of the slope's 95% interval | Improves the next 60 | Mean log-loss change on the next 60 |
+|---|---|---|---|---|
+| 0.84 | 40 | 1.73 | 36% | −0.0128 |
+| 0.84 | 60 | 1.41 | 39% | −0.0077 |
+| 0.84 | 100 | 1.08 | 43% | −0.0035 |
+| 1.00 | 40 | 1.84 | 33% | −0.0142 |
+| 1.00 | 60 | 1.49 | 34% | −0.0095 |
+| 1.00 | 100 | 1.15 | 37% | −0.0054 |
+| 1.25 | 40 | 2.03 | 41% | −0.0104 |
+| 1.25 | 60 | 1.64 | 46% | −0.0055 |
+| 1.25 | 100 | 1.26 | 51% | −0.0021 |
+
+Negative means the recalibrated odds scored worse. **Rule 1 applies: no recalibration from an
+event's own matches.** No case reached the 60% bar, and the average effect was harmful in all nine.
+
+### Candidates (question 3)
+
+Log-loss improvement over production, with 95% cluster intervals:
+
+| Candidate | Slope | Development, Jan–May 2026 (3,537 matches, 131 clusters) | Jun–Dec 2026, descriptive (3,992 matches, 160 clusters) |
+|---|---|---|---|
+| C1, rolling | 0.84 to 0.95 by month | +0.0010 (−0.0008 to +0.0028) | +0.0002 (−0.0014 to +0.0017) |
+| C2, fixed | 0.911 | +0.0014 (+0.00005 to +0.0026) | +0.0001 (−0.0010 to +0.0011) |
+
+Calibration slope in the development window: production 0.84 (0.74 to 0.95), C1 0.95 (0.83 to 1.08),
+C2 0.92 (0.81 to 1.04).
+
+**Rule 2 applies: C2 is frozen** for the prospective test. It does not ship (rule 3).
+
+### Limits
+
+- C2's development interval only just excludes zero, and it is not corrected for having tried two
+  candidates. The development window was also known to have a slope below 1 (F14) before C2 was
+  proposed.
+- **The prospective test may not settle it.** With as many clusters as Jun–Dec 2026, the smallest
+  gain it would detect with 80% power is about 0.0017, larger than C2's development gain. This was
+  calculated after the development results.
+- The simulation draws from all ranked pairs and treats matches as independent.
+
+### Correction
+
+The first run passed flipped outcomes to the secondary calibration measure, which reversed the sign
+of its slopes. It was fixed and rerun. The candidates' improvements and the decision were not
+affected. After the fix, production's slope reproduces F14.

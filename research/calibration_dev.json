@@ -1,0 +1,129 @@
+{
+  "window": [
+    "2026-01-01",
+    "2026-06-01"
+  ],
+  "fitted": {
+    "C1_monthly_slope": {
+      "2026-01-01": 0.9452908986068852,
+      "2026-02-01": 0.9285085746795411,
+      "2026-03-01": 0.8627513751458048,
+      "2026-04-01": 0.8380945058446178,
+      "2026-05-01": 0.8360066500140597,
+      "2026-06-01": 0.859940068146665,
+      "2026-07-01": 0.841325935913001,
+      "2026-08-01": 0.8403185805699472,
+      "2026-09-01": 0.8768407408728788,
+      "2026-10-01": 0.8994083521009246,
+      "2026-11-01": 0.9110980405693884,
+      "2026-12-01": 0.9341437922817503
+    },
+    "C2_slope": 0.9107615511210266
+  },
+  "development": {
+    "C1": {
+      "matches": 3537,
+      "clusters": 131,
+      "production_logloss": 0.6376499286145152,
+      "candidate_logloss": 0.6366410845975624,
+      "improvement": 0.001008844016952758,
+      "ci": [
+        -0.0008359239496298783,
+        0.0027528949191792337
+      ],
+      "ci_level": 0.95
+    },
+    "C2": {
+      "matches": 3537,
+      "clusters": 131,
+      "production_logloss": 0.6376499286145152,
+      "candidate_logloss": 0.6362852152852221,
+      "improvement": 0.0013647133292929439,
+      "ci": [
+        4.5312801205967195e-05,
+        0.0026378799176894514
+      ],
+      "ci_level": 0.95
+    }
+  },
+  "descriptive_jun_dec": {
+    "C1": {
+      "matches": 3992,
+      "clusters": 160,
+      "production_logloss": 0.6368477149047214,
+      "candidate_logloss": 0.6366655501276361,
+      "improvement": 0.00018216477708527312,
+      "ci": [
+        -0.0013565704806481277,
+        0.0016985428498235897
+      ],
+      "ci_level": 0.95
+    },
+    "C2": {
+      "matches": 3992,
+      "clusters": 160,
+      "production_logloss": 0.6368477149047214,
+      "candidate_logloss": 0.6367335770063524,
+      "improvement": 0.00011413789836912171,
+      "ci": [
+        -0.000952223485480075,
+        0.0011174685199099362
+      ],
+      "ci_level": 0.95
+    }
+  },
+  "calibration_development": {
+    "C1": {
+      "intercept": -0.03215929409847618,
+      "intercept_ci": [
+        -0.1061667469323392,
+        0.044094644018618144
+      ],
+      "slope": 0.9485259047377144,
+      "slope_ci": [
+        0.8316922145482667,
+        1.0815592807259549
+      ],
+      "resamples": 2000
+    },
+    "C2": {
+      "intercept": -0.03148534091627978,
+      "intercept_ci": [
+        -0.10523272110881567,
+        0.04477622572032361
+      ],
+      "slope": 0.918213138199289,
+      "slope_ci": [
+        0.8117837261786387,
+        1.0426451337201563
+      ],
+      "resamples": 2000
+    },
+    "production": {
+      "intercept": -0.03148534091627974,
+      "intercept_ci": [
+        -0.10523272110881564,
+        0.044776225720323595
+      ],
+      "slope": 0.83627322200609,
+      "slope_ci": [
+        0.7393414056292638,
+        0.9496010992557599
+      ],
+      "resamples": 2000
+    }
+  },
+  "decision": "Rule 2: C2 has a positive development improvement with an interval above zero. Frozen for the prospective test from 2026-12-15 to the end of the next Major.",
+  "prospective_mde": {
+    "assumed_clusters": 160,
+    "mde": 0.001675628077877766,
+    "note": "Jun-Dec 2026 cluster count used as a stand-in for the prospective window"
+  },
+  "candidates_tried_in_development": 2,
+  "inputs_sha256": {
+    "matches.csv": "192205e8c77baa5b2c7362a9dd2fa0849835ea3a3573d0eade690d1fbad69927",
+    "matches_liquipedia.csv": "703628ce148a4c0627a42696d111457567bd8bcb57b2c0e004f1710e815733cf",
+    "liquipedia_team_map.csv": "2d8fcf29bcbb4c59c9e6be599871184c7d3d83edd2847400b89c33cc5e383bf3",
+    "vrs_points.csv": "3615a6c024ced9558bae37335df4cce724c8899f5c05997117189ef26517ce70"
+  }
+}

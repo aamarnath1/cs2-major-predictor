@@ -22,7 +22,7 @@ ships. The test and its pass bar are written down before the test is run.
 | 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Before the playoffs lock | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
 | 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Before Stage 1 starts | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
 | 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
-| 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Before Stage 1 starts | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
+| 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Done: live table built, rule set. A frozen correction awaits its test | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
 | 8 | [Keep the market as a check, not an input](#8-keep-the-market-as-a-check-not-an-input) | Policy | Before Stage 1 starts | [#36](https://github.com/aamarnath1/cs2-major-predictor/issues/36) |
 
 ## 1. Explain why the edge vanishes among top teams
@@ -114,12 +114,21 @@ playoff card the same seed-order and expert comparison as the Swiss stages from 
 **Evidence:** favourites at 50–60% won 74% of 65 matches, while those at 60–70% won only 45%
 of 20. We only saw this after the event.
 
-**Work:** add reliability buckets to the live report card, built from `outputs/forecast_log.json`.
-Write down before the event when a mid-event recalibration may ship. For example: at least 40
-matches, and the change must also improve the pre-event backtest.
+**Result:** the report card now shows favourite win rates by odds range, with 95% intervals, and
+the calibration slope. It appears once 10 logged matches have results. See
+[research/calibration.md](../research/calibration.md).
+
+**Rule for the next Major: no recalibration from the event's own matches.** The table reports
+calibration and changes nothing. In simulations, a slope fitted on 40 event matches improved the
+next 60 forecasts in only 33% to 41% of runs. At 100 matches it was 37% to 51%.
+
+**Still open:** a fixed slope of 0.911, fitted on 2025, is frozen in
+`research/calibration_frozen.json`. It ships only if it improves log-loss on ranked matches from
+2026-12-15 to the end of the next Major, with a 95% interval above zero. So it cannot be used at
+the next Major itself. The scoring command is not written yet.
 
 **Done when:** the report card shows calibration as results arrive, and the recalibration rule is
-in this file before Stage 1.
+in this file before Stage 1. Both are met.
 
 ## 8. Keep the market as a check, not an input
 

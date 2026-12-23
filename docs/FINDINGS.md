@@ -36,6 +36,9 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 | F13 | Map-level Elo with round margins, blended with production (M3, frozen after validation) | holdout improvement +0.0006; 98.33% cluster CI −0.0026 to +0.0039. Validation: +0.0033 (+0.0000 to +0.0068). Map Elo alone, M1 and M2: −0.008 and −0.006 in validation | 3,992 holdout matches, 160 clusters, Jun–Dec 2026 | Not detected (phase 2) |
 | F14 | Production calibration slope on all ranked pairs | Jan–May 2026: 0.84 (0.74 to 0.95). Jun–Dec 2026: 0.95 (0.84 to 1.06) | 3,537 / 3,992 | Measured in Jan–May (too extreme); not detected in Jun–Dec (phase 2) |
 | F15 | Player Elo (team = mean of the five listed players, forecast-time lineups) blended with production (P2, frozen after validation) | holdout improvement +0.0002; 98.33% cluster CI −0.0009 to +0.0012. Validation: +0.0020 (+0.0008 to +0.0032). Player Elo alone: −0.0007 in validation | 3,992 holdout matches, 160 clusters, Jun–Dec 2026; 58% covered by the player model | Not detected (phase 3); gains above 0.0012 excluded |
+| F16 | Fixed recalibration slope 0.911, fitted on 2025 (C2, frozen for a prospective test) | development improvement +0.0014 (+0.00005 to +0.0026), not corrected for the two candidates tried. Jun–Dec 2026, descriptive: +0.0001 (−0.0010 to +0.0011) | 3,537 / 3,992 | Development only; not confirmed, not shipped (#35) |
+| F17 | Rolling 180-day recalibration slope (C1) | development improvement +0.0010 (−0.0008 to +0.0028). Jun–Dec 2026, descriptive: +0.0002 (−0.0014 to +0.0017) | 3,537 / 3,992 | Not detected (#35) |
+| F18 | Recalibrating from an event's own matches | a slope fitted on 40 matches improves the next 60 in 33% to 41% of runs; on 100 matches, 37% to 51% | simulation, 10,000 draws per case | Rule set: never recalibrate mid-event (#35) |
 
 ## Singapore (Nov 24 – Dec 13, 2026)
 

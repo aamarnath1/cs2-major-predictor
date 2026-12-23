@@ -1,0 +1,115 @@
+{
+  "pool": {
+    "window": [
+      "2026-01-01",
+      "2026-06-01"
+    ],
+    "matches": 3537,
+    "median_favourite_p": 0.6353187740877323
+  },
+  "draws": 10000,
+  "next_matches": 60,
+  "seed": 0,
+  "results": {
+    "slope_0.84_n40": {
+      "true_slope": 0.84,
+      "n": 40,
+      "median_slope_ci_width": 1.7340233249657664,
+      "slope_5_95": [
+        0.20911401461892093,
+        1.7904303587936177
+      ],
+      "p_improves_next": 0.3596,
+      "mean_gain_next": -0.012814685858663171
+    },
+    "slope_0.84_n60": {
+      "true_slope": 0.84,
+      "n": 60,
+      "median_slope_ci_width": 1.407089857068946,
+      "slope_5_95": [
+        0.3296671340125508,
+        1.5627991120922604
+      ],
+      "p_improves_next": 0.3889,
+      "mean_gain_next": -0.0077477089066855425
+    },
+    "slope_0.84_n100": {
+      "true_slope": 0.84,
+      "n": 100,
+      "median_slope_ci_width": 1.0811347310964412,
+      "slope_5_95": [
+        0.4394158296211996,
+        1.3594695043458362
+      ],
+      "p_improves_next": 0.4328,
+      "mean_gain_next": -0.0034928238268103593
+    },
+    "slope_1.00_n40": {
+      "true_slope": 1.0,
+      "n": 40,
+      "median_slope_ci_width": 1.840421526987658,
+      "slope_5_95": [
+        0.3439559114847574,
+        2.006221747031875
+      ],
+      "p_improves_next": 0.331,
+      "mean_gain_next": -0.014159620253814544
+    },
+    "slope_1.00_n60": {
+      "true_slope": 1.0,
+      "n": 60,
+      "median_slope_ci_width": 1.4893033818789532,
+      "slope_5_95": [
+        0.4595156059790097,
+        1.778026670028802
+      ],
+      "p_improves_next": 0.3377,
+      "mean_gain_next": -0.009549010818043862
+    },
+    "slope_1.00_n100": {
+      "true_slope": 1.0,
+      "n": 100,
+      "median_slope_ci_width": 1.1485214992528796,
+      "slope_5_95": [
+        0.5785536513741878,
+        1.5694641566968408
+      ],
+      "p_improves_next": 0.3723,
+      "mean_gain_next": -0.005381337504408597
+    },
+    "slope_1.25_n40": {
+      "true_slope": 1.25,
+      "n": 40,
+      "median_slope_ci_width": 2.029984990375488,
+      "slope_5_95": [
+        0.5618554236530992,
+        2.4042908325342336
+      ],
+      "p_improves_next": 0.4117,
+      "mean_gain_next": -0.010357003559060544
+    },
+    "slope_1.25_n60": {
+      "true_slope": 1.25,
+      "n": 60,
+      "median_slope_ci_width": 1.6392170255973033,
+      "slope_5_95": [
+        0.6774439709042107,
+        2.0989526574164694
+      ],
+      "p_improves_next": 0.4551,
+      "mean_gain_next": -0.005542309927043848
+    },
+    "slope_1.25_n100": {
+      "true_slope": 1.25,
+      "n": 100,
+      "median_slope_ci_width": 1.2626654042415242,
+      "slope_5_95": [
+        0.797604824820262,
+        1.878567231375467
+      ],
+      "p_improves_next": 0.5077,
+      "mean_gain_next": -0.002053592773121171
+    }
+  },
+  "decision": "Rule 1: at n = 40 the chance of improving the next 60 matches is 0.33 under the worst true slope, below 0.6. No recalibration from an event's own matches."
+}
