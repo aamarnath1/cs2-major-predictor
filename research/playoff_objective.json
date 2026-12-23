@@ -1,0 +1,54 @@
+{
+  "lock_commit": "7c429c0",
+  "sims": 5000,
+  "singapore": {
+    "each": {
+      "card": [
+        "Spirit",
+        "Vitality",
+        "G2",
+        "FUT",
+        "Vitality",
+        "FUT",
+        "Vitality"
+      ],
+      "p_challenges": [
+        0.8198,
+        0.5886,
+        0.314
+      ],
+      "expected_cleared": 1.7224,
+      "p_all_three": 0.281,
+      "actual_correct": 1,
+      "actual_challenges": 0
+    },
+    "all_three": {
+      "card": [
+        "FURIA",
+        "Vitality",
+        "G2",
+        "Natus Vincere",
+        "Vitality",
+        "Natus Vincere",
+        "Vitality"
+      ],
+      "p_challenges": [
+        0.8056,
+        0.5922,
+        0.314
+      ],
+      "expected_cleared": 1.7118,
+      "p_all_three": 0.2796,
+      "actual_correct": 4,
+      "actual_challenges": 2
+    }
+  },
+  "random_fields": {
+    "n": 500,
+    "seed": 0,
+    "share_different_card": 0.218,
+    "mean_gain": 0.002734400000000003,
+    "mean_gain_when_different": 0.01254311926605506,
+    "p95_gain": 0.02203999999999997
+  }
+}

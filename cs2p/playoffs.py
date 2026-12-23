@@ -40,18 +40,18 @@ def all_brackets() -> list[list[int]]:
 
 
 def optimise_bracket(winners: np.ndarray) -> tuple[list[int], np.ndarray]:
-    """Maximise all three Pick'em challenges, breaking ties with expected hits."""
+    """Maximise the expected number of Pick'em challenges cleared, breaking ties with expected hits."""
     best, best_score, best_dist = [], (-1.0, -1.0), np.array([])
     for bracket in all_brackets():
         correct = winners == np.array(bracket)
         hits = correct.sum(axis=1)
-        score = (float(playoff_challenge(correct).mean()), float(hits.mean()))
+        score = (float(challenges_cleared(correct).sum(1).mean()), float(hits.mean()))
         if score > best_score:
             best, best_score = bracket, score
             best_dist = np.bincount(hits, minlength=8) / len(hits)
     return best, best_dist
 
 
-def playoff_challenge(correct: np.ndarray) -> np.ndarray:
-    """Return whether each simulation clears the quarterfinal, semifinal and final challenges."""
-    return (correct[:, :4].sum(1) >= 2) & correct[:, 4:6].any(1) & correct[:, 6]
+def challenges_cleared(correct: np.ndarray) -> np.ndarray:
+    """(n_sims, 3) booleans, one per separately scored challenge: 2+ quarter-finals, 1+ semi-final, the champion."""
+    return np.column_stack([correct[:, :4].sum(1) >= 2, correct[:, 4:6].any(1), correct[:, 6]])

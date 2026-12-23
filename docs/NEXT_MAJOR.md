@@ -19,7 +19,7 @@ ships. The test and its pass bar are written down before the test is run.
 | 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Done: no fix found; not provable either way | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
 | 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Done: no change, too few stages to tell | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
 | 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Done: comparison built, no fallback | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
-| 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Before the playoffs lock | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
+| 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Done: each challenge counts on its own | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
 | 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Before Stage 1 starts | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
 | 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
 | 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Done: live table built, rule set. A frozen correction awaits its test | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
@@ -88,14 +88,23 @@ are saved with each locked card and shown beside it. Falling back to seeds when 
 ## 4. Optimise each playoff challenge separately
 
 **Evidence:** Valve scores the playoffs as three separate challenges (2+ quarter-finals right,
-1+ semi-final, the champion). The search in `cs2p/playoffs.py` (`optimise_bracket`,
-`playoff_challenge`) maximises the chance of clearing all three at once.
+1+ semi-final, the champion). The search in `cs2p/playoffs.py` (`optimise_bracket`) maximised the
+chance of clearing all three at once.
 
 **Work:** change the objective to the expected number of challenges cleared, and replace
 `p_playoff_challenges` in `web/data.json` with the chance of clearing each one.
 
 **Done when:** the playoff card is chosen per challenge, and the report and the link preview
 (`cs2p/og_image.py`) show the three chances.
+
+**Result (done):** the search now maximises the expected number of challenges cleared, because that is
+how Valve scores the card. The gain is small. Over 500 random eight-team brackets built from our
+Singapore odds, the card changed in 22% of them, and the average gain was 0.003 challenges (0.013
+where the card changed). Rebuilt from the odds at the Singapore lock, the new card would have cleared
+0 challenges and the old search 2; the card we locked cleared 1. The simulated odds barely separate
+these cards (1.72 challenges expected against 1.71), so one event says little about the objective.
+Numbers: [research/playoff_objective.json](../research/playoff_objective.json), from
+`python -m cs2p.playoff_objective`.
 
 ## 5. Refresh from the match schedule
 

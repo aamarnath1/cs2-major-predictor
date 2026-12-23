@@ -414,7 +414,7 @@ footer a { color: var(--ink-2); }
       <li>Checked the top-tier drop: no rating fix found, and too few elite matches to settle it <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/29">#29</a></li>
       <li>Checked the 3-0 picks: on 32 past Swiss stages 20 of 64 landed, as expected, so the search stays <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/30">#30</a></li>
       <li>Done: each card will show how it compares with the seed-order card. Falling back to seeds did not help in the replay <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a></li>
-      <li>Optimise each playoff challenge separately <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
+      <li>Done: the playoff card now counts each challenge on its own, and shows its chance of clearing each one <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
       <li>Refresh from the match schedule, not a fixed clock <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/33">#33</a></li>
       <li>Collect expert cards for every stage <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/34">#34</a></li>
       <li>Done: calibration shows on the report card as results arrive, and it never changes the odds mid-event <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/35">#35</a></li>
@@ -1037,8 +1037,8 @@ function renderPlayoffs() {
     : P.status === "complete" ? (sc => `Playoffs finished. Our card got ${sc.ours} of 7 right and cleared ${sc.oursCh} of the 3 challenges (2+ quarter-finals, 1+ semi-final, the champion).`)(playoffScores(P))
     : P.status !== "upcoming" ? "Picks are locked and marked as results come in."
     : pastCutoff(P) ? "The card is frozen. Waiting for results from the feed."
-    : P.p_playoff_challenges === undefined ? `Bracket set. These 7 picks get ${P.expected_correct.toFixed(1)} right on average.`
-    : `Bracket set. The card has a ${pct(P.p_playoff_challenges)} simulated chance of clearing all three challenges (2+ quarter-finals, 1+ semi-final and the champion right). On average it gets ${P.expected_correct.toFixed(1)} of 7 right.`;
+    : P.p_challenges === undefined ? `Bracket set. These 7 picks get ${P.expected_correct.toFixed(1)} right on average.`
+    : `Bracket set. Simulated chance of clearing each challenge: ${pct(P.p_challenges[0])} for 2+ quarter-finals, ${pct(P.p_challenges[1])} for 1+ semi-final and ${pct(P.p_challenges[2])} for the champion. That is ${P.p_challenges.reduce((a, p) => a + p, 0).toFixed(1)} of 3 on average, with ${P.expected_correct.toFixed(1)} of 7 picks right.`;
   $("#stageNote").innerHTML = `<div class="note">${note}</div>`;
   $("#sheet").innerHTML = `<div class="card bracket"><div><div class="cardTitle">Quarter-finals</div>${[0, 1, 2, 3].map(box).join("")}</div><div><div class="cardTitle">Semi-finals</div>${[4, 5].map(box).join("")}</div><div><div class="cardTitle">Grand Final · Bo5</div>${box(6)}</div></div>`;
 }
