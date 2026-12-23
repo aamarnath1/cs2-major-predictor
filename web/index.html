@@ -394,6 +394,7 @@ footer a { color: var(--ink-2); }
   <p class="intro" id="scIntro"></p>
   <div class="compare" id="scTiles" style="margin-bottom:14px"></div>
   <div id="scStages"></div>
+  <div id="scCalib"></div>
   <div id="scPickem"></div>
   <details class="more"><summary>Every forecast we logged before the match</summary><div class="scroll" id="scTable"></div></details>
   </section>
@@ -416,7 +417,7 @@ footer a { color: var(--ink-2); }
       <li>Optimise each playoff challenge separately <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
       <li>Refresh from the match schedule, not a fixed clock <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/33">#33</a></li>
       <li>Collect expert cards for every stage <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/34">#34</a></li>
-      <li>Show calibration on the report card as results arrive <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/35">#35</a></li>
+      <li>Done: calibration shows on the report card as results arrive, and it never changes the odds mid-event <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/35">#35</a></li>
       <li>Keep the betting market as a check, not an input <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/36">#36</a></li>
     </ol></div>
   </div>
@@ -1131,6 +1132,7 @@ function renderScorecard() {
   $("#scStages").innerHTML = groups.length > 1 ? `<h3>Match forecasts by stage</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Matches</th><th class="r">Favourite won</th><th class="r">Log-loss</th></tr>${groups.map(g =>
     `<tr><td>${g.label}</td><td class="r num">${g.n}</td><td class="r num">${pct(g.fav / g.n)}</td><td class="r num">${g.ll >= .6925 ? `<span class="res upset">${g.ll.toFixed(3)}</span>` : `<b>${g.ll.toFixed(3)}</b>`}</td></tr>`).join("")}</table></div>
     <p class="small muted">A 50/50 guess scores 0.693. ${over ? "The edge came from Stages 1 and 2. In Stage 3 and the playoffs the odds did no better than a coin flip. Valve’s ranking scored about the same on those matches." : "Lower is better."}</p>` : "";
+  $("#scCalib").innerHTML = calibTable(sc, over);
   const both = sc.map(e => ({ ...e, pm: marketP(e.stage, e.a, e.b) })).filter(e => e.pm != null);
   if (both.length) {
     const mll = both.reduce((a, e) => a - Math.log(Math.max(e.winner === e.a ? e.pm : 1 - e.pm, 1e-6)), 0) / both.length;
@@ -1138,6 +1140,35 @@ function renderScorecard() {
     $("#scTiles").innerHTML += `<div><strong class="num">${mll.toFixed(3)}</strong>Betting market’s log-loss on the ${both.length} of these it priced (ours: ${oll.toFixed(3)}). ${oll < mll ? (over ? "We finished ahead" : "We’re ahead so far") : (over ? "The market finished ahead" : "The market is ahead so far")}</div>`;
   }
   $("#scTable").innerHTML = `<table class="tbl"><tr><th>Stage · round</th><th>Match</th><th class="r">Our odds</th><th class="r">Market</th><th>Winner</th></tr>${sc.map(e => { const pm = marketP(e.stage, e.a, e.b); return `<tr><td>${e.stage === "P" ? ({ R1: "Quarter-final", R2: "Semi-final", R3: "Grand Final" }[e.round.slice(0, 2)]) : `S${e.stage} · R${e.round}`}</td><td>${tn(e.a)} vs ${tn(e.b)}</td><td class="r num">${pct(e.p_a)} / ${pct(1 - e.p_a)}</td><td class="r num">${pm == null ? "–" : split2(pm)}</td><td class="${e.favWon ? "" : "res upset"}">${esc(e.winner)}${e.favWon ? "" : " (upset)"}</td></tr>`; }).join("")}</table>`;
+}
+// calibration as results arrive (#35): reliability by favourite's odds, Wilson 95% intervals, and a symmetric slope
+function wilson(k, n) {
+  const z = 1.96, c = (k + z * z / 2) / (n + z * z), h = z * Math.sqrt(k * (n - k) / n + z * z / 4) / (n + z * z);
+  return [c - h, c + h];
+}
+function slopeFit(zs) { // maximum-likelihood s in p' = sigmoid(s * logit(p)), on winner log-odds, with a Wald interval
+  let s = 1, info = 0;
+  for (let i = 0; i < 30; i++) {
+    let g = 0; info = 0;
+    for (const z of zs) { const q = 1 / (1 + Math.exp(s * z)); g -= z * q; info += z * z * q * (1 - q); }
+    s = Math.min(3, Math.max(0, s - g / Math.max(info, 1e-12)));
+  }
+  info = zs.reduce((a, z) => { const q = 1 / (1 + Math.exp(s * z)); return a + z * z * q * (1 - q); }, 0);
+  const se = 1 / Math.sqrt(Math.max(info, 1e-12));
+  return { s, lo: s - 1.96 * se, hi: s + 1.96 * se };
+}
+function calibTable(sc, over) {
+  if (sc.length < 10) return "";
+  const rows = [[.5, .6], [.6, .7], [.7, .8], [.8, 1.01]].map(([lo, hi]) => {
+    const g = sc.filter(e => { const f = Math.max(e.p_a, 1 - e.p_a); return f > .5 && f >= lo && f < hi; });
+    const won = g.filter(e => e.favWon).length;
+    return { label: hi > 1 ? "80% and up" : `${lo * 100}–${hi * 100}%`, n: g.length, won,
+      exp: g.reduce((a, e) => a + Math.max(e.p_a, 1 - e.p_a), 0) / (g.length || 1), ci: g.length ? wilson(won, g.length) : null };
+  }).filter(r => r.n);
+  const fit = slopeFit(sc.map(e => Math.log(e.pw / (1 - e.pw))));
+  return `<h3>Are the odds calibrated?</h3><div class="scroll"><table class="tbl"><tr><th>Favourite’s odds</th><th class="r">Matches</th><th class="r">Expected win rate</th><th class="r">Favourite won</th><th class="r">95% interval</th></tr>${rows.map(r =>
+    `<tr><td>${r.label}</td><td class="r num">${r.n}</td><td class="r num">${pct(r.exp)}</td><td class="r num"><b>${pct(r.won / r.n)}</b></td><td class="r num muted">${pct(r.ci[0])}–${pct(r.ci[1])}</td></tr>`).join("")}</table></div>
+    <p class="small muted">Calibration slope ${fit.s.toFixed(2)} (95% interval ${fit.lo.toFixed(2)} to ${fit.hi.toFixed(2)}). A slope of 1 means the odds were right on average; below 1 they were too extreme, above 1 too cautious. ${over ? "We" : "Following a rule written before the event, we"} don’t change the odds mid-event from these numbers: in simulations, a slope fitted on 40 matches had an interval about 1.8 wide and made the next 60 forecasts worse in 59% to 67% of runs. <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/blob/main/research/calibration.md">The calibration study</a></p>`;
 }
 function renderRound1(s) {
   const fmt = s.stage === 3 ? "best-of-three" : "single map";
