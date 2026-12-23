@@ -285,7 +285,8 @@ def parse_matches(text: str) -> tuple[list[dict], int]:
             t = find_templates(p[k], "Map")
             if t:
                 m = parse_map(t[0][2])
-                if m:
+                # In a match still under way, a map without finished=true only has a running score.
+                if m and (flagged or split_params(t[0][2])[1].get("finished", "").lower() in TRUE):
                     maps.append(m)
         w1 = sum(m["winner"] == 1 for m in maps)
         w2 = sum(m["winner"] == 2 for m in maps)

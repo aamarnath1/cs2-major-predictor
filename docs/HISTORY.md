@@ -59,9 +59,15 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
   Grand Final, and the task was turned off on 2026-12-21. `web/data.json` at that commit is the
   final snapshot.
 - **Gaps:** Stage 1 Round 2 (8 matches) was played between two refreshes and was never logged.
-- **Feed error, 2026-11-29 13:13 UTC:** Liquipedia briefly listed Imperial as beating PARIVISION,
-  so one refresh logged six Stage 2 Round 4 pairings that never happened. Corrected an hour later;
-  those entries were never scored.
+- **Live scores read as results (our bug, found and fixed 2026-12-23).** On 2026-11-29 at 13:13 UTC one
+  refresh logged six Stage 2 Round 4 pairings that never happened. We first blamed Liquipedia. The page
+  history shows it was correct: Imperial led PARIVISION 7–5 at half-time of map 3, the match was not
+  marked finished, and `parse_matches` counted the running score as a map win. Replaying all 800 page
+  revisions, this misread 16 matches at some point, for up to 66 minutes. Four published refreshes
+  showed a wrong winner (Eternal Fire–Liquid, Imperial–MIBR, Imperial–PARIVISION, FURIA–Natus Vincere).
+  The six pairings are the only forecasts logged from those four, and they were never scored.
+  Unfinished maps no longer count. Two of the 16 still read wrong for a while (12 minutes and 39
+  seconds) because the page itself was wrong; #33 covers those.
 
 ## Final results
 
@@ -136,7 +142,7 @@ the same as the model alone.
   Vitality (apEX in for jL) went 3-1 in Stage 3 and then lost their quarter-final. That supports
   leaving roster flags out of the odds until a backtest shows a gain.
 - **Operations mattered more than expected.** A fixed refresh schedule missed a whole Swiss round,
-  and one Liquipedia edit briefly logged six pairings that never happened. The frozen cards,
+  and our parser once took a live score for a result, which logged six pairings that never happened. The frozen cards,
   append-only forecast log and pre-cutoff checks held up throughout.
 
 ### What to change for the next Major
