@@ -59,6 +59,10 @@ a cluster bootstrap before they are quoted as evidence, so most rows also carry 
 | P1 | Ensemble cards against seed-order cards at past Majors | mean difference 0.0 picks per stage (−1.0 to +1.0); 5 wins, 2 ties, 4 losses | 11 stages | Not detected |
 | P2 | Card forecasts against outcomes at past Majors | 43.0 correct picks expected, 48 observed; 3.7 coins expected, 5 observed | 11 stages | Descriptive |
 | P3 | Our 3-0 picks at Singapore | 0 of 6 went 3-0; 5 of the 6 advanced | 6 | Descriptive |
+| P4 | Strategy A: strongest teams in the advance slots (#30) | cleared 13 of 32 against 15 for the current card; difference −6 points (97.5% CI −26 to +16); mean correct −0.41 (95% CI −0.87 to −0.03) | 32 Swiss stages, 18 events | Descriptive: could only detect 32 points. Not shipped |
+| P5 | Strategy B: seed card when our simulated edge is under 9 points (#31) | cleared 14 of 32 against 15; difference −3 points (97.5% CI −15 to +10) | same 32 | Descriptive: could only detect 18 points. Not shipped |
+| P6 | Current card against the seed card | cleared 15 against 14 (−22 to +11 points, seed minus current); mean correct 4.38 against 4.28 | same 32 | Descriptive |
+| P7 | Our 3-0 picks beyond Singapore | 20 of 64 went 3-0 (20.9 expected); 51 advanced (51.8 expected) | same 32 | Descriptive |
 
 ## Data issues
 

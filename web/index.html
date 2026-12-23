@@ -412,8 +412,8 @@ footer a { color: var(--ink-2); }
     </ol></div>
     <div class="card"><h3>For the next Major</h3><ol>
       <li>Checked the top-tier drop: no rating fix found, and too few elite matches to settle it <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/29">#29</a></li>
-      <li>Rethink the 3-0 picks <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/30">#30</a></li>
-      <li>Choose cards against the seed-order card, not alone <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a></li>
+      <li>Checked the 3-0 picks: on 32 past Swiss stages 20 of 64 landed, as expected, so the search stays <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/30">#30</a></li>
+      <li>Done: each card will show how it compares with the seed-order card. Falling back to seeds did not help in the replay <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a></li>
       <li>Optimise each playoff challenge separately <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
       <li>Refresh from the match schedule, not a fixed clock <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/33">#33</a></li>
       <li>Collect expert cards for every stage <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/34">#34</a></li>
@@ -855,6 +855,7 @@ function renderStage() {
   $("#sheet").innerHTML = `<div class="sheet">${cols}</div>
     ${live ? `<div class="card verdict"><strong class="big num">${hits}/10</strong><span class="ink2">${done ? `correct · ${hits >= 5 ? "coin upgraded" : "short of the 5 needed"}` : `correct so far · ${misses} wrong · ${alive} still alive`}</span></div>` : ""}
     ${compare}
+    ${s.vs_seed ? `<p class="small muted" style="margin:8px 0 0">Against the seed-order card, in the simulations ${s.pick_locked ? "from when the card was locked" : "so far"}: ours gets more picks right in ${pct(s.vs_seed.p_more)}, the same number in ${pct(s.vs_seed.p_same)} and fewer in ${pct(s.vs_seed.p_fewer)}. It clears the stage in ${pct(s.vs_seed.p_clear)}, the seed card in ${pct(s.vs_seed.p_clear_seed)}. On 32 past Swiss stages the two cleared about as often: ours 15, seeds 14.</p>` : ""}
     ${done ? "" : `<div class="shareRow"><button class="btn" id="shareBtn">Download this card as an image</button><span class="small muted">Handy for Reddit or Discord.</span></div>
     ${s.seeds_known && s.outcomes?.length ? `<details class="more" id="whatIf"><summary>What if…? Lock in a result and see what changes</summary><div>
       <p class="details-copy">Choose a team and a finish. We keep only the simulations where that happened and recount everything else.</p>
