@@ -21,7 +21,7 @@ ships. The test and its pass bar are written down before the test is run.
 | 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Done: comparison built, no fallback | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
 | 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Done: each challenge counts on its own | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
 | 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Done: built and replayed. The live task still has to be set up | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
-| 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
+| 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Playoff comparison built. Collect cards the day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
 | 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Done: live table built, rule set. A frozen correction awaits its test | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
 | 8 | [Keep the market as a check, not an input](#8-keep-the-market-as-a-check-not-an-input) | Policy | Done: policy stated on the model page | [#36](https://github.com/aamarnath1/cs2-major-predictor/issues/36) |
 
@@ -152,6 +152,17 @@ expert comparison until the event ended.
 playoff card the same seed-order and expert comparison as the Swiss stages from the start.
 
 **Done when:** every stage, the playoffs included, shows the expert comparison before it locks.
+
+**Result (page built, collection still to do):** the Playoffs tab now shows our card beside the
+seed-order card and any expert cards, from the moment the bracket is set. All are scored on the same
+simulations. The Swiss stages already had this.
+
+**The day before each lock:** add complete cards to `stages` in `research/pundits.json`, under `"1"`,
+`"2"`, `"3"` or `"P"`, with `source`, `via`, `url`, `published` and `picks`. Playoff `picks` is a list of
+seven teams: the winners of quarter-finals 1–4 and semi-finals 1–2, then the champion. The quarter-finals are
+seeds 1 v 8, 4 v 5, 2 v 7 and 3 v 6, in that order. Copy only full cards read on the linked page, and
+never fill in a missing pick. Then run `python -m pytest -q tests/test_pundits.py`, which checks the
+format, the team names and that each card was published by the day of the lock, and `python -m cs2p.run`.
 
 ## 7. Track calibration during the event
 

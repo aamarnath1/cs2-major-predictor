@@ -416,7 +416,7 @@ footer a { color: var(--ink-2); }
       <li>Done: each card will show how it compares with the seed-order card. Falling back to seeds did not help in the replay <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/31">#31</a></li>
       <li>Done: the playoff card now counts each challenge on its own, and shows its chance of clearing each one <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/32">#32</a></li>
       <li>Built: refreshes follow the match schedule, and a new result counts only once reads 15 minutes apart agree <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/33">#33</a></li>
-      <li>Collect expert cards for every stage <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/34">#34</a></li>
+      <li>Built: the playoff card is compared with the seed-order card and expert cards before it locks. Next: collect expert cards for every stage <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/34">#34</a></li>
       <li>Done: calibration shows on the report card as results arrive, and it never changes the odds mid-event <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/35">#35</a></li>
       <li>Done: the betting market stays a check, not an input, and the model page now says so <a style="color:var(--accent-text)" href="https://github.com/aamarnath1/cs2-major-predictor/issues/36">#36</a></li>
     </ol></div>
@@ -937,19 +937,39 @@ function finalScores(s) {  // correct picks once a stage is over: ours, a seed-o
   const bySeed = { "3-0": [], "3-1/3-2": [], "0-3": [] };
   s.teams.forEach(t => { const k = t.seed <= 2 ? "3-0" : t.seed <= 8 ? "3-1/3-2" : t.seed >= 15 ? "0-3" : null; if (k) bySeed[k].push(t.team); });
   const experts = (D.pundits?.stages?.[String(s.stage)] || []).map(c => sc(c.picks)).sort((a, b) => a - b);
-  const m = experts.length, median = m ? (m % 2 ? experts[(m - 1) / 2] : (experts[m / 2 - 1] + experts[m / 2]) / 2) : null;
-  return { ours: sc(s.picks), seeds: sc(bySeed), experts, median };
+  return { ours: sc(s.picks), seeds: sc(bySeed), experts, median: median(experts) };
 }
+function median(sorted) {
+  const m = sorted.length;
+  return m ? (m % 2 ? sorted[(m - 1) / 2] : (sorted[m / 2 - 1] + sorted[m / 2]) / 2) : null;
+}
+const PO_ORDER = ["R1M1", "R1M2", "R1M3", "R1M4", "R2M1", "R2M2", "R3M1"];
+// Valve scores the three separately: 2+ quarter-finals, 1+ semi-final, the champion
+const challengesCleared = h => (h.slice(0, 4).filter(Boolean).length >= 2) + h.slice(4, 6).some(Boolean) + h[6];
 function playoffScores(p) {  // final playoff card: ours and a card that always picks the better playoff seed
-  const order = ["R1M1", "R1M2", "R1M3", "R1M4", "R2M1", "R2M2", "R3M1"];
+  const order = PO_ORDER;
   const better = (a, b) => p.seeds.indexOf(a) <= p.seeds.indexOf(b) ? a : b;
   const seedPicks = order.slice(0, 4).map(k => better(p.slots[k].a, p.slots[k].b));
   seedPicks.push(better(seedPicks[0], seedPicks[1]), better(seedPicks[2], seedPicks[3]));
   seedPicks.push(better(seedPicks[4], seedPicks[5]));
   const hits = picks => picks.map((t, i) => t === p.slots[order[i]].winner);
-  const challenges = h => (h.slice(0, 4).filter(Boolean).length >= 2) + h.slice(4, 6).some(Boolean) + h[6];  // Valve scores the three separately
-  const o = hits(p.picks), sd = hits(seedPicks);
-  return { ours: o.filter(Boolean).length, seeds: sd.filter(Boolean).length, oursCh: challenges(o), seedsCh: challenges(sd) };
+  const o = hits(p.picks), sd = hits(seedPicks), count = h => h.filter(Boolean).length;
+  const experts = (p.compare || []).filter(c => c.url).map(c => count(hits(c.picks))).sort((a, b) => a - b);
+  return { ours: count(o), seeds: count(sd), oursCh: challengesCleared(o), seedsCh: challengesCleared(sd), experts, median: median(experts) };
+}
+function playoffCompare(P) {  // our playoff card beside the seed-order card and published expert cards
+  if (!P.picks || !P.compare) return "";
+  const live = P.status !== "upcoming", done = P.status === "complete", nExperts = P.compare.filter(c => c.url).length;
+  const win = PO_ORDER.map(k => P.slots[k]?.winner), out = new Set(Object.values(P.slots).filter(m => m.winner).map(m => m.winner === m.a ? m.b : m.a));
+  const rows = [{ source: "Our model", picks: P.picks, p_challenges: P.p_challenges, expected_correct: P.expected_correct, us: true }, ...P.compare].map(c => {
+    const hit = c.picks.map((t, i) => t === win[i]), miss = c.picks.filter((t, i) => !hit[i] && (win[i] || out.has(t))).length, h = hit.filter(Boolean).length;
+    return { ...c, h, miss, open: 7 - h - miss, cleared: challengesCleared(hit), mean: c.p_challenges.reduce((a, p) => a + p, 0) };
+  }).sort((a, b) => done ? b.cleared - a.cleared || b.h - a.h : b.mean - a.mean);
+  const name = r => r.url ? `<a href="${esc(r.url)}" rel="noopener">${esc(r.source)}</a>${r.via ? ` <span class="muted small">via ${esc(r.via)}</span>` : ""}` : esc(r.source);
+  return `<h3 style="margin:22px 0 10px">How the card compares</h3>
+    <div class="card scroll"><table class="tbl"><tr><th>Card</th><th>Champion pick</th>${live ? "<th>Right · wrong · alive</th>" : ""}${done ? `<th class="r">Challenges cleared</th>` : `<th class="r">2+ quarter-finals</th><th class="r">1+ semi-final</th><th class="r">Champion</th>`}</tr>${rows.map(r =>
+    `<tr class="${r.us ? "us" : ""}"><td>${name(r)}</td><td>${teamLabel(r.picks[6])}</td>${live ? `<td><span class="score3"><span class="h">✓ ${r.h}</span><span class="m">✗ ${r.miss}</span><span class="o">• ${r.open}</span></span></td>` : ""}${done ? `<td class="r num">${r.cleared} of 3</td>` : r.p_challenges.map(p => `<td class="r num">${pct(p)}</td>`).join("")}</tr>`).join("")}</table></div>
+    <p class="small muted" style="margin-top:8px">${done ? "" : `Chance of clearing each challenge${live ? " from here" : ""}, in our own simulations. They naturally favour the card built from them. `}The seed-order card always picks the better playoff seed. ${nExperts ? "Expert cards are copied from the linked pages, published before the lock." : `No complete expert cards ${live ? "were" : "have been"} collected${live ? "" : " yet"}.`}</p>`;
 }
 function scoreSet(s, picks) {
   const want = s.outcome_cols.map(t => picks[t] === undefined ? -1 : picks[t]);
@@ -1040,7 +1060,7 @@ function renderPlayoffs() {
     : P.p_challenges === undefined ? `Bracket set. These 7 picks get ${P.expected_correct.toFixed(1)} right on average.`
     : `Bracket set. Simulated chance of clearing each challenge: ${pct(P.p_challenges[0])} for 2+ quarter-finals, ${pct(P.p_challenges[1])} for 1+ semi-final and ${pct(P.p_challenges[2])} for the champion. That is ${P.p_challenges.reduce((a, p) => a + p, 0).toFixed(1)} of 3 on average, with ${P.expected_correct.toFixed(1)} of 7 picks right.`;
   $("#stageNote").innerHTML = `<div class="note">${note}</div>`;
-  $("#sheet").innerHTML = `<div class="card bracket"><div><div class="cardTitle">Quarter-finals</div>${[0, 1, 2, 3].map(box).join("")}</div><div><div class="cardTitle">Semi-finals</div>${[4, 5].map(box).join("")}</div><div><div class="cardTitle">Grand Final · Bo5</div>${box(6)}</div></div>`;
+  $("#sheet").innerHTML = `<div class="card bracket"><div><div class="cardTitle">Quarter-finals</div>${[0, 1, 2, 3].map(box).join("")}</div><div><div class="cardTitle">Semi-finals</div>${[4, 5].map(box).join("")}</div><div><div class="cardTitle">Grand Final · Bo5</div>${box(6)}</div></div>${playoffCompare(P)}`;
 }
 
 /* ---------------- round 1 ---------------- */
@@ -1121,7 +1141,7 @@ function renderScorecard() {
   const fins = D.stages.filter(st => st.status === "complete" && st.picks).map(st => ({ st, ...finalScores(st) }));
   const po = D.playoffs?.status === "complete" && D.playoffs.picks ? playoffScores(D.playoffs) : null;
   $("#scPickem").innerHTML = fins.length ? `<h3>Pick’em cards</h3><div class="scroll"><table class="tbl"><tr><th>Stage</th><th class="r">Our card</th><th class="r">Seed-order card</th><th class="r">Expert cards (median)</th></tr>${fins.map(f =>
-    `<tr><td>Stage ${f.st.stage}</td><td class="r num"><b>${f.ours}/10</b></td><td class="r num">${f.seeds}/10</td><td class="r num">${f.experts.length ? `${f.median}/10 <span class="muted small">(${f.experts.length} cards)</span>` : "–"}</td></tr>`).join("")}${po ? `<tr><td>Playoffs</td><td class="r num"><b>${po.ours}/7</b> <span class="muted small">(${po.oursCh} of 3 challenges)</span></td><td class="r num">${po.seeds}/7 <span class="muted small">(${po.seedsCh} of 3)</span></td><td class="r num">–</td></tr>` : ""}</table></div>
+    `<tr><td>Stage ${f.st.stage}</td><td class="r num"><b>${f.ours}/10</b></td><td class="r num">${f.seeds}/10</td><td class="r num">${f.experts.length ? `${f.median}/10 <span class="muted small">(${f.experts.length} cards)</span>` : "–"}</td></tr>`).join("")}${po ? `<tr><td>Playoffs</td><td class="r num"><b>${po.ours}/7</b> <span class="muted small">(${po.oursCh} of 3 challenges)</span></td><td class="r num">${po.seeds}/7 <span class="muted small">(${po.seedsCh} of 3)</span></td><td class="r num">${po.experts.length ? `${po.median}/7 <span class="muted small">(${po.experts.length} cards)</span>` : "–"}</td></tr>` : ""}</table></div>
     <p class="small muted">Each Swiss stage is one challenge: 5 of 10 right${po ? ". The playoffs are three: 2+ quarter-finals, 1+ semi-final and the champion" : ""}. Our cards cleared ${fins.filter(f => f.ours >= 5).length + (po?.oursCh || 0)} of ${fins.length + (po ? 3 : 0)} challenges; the seed-order card cleared ${fins.filter(f => f.seeds >= 5).length + (po?.seedsCh || 0)}. Our match odds held up better than our cards: every pick needs an exact finish (3-0, 0-3, or advancing with exactly 3-1 or 3-2), so a small edge per match buys very little.</p>` : "";
   $("#scTiles").innerHTML = `<div class="ours"><strong class="num">${fav}/${n}</strong>Favourites won (we expected about ${expFav.toFixed(1)})</div>
     <div><strong class="num">${ll.toFixed(3)}</strong>Our log-loss. A 50/50 guess scores 0.693; lower is better</div>

@@ -20,7 +20,7 @@ from cs2p.elo import PROC, EloParams, load_matches, win_prob
 from cs2p.features import build_features, ts_win_prob, TS
 from cs2p.live import READ_GAP, confirmed_state, fixed_rounds, major_matches, simulate_major
 from cs2p.pickem import NEED, head_to_head, optimise, score, seed_picks
-from cs2p.playoffs import all_brackets, challenges_cleared, optimise_bracket
+from cs2p.playoffs import SEED_BRACKET, all_brackets, challenges_cleared, optimise_bracket
 from cs2p.swiss import ADV, ADV_30, ELIM_03, bo5_from_bo3, simulate, upcoming_round
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -292,9 +292,8 @@ def playoff_block(major: dict, po: dict, P: pd.DataFrame | None = None) -> dict:
         picks = saved_card(path, cutoff)
     col = {t: i for i, t in enumerate(names)}
     out.update(seeds=[names[i] for i in sd], picks=None, pick_locked=locked)
-    if not isinstance(picks, list) or not any(
-        picks == [names[sd[j]] for j in bracket] for bracket in all_brackets()
-    ):
+    brackets = [[names[sd[j]] for j in bracket] for bracket in all_brackets()]
+    if picks not in brackets:
         return out
     correct = winners == np.array([col[t] for t in picks])
     c = correct.sum(1)
@@ -306,7 +305,21 @@ def playoff_block(major: dict, po: dict, P: pd.DataFrame | None = None) -> dict:
         status.append("hit" if w == t else "miss" if (w or t in lost) else "open")
     out.update(picks=picks, pick_status=status, p_challenges=challenges_cleared(correct).mean(0).tolist(),
                expected_correct=float(c.mean()), score_dist=(np.bincount(c, minlength=8) / len(c)).tolist())
+    out["compare"] = []
+    for card in [{"source": "Seed-order card", "picks": [names[sd[j]] for j in SEED_BRACKET]}, *expert_cards("P")]:
+        if card["picks"] not in brackets:
+            print(f"Skipped the playoff card from {card['source']}: not a valid bracket for this field.")
+            continue
+        correct = winners == np.array([col[t] for t in card["picks"]])
+        out["compare"].append({**card, "p_challenges": challenges_cleared(correct).mean(0).tolist(),
+                               "expected_correct": float(correct.sum(1).mean())})
     return out
+
+
+def expert_cards(stage: str) -> list[dict]:
+    """Published expert cards for a stage ("1" to "3", or "P" for the playoffs)."""
+    path = OUT.parent / "research" / "pundits.json"
+    return json.loads(path.read_text(encoding="utf-8"))["stages"].get(stage, []) if path.exists() else []
 
 
 def reach_table(major: dict) -> pd.DataFrame:

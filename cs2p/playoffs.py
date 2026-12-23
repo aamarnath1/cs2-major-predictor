@@ -12,6 +12,7 @@ import numpy as np
 from cs2p.swiss import bo5_from_bo3
 
 QF_SEEDS = [(0, 7), (3, 4), (1, 6), (2, 5)]
+SEED_BRACKET = [0, 3, 1, 2, 0, 1, 0]  # the card that always picks the better seed
 
 
 def simulate_bracket(p_bo3: np.ndarray, n_sims: int = 20_000, seed: int = 0) -> np.ndarray:
