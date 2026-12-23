@@ -324,6 +324,7 @@ function renderStatic() {
     `<b>Swiss pairing follows Valve's rules.</b> It reproduced all 325 pairings from 13 past Major stages. A live pairing is wrong only when a result is read wrongly. That happened on Nov 29: our parser took a half-time score in Imperial vs PARIVISION for a win, so one update logged six Round 4 pairings that never happened. They were never scored, and the bug is fixed.`,
     `<b>Tier mix.</b> Most training matches are B-tier. Ratings transfer across tiers through shared opponents, but top-tier calibration rests on a smaller sample.`,
     `<b>No LAN or travel effects.</b> Online and LAN results are weighted equally, and Singapore's timezone isn't modelled.`,
+    `<b>Betting prices are a check, not an input.</b> Polymarket prices are shown beside our odds and never change them. Over the 78 Singapore matches with a final pre-match price, the market’s log-loss was 0.661 to our 0.645, and a 75/25 blend also scored 0.645. We will only reconsider a blend through a test written down before an event and scored over all of it.`,
     `<b>Random seeds are fixed</b> so runs are reproducible. Monte Carlo error on headline odds is about ±0.5 percentage points.`,
   ].map(x => `<li>${x}</li>`).join("");
   $("#research").innerHTML = [

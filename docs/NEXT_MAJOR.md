@@ -23,7 +23,7 @@ ships. The test and its pass bar are written down before the test is run.
 | 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Before Stage 1 starts | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
 | 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
 | 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Done: live table built, rule set. A frozen correction awaits its test | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
-| 8 | [Keep the market as a check, not an input](#8-keep-the-market-as-a-check-not-an-input) | Policy | Before Stage 1 starts | [#36](https://github.com/aamarnath1/cs2-major-predictor/issues/36) |
+| 8 | [Keep the market as a check, not an input](#8-keep-the-market-as-a-check-not-an-input) | Policy | Done: policy stated on the model page | [#36](https://github.com/aamarnath1/cs2-major-predictor/issues/36) |
 
 ## 1. Explain why the edge vanishes among top teams
 
@@ -161,3 +161,5 @@ A 75/25 blend scored 0.645, no better than the model alone.
 reconsidered only through a test registered before the event and scored over the whole event.
 
 **Done when:** no change to the model; the policy is stated on the model page.
+
+**Result (done):** the policy is on the model page, under the model's assumptions. The model is unchanged.
