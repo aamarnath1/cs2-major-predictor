@@ -100,10 +100,13 @@ are saved with each locked card and shown beside it. Falling back to seeds when 
 ## 5. Refresh from the match schedule
 
 **Evidence:** the fixed refresh clock missed all of Stage 1 Round 2 (8 matches never logged).
-One Liquipedia edit briefly logged six pairings that never happened.
+One refresh logged six pairings that never happened, because our parser counted a live score as a
+result. That is fixed. In the Singapore page history, two wrong winners then remain, for 12 minutes
+and for 39 seconds.
 
 **Work:** read the scheduled match times and poll shortly after each expected match end.
-Accept a new result only once two reads, a few minutes apart, agree. Main code: `cs2p/live.py`
+Accept a new result only once two reads agree. A gap of a few minutes would miss the 12-minute error,
+so choose the gap from the page history. Main code: `cs2p/live.py`
 (`fetch_state`) and the scheduled task that runs `python -m cs2p.run`.
 
 **Done when:** a dry run over the Singapore schedule logs every match before the next round

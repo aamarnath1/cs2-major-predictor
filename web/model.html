@@ -321,7 +321,7 @@ function renderStatic() {
   $("#assumptions").innerHTML = [
     `<b>Maps are independent.</b> The Bo5 final conversion assumes each map is an independent draw at the same strength.`,
     `<b>Stand-ins aren't modelled.</b> ${esc(si)} are treated at full strength. A roster-change shrink was only tested on permanent roster changes (and came out at zero), never on stand-ins. Ratings follow team names.`,
-    `<b>Swiss pairing follows Valve's rules.</b> It reproduced all 325 pairings from 13 past Major stages. A live pairing can only be wrong when the results feed is: on Nov 29 Liquipedia briefly listed the wrong winner of Imperial vs PARIVISION, so one update logged six Round 4 pairings that never happened. They were never scored.`,
+    `<b>Swiss pairing follows Valve's rules.</b> It reproduced all 325 pairings from 13 past Major stages. A live pairing is wrong only when a result is read wrongly. That happened on Nov 29: our parser took a half-time score in Imperial vs PARIVISION for a win, so one update logged six Round 4 pairings that never happened. They were never scored, and the bug is fixed.`,
     `<b>Tier mix.</b> Most training matches are B-tier. Ratings transfer across tiers through shared opponents, but top-tier calibration rests on a smaller sample.`,
     `<b>No LAN or travel effects.</b> Online and LAN results are weighted equally, and Singapore's timezone isn't modelled.`,
     `<b>Random seeds are fixed</b> so runs are reproducible. Monte Carlo error on headline odds is about ±0.5 percentage points.`,

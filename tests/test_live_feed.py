@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from cs2p import live
+from cs2p.ingest_liquipedia import parse_matches
 from cs2p.swiss import ADV, ADV_30, simulate
 from cs2p.teams import STAGE1
 
@@ -121,3 +122,24 @@ def test_fetch_reconciles_later_field_with_previous_stage(
             assert state[2]["seeds"] == live.next_stage_seeds(2, state[1])
         else:
             assert state[2]["seeds"] == [name for name, _ in invites + qualifiers]
+
+
+def match(finished: str, *maps: tuple[str, int, int]) -> str:
+    """Wikitext for one match; each map is (finished flag, score 1, score 2)."""
+    body = "".join(f"|map{i}={{{{Map|map=Nuke|finished={f}|t1t={a}|t2t={b}}}}}" for i, (f, a, b) in enumerate(maps, 1))
+    return ("{{Match|opponent1={{TeamOpponent|imp}}|opponent2={{TeamOpponent|pvision}}"
+            f"|date=November 29, 2026 - 18:10 {{{{Abbr/SGT}}}}|finished={finished}{body}}}}}")
+
+
+@pytest.mark.parametrize(
+    ("text", "winners"),
+    [
+        (match("", ("true", 13, 7), ("true", 7, 13), ("", 7, 5)), []),  # Imperial vs PARIVISION at half-time
+        (match("", ("", 7, 5)), []),
+        (match("true", ("true", 13, 7), ("true", 7, 13), ("true", 9, 13)), [2]),
+        (match("", ("true", 13, 7), ("true", 13, 5), ("skip", 0, 0)), [1]),  # decided, match flag not set yet
+        (match("true", ("", 13, 7)), [1]),  # older pages flag only the match
+    ],
+)
+def test_running_score_is_not_a_result(text: str, winners: list[int]) -> None:
+    assert [m["winner"] for m in parse_matches(text)[0]] == winners
