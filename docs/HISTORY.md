@@ -56,6 +56,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-23 | #47 | Refresh from the match schedule (#33): `cs2p.watch`, and new results held until reads 15 minutes apart agree. |
 | 2026-12-23 | #48 | The Playoffs tab compares our card with the seed-order card and published expert cards from the moment the bracket is set (#34). |
 | 2026-12-23 | #49 | Scoring command for the frozen calibration test, written before any match in its window was seen. Production is unchanged. |
+| 2026-12-23 | #50 | The report opens with the result, uses plainer words and gains a “Ready for the next Major” section that replays the new tools on Singapore's data. The market comparison on the site now uses the 78 matches with a final price, like the write-up. |
 
 ## Operations log
 
