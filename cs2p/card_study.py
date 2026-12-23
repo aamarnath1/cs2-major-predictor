@@ -89,8 +89,11 @@ def load_stages() -> list[dict]:
 
 def build_cards(st: dict) -> dict:
     """Choose each strategy's card on one set of simulations and evaluate it on another. No results used."""
-    P, _ = matchup_matrix(load_matches(), [(t, t) for t in st["teams"]], pd.Timestamp(st["start"]), {})
-    return cards_from_matrix(P.values, st["format"] == "all_bo3", st["round1"])
+    if "Singapore" in st["page"]:  # the forecast frozen before the stage, in the same seed order
+        P = np.array(json.loads((ROOT / "outputs" / f"picks_stage{st['page'][-1]}.json").read_text(encoding="utf-8"))["p_bo3"])
+    else:
+        P = matchup_matrix(load_matches(), [(t, t) for t in st["teams"]], pd.Timestamp(st["start"]), {})[0].values
+    return cards_from_matrix(P, st["format"] == "all_bo3", st["round1"])
 
 
 def cards_from_matrix(P: np.ndarray, all_bo3: bool, round1: list) -> dict:

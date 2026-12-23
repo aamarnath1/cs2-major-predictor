@@ -17,8 +17,8 @@ ships. The test and its pass bar are written down before the test is run.
 | # | Change | Area | Must be done | Issue |
 |---|---|---|---|---|
 | 1 | [Explain why the edge vanishes among top teams](#1-explain-why-the-edge-vanishes-among-top-teams) | Model | Done: no fix found; not provable either way | [#29](https://github.com/aamarnath1/cs2-major-predictor/issues/29) |
-| 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Before the field is known | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
-| 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Before Stage 1 locks | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
+| 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Done: no change, too few stages to tell | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
+| 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Done: comparison built, no fallback | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
 | 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Before the playoffs lock | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
 | 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Before Stage 1 starts | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
 | 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
@@ -63,6 +63,11 @@ rate (5+ correct), not the average number correct.
 **Done when:** the replay across past Majors shows whether the rule raises the pass rate. If it
 does, add it to the search in `cs2p/pickem.py`.
 
+**Result (done):** the replay now covers 32 Swiss stages. The rule cleared 13 and the current search
+15, but the sample could only detect a 32-point difference, so nothing changes. In those stages 20
+of our 64 3-0 picks went 3-0, against 20.9 expected. See
+[research/card_strategy.md](../research/card_strategy.md).
+
 ## 3. Choose cards against the seed-order card
 
 **Evidence:** the seed-order card cleared 4 challenges to our 1. The historical replay had already
@@ -74,6 +79,11 @@ Both numbers appear on the report next to the card.
 
 **Done when:** `cs2p/pickem.py` returns the head-to-head win rate against the seed card, the card
 falls back toward seeds when that rate is too low, and the report shows both numbers.
+
+**Result (done, without the fallback):** `head_to_head` in `cs2p/pickem.py` gives both numbers. They
+are saved with each locked card and shown beside it. Falling back to seeds when our edge was under
+9 points cleared 14 of 32 stages against 15, so the fallback was not added. See
+[research/card_strategy.md](../research/card_strategy.md).
 
 ## 4. Optimise each playoff challenge separately
 

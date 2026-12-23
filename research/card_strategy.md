@@ -87,3 +87,83 @@ simulations, and the site will show it beside the card (#31).
 - Stages cleared against the model's expectation.
 - The primary comparison on Majors only and on other events only.
 - Singapore: the same strategies on its three frozen forecasts.
+
+## Results
+
+Computed 2026-12-22. Files: `card_power.json` (cards and power, committed before scoring) and
+`card_results.json`. The study has 32 stages from 18 events, 11 of them past-Major stages.
+
+**Decision: neither strategy ships, and the current search stays (rule 1).** Both comparisons are
+descriptive only.
+
+### Power
+
+| Candidate | Smallest detectable difference in clearing rate | Model's own expected difference |
+|---|---|---|
+| A, strong teams advance | 32 points | −12 points |
+| B, seed fallback (threshold 9 points, plays the seed card in 14 of 32) | 18 points | −2 points |
+
+The bar was 10 points. Both miss it.
+
+### Scores against real results (descriptive)
+
+| Card | Stages cleared, of 32 | Expected by the model | Mean correct | Cleared, minus current (97.5% interval) |
+|---|---|---|---|---|
+| Current | 15 | 12.4 | 4.38 | – |
+| A | 13 | 8.7 | 3.97 | −6 points (−26 to +16) |
+| B | 14 | – | 4.19 | −3 points (−15 to +10) |
+| Seed card | 14 | 9.5 | 4.28 | −3 points (−22 to +11) |
+
+A averaged 0.41 fewer correct picks than the current card (95% interval −0.87 to −0.03).
+
+| Sample | Stages | Current | A | B | Seed card |
+|---|---|---|---|---|---|
+| Majors | 11 | 5 | 3 | 4 | 4 |
+| Other events | 21 | 10 | 10 | 10 | 10 |
+
+### The 3-0 picks
+
+Across the 32 stages the current card made 64 picks to go 3-0. The model expected 20.9 to do it, and
+20 did. It expected 51.8 to advance with any record, and 51 did. At Singapore the count was 0 of 6,
+with 1.6 expected.
+
+### Singapore (descriptive, excluded from the study)
+
+Strategies rebuilt from the three frozen forecasts:
+
+| Stage | Card locked at the event | Current, rebuilt | A | B | Seed card |
+|---|---|---|---|---|---|
+| 1 | 2 | 2 | 5 | 4 | 4 |
+| 2 | 4 | 5 | 5 | 5 | 5 |
+| 3 | 2 | 2 | 3 | 2 | 2 |
+
+The rebuilt cards differ slightly from the locked ones because the simulations use another random
+seed, and several picks are close to tied. In Stage 2 that changed the score from 4 to 5.
+
+Our edge over the seed card in those simulations:
+
+| Stage | More right | Same | Fewer | Clears: ours | Clears: seed card |
+|---|---|---|---|---|---|
+| 1 | 46% | 19% | 35% | 26% | 18% |
+| 2 | 44% | 20% | 36% | 20% | 13% |
+| 3 | 47% | 23% | 30% | 32% | 23% |
+
+### What changed in the product
+
+`cs2p.pickem.head_to_head` compares the card with the seed card. The numbers are saved when a card
+is locked and shown beside it. Singapore's cards were locked before this existed, so the site does
+not show it for them.
+
+### Limits
+
+- Real Pick'em exists only for Majors. The other events pair later rounds by their own rules, while
+  the simulation uses the Major's.
+- For 9 of the 32 stages the seed order is the Valve ranking, not a published seeding.
+- The rating settings were tuned on Jul 2025 – Feb 2026, which overlaps some stages. All cards
+  except the seed card use them.
+- The power figures treat stages as independent.
+
+### Correction
+
+The first run rebuilt Singapore from replayed ratings instead of the frozen forecasts named in the
+plan. It was fixed and rerun. The 32 study stages did not change.

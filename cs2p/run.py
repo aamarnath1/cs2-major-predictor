@@ -19,7 +19,7 @@ from cs2p.bt import fit_bt
 from cs2p.elo import PROC, EloParams, load_matches, win_prob
 from cs2p.features import build_features, ts_win_prob, TS
 from cs2p.live import fetch_state, fixed_rounds, major_matches, simulate_major
-from cs2p.pickem import NEED, optimise, score
+from cs2p.pickem import NEED, head_to_head, optimise, score, seed_picks
 from cs2p.playoffs import all_brackets, optimise_bracket, playoff_challenge
 from cs2p.swiss import ADV, ADV_30, ELIM_03, bo5_from_bo3, simulate, upcoming_round
 
@@ -174,6 +174,7 @@ def stage_block(s: int, st: dict, P: pd.DataFrame, per_rater: dict, major: dict,
     cutoff = PICK_CUTOFFS[s]
     locked = st["status"] != "upcoming" or bool(st["matches"]) or datetime.now(UTC) >= cutoff
     pick_names = saved_card(picks_path, cutoff) if locked and seeds_known else None
+    vs_seed = None
     if pick_names is not None:  # show the Round 1 odds frozen before play, not ratings that already saw the results
         frozen_r1 = json.loads(picks_path.read_text(encoding="utf-8")).get("round1")
         if frozen_r1 and {(m["a"], m["b"]) for m in frozen_r1} == {(m["a"], m["b"]) for m in round1}:
@@ -182,9 +183,10 @@ def stage_block(s: int, st: dict, P: pd.DataFrame, per_rater: dict, major: dict,
         picks, _ = optimise(outcomes)
         pick_names = {LABELS[c]: [cols[t] for t in ts] for c, ts in picks.items()}
         if seeds_known:
-            baselines = {ADV_30: [0, 1], ADV: list(range(2, 8)), ELIM_03: [14, 15]}
+            baselines = seed_picks()
+            vs_seed = {k: round(v, 4) for k, v in head_to_head(outcomes, picks, baselines).items()}
             evidence = {
-                "field": cols, "p_bo3": Ps.tolist(), "round1": round1, "provenance": provenance,
+                "field": cols, "p_bo3": Ps.tolist(), "round1": round1, "provenance": provenance, "vs_seed": vs_seed,
                 "seed_picks": {LABELS[c]: [cols[t] for t in ts] for c, ts in baselines.items()},
             }
             if "Elo" in per_rater:
@@ -196,6 +198,8 @@ def stage_block(s: int, st: dict, P: pd.DataFrame, per_rater: dict, major: dict,
             if not save_card(picks_path, cutoff, pick_names, **evidence):
                 locked = True
                 pick_names = saved_card(picks_path, cutoff)
+    if pick_names is not None and locked:  # as simulated when the card was frozen (absent on older cards)
+        vs_seed = json.loads(picks_path.read_text(encoding="utf-8")).get("vs_seed")
     idx = {t: i for i, t in enumerate(cols)}
     code_of = {v: k for k, v in LABELS.items()}
     if pick_names is not None and not valid_swiss_card(pick_names, idx):
@@ -234,6 +238,7 @@ def stage_block(s: int, st: dict, P: pd.DataFrame, per_rater: dict, major: dict,
         "p_at_least_5": float((sc >= NEED).mean()) if sc is not None else None,
         "expected_correct": float(sc.mean()) if sc is not None else None,
         "score_dist": dist.tolist() if dist is not None else None, "pick_status": status,
+        "vs_seed": vs_seed,
         "matches": st["matches"],
         "round1": round1, "next_round": next_round,
         "visits": visits.round(4).tolist() if visits is not None else None,

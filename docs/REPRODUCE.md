@@ -42,6 +42,7 @@ These print JSON and do not publish a forecast.
 | Broader Bo1 walk-forward comparison | `python -m cs2p.bo1_walkforward` |
 | Roster and low-history sensitivity | `python -m cs2p.roster_research --availability research/vrs_snapshot_publication.json` |
 | Bo1 conversion experiment | `python -m cs2p.bo1_experiment` |
+| Swiss card strategies (writes `research/card_*.json`) | `python -m cs2p.card_study power`, then `score` |
 | Calibration study (writes `research/calibration_*.json`) | `python -m cs2p.calibration power`, then `develop` |
 
 The roster check uses the Valve revision pinned in the

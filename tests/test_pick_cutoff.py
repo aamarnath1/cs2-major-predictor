@@ -38,6 +38,8 @@ def test_stale_feed_preserves_pre_cutoff_swiss_card(
     after = run.stage_block(1, state, matrix, {}, {}, 100)
     assert after["pick_locked"] and after["picks"] == before["picks"]
     assert path.read_bytes() == snapshot
+    assert after["vs_seed"] == before["vs_seed"] == saved["vs_seed"]
+    assert 0 <= saved["vs_seed"]["p_more"] <= 1
 
     path.unlink()
     missing = run.stage_block(1, state, matrix, {}, {}, 100)

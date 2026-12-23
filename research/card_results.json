@@ -1,0 +1,667 @@
+{
+ "rule_1": {
+  "A": "descriptive only",
+  "B": "descriptive only"
+ },
+ "all": {
+  "stages": 32,
+  "events": 18,
+  "cleared": {
+   "current": 15,
+   "A": 13,
+   "B": 14,
+   "seed": 14
+  },
+  "mean_correct": {
+   "current": 4.375,
+   "A": 3.96875,
+   "B": 4.1875,
+   "seed": 4.28125
+  },
+  "model_expected_cleared": {
+   "current": 12.4408,
+   "A": 8.7125,
+   "seed": 9.5447
+  },
+  "three_zero_picks": {
+   "picks": 64,
+   "expected_3_0": 20.9425,
+   "went_3_0": 20,
+   "expected_advance": 51.7548,
+   "advanced": 51
+  },
+  "A": {
+   "cleared_difference": -0.0625,
+   "ci_97.5": [
+    -0.25806451612903225,
+    0.16
+   ],
+   "better": 3,
+   "worse": 5,
+   "correct_difference": -0.40625,
+   "correct_ci_95": [
+    -0.8695652173913043,
+    -0.027777777777777776
+   ]
+  },
+  "B": {
+   "cleared_difference": -0.03125,
+   "ci_97.5": [
+    -0.15384615384615385,
+    0.1
+   ],
+   "better": 1,
+   "worse": 2,
+   "correct_difference": -0.1875,
+   "correct_ci_95": [
+    -0.47624223602484467,
+    0.14705882352941177
+   ]
+  },
+  "seed": {
+   "cleared_difference": -0.03125,
+   "ci_97.5": [
+    -0.21739130434782608,
+    0.11429945054945134
+   ],
+   "better": 4,
+   "worse": 5,
+   "correct_difference": -0.09375,
+   "correct_ci_95": [
+    -0.52,
+    0.3103448275862069
+   ]
+  }
+ },
+ "decision": "No candidate ships. The current search stays.",
+ "majors": {
+  "stages": 11,
+  "events": 4,
+  "cleared": {
+   "current": 5,
+   "A": 3,
+   "B": 4,
+   "seed": 4
+  },
+  "mean_correct": {
+   "current": 4.181818181818182,
+   "A": 3.6363636363636362,
+   "B": 4.090909090909091,
+   "seed": 4.363636363636363
+  },
+  "model_expected_cleared": {
+   "current": 3.7112,
+   "A": 2.6794000000000002,
+   "seed": 2.406
+  },
+  "three_zero_picks": {
+   "picks": 22,
+   "expected_3_0": 6.5715,
+   "went_3_0": 9,
+   "expected_advance": 17.0335,
+   "advanced": 18
+  },
+  "A": {
+   "cleared_difference": -0.18181818181818182,
+   "ci_97.5": [
+    -0.3333333333333333,
+    0.0
+   ],
+   "better": 0,
+   "worse": 2,
+   "correct_difference": -0.5454545454545454,
+   "correct_ci_95": [
+    -0.6666666666666666,
+    -0.4
+   ]
+  },
+  "B": {
+   "cleared_difference": -0.09090909090909091,
+   "ci_97.5": [
+    -0.2727272727272727,
+    0.0
+   ],
+   "better": 0,
+   "worse": 1,
+   "correct_difference": -0.09090909090909091,
+   "correct_ci_95": [
+    -0.75,
+    0.5
+   ]
+  },
+  "seed": {
+   "cleared_difference": -0.09090909090909091,
+   "ci_97.5": [
+    -0.2727272727272727,
+    0.0
+   ],
+   "better": 2,
+   "worse": 3,
+   "correct_difference": 0.18181818181818182,
+   "correct_ci_95": [
+    -0.6666666666666666,
+    1.0
+   ]
+  }
+ },
+ "other_events": {
+  "stages": 21,
+  "events": 16,
+  "cleared": {
+   "current": 10,
+   "A": 10,
+   "B": 10,
+   "seed": 10
+  },
+  "mean_correct": {
+   "current": 4.476190476190476,
+   "A": 4.142857142857143,
+   "B": 4.238095238095238,
+   "seed": 4.238095238095238
+  },
+  "model_expected_cleared": {
+   "current": 8.7296,
+   "A": 6.0331,
+   "seed": 7.1387
+  },
+  "three_zero_picks": {
+   "picks": 42,
+   "expected_3_0": 14.371,
+   "went_3_0": 11,
+   "expected_advance": 34.7213,
+   "advanced": 33
+  },
+  "A": {
+   "cleared_difference": 0.0,
+   "ci_97.5": [
+    -0.2631578947368421,
+    0.29411764705882354
+   ],
+   "better": 3,
+   "worse": 3,
+   "correct_difference": -0.3333333333333333,
+   "correct_ci_95": [
+    -1.0,
+    0.3125
+   ]
+  },
+  "B": {
+   "cleared_difference": 0.0,
+   "ci_97.5": [
+    -0.16666666666666666,
+    0.16666666666666666
+   ],
+   "better": 1,
+   "worse": 1,
+   "correct_difference": -0.23809523809523808,
+   "correct_ci_95": [
+    -0.55,
+    0.13636363636363635
+   ]
+  },
+  "seed": {
+   "cleared_difference": 0.0,
+   "ci_97.5": [
+    -0.25,
+    0.19047619047619047
+   ],
+   "better": 2,
+   "worse": 2,
+   "correct_difference": -0.23809523809523808,
+   "correct_ci_95": [
+    -0.7777777777777778,
+    0.1875
+   ]
+  }
+ },
+ "singapore": {
+  "stages": 3,
+  "events": 1,
+  "cleared": {
+   "current": 1,
+   "A": 2,
+   "B": 1,
+   "seed": 1
+  },
+  "mean_correct": {
+   "current": 3.0,
+   "A": 4.333333333333333,
+   "B": 3.6666666666666665,
+   "seed": 3.6666666666666665
+  },
+  "model_expected_cleared": {
+   "current": 0.7758,
+   "A": 0.6254,
+   "seed": 0.5417
+  },
+  "three_zero_picks": {
+   "picks": 6,
+   "expected_3_0": 1.5623,
+   "went_3_0": 0,
+   "expected_advance": 4.482200000000001,
+   "advanced": 5
+  }
+ },
+ "stage_scores": [
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Europe/Qualifier A",
+   "start": "2024-08-21",
+   "seed_source": "page",
+   "correct": {
+    "current": 3,
+    "A": 3,
+    "seed": 6,
+    "B": 3
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "YaLLa Compass/2024/Fall/Contenders Stage",
+   "start": "2024-09-30",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 2,
+    "A": 2,
+    "seed": 2,
+    "B": 2
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Americas",
+   "start": "2024-11-12",
+   "seed_source": "page",
+   "correct": {
+    "current": 7,
+    "A": 6,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Europe A",
+   "start": "2024-11-17",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 5,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Europe B",
+   "start": "2024-11-21",
+   "seed_source": "page",
+   "correct": {
+    "current": 2,
+    "A": 4,
+    "seed": 2,
+    "B": 2
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Opening Stage",
+   "start": "2024-11-30",
+   "seed_source": "page",
+   "correct": {
+    "current": 3,
+    "A": 2,
+    "seed": 3,
+    "B": 3
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Elimination Stage",
+   "start": "2024-12-05",
+   "seed_source": "page",
+   "correct": {
+    "current": 7,
+    "A": 7,
+    "seed": 5,
+    "B": 7
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "ESL/Pro League/Season 21/Stage 1",
+   "start": "2025-03-01",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 5,
+    "A": 6,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "ESL/Pro League/Season 21/Stage 2",
+   "start": "2025-03-07",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 10,
+    "A": 6,
+    "seed": 8,
+    "B": 8
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2025/Bucharest",
+   "start": "2025-04-06",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 2,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Europe",
+   "start": "2025-04-14",
+   "seed_source": "page",
+   "correct": {
+    "current": 1,
+    "A": 3,
+    "seed": 1,
+    "B": 1
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2025/Astana",
+   "start": "2025-05-10",
+   "seed_source": "page",
+   "correct": {
+    "current": 3,
+    "A": 2,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Stage 1",
+   "start": "2025-06-03",
+   "seed_source": "page",
+   "correct": {
+    "current": 4,
+    "A": 2,
+    "seed": 6,
+    "B": 4
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Stage 2",
+   "start": "2025-06-07",
+   "seed_source": "page",
+   "correct": {
+    "current": 2,
+    "A": 3,
+    "seed": 3,
+    "B": 2
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Stage 3",
+   "start": "2025-06-12",
+   "seed_source": "page",
+   "correct": {
+    "current": 6,
+    "A": 5,
+    "seed": 3,
+    "B": 3
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "Exort/Proving Grounds/Season 3",
+   "start": "2025-08-10",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 4,
+    "A": 6,
+    "seed": 3,
+    "B": 4
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "FISSURE/Playground/2",
+   "start": "2025-09-12",
+   "seed_source": "page",
+   "correct": {
+    "current": 3,
+    "A": 4,
+    "seed": 3,
+    "B": 3
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "ESL/Pro League/Season 22/Stage 1",
+   "start": "2025-09-28",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 4,
+    "A": 5,
+    "seed": 4,
+    "B": 4
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2025/Masters",
+   "start": "2025-10-26",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 4,
+    "seed": 3,
+    "B": 3
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "StarLadder/2025/Major/Stage 1",
+   "start": "2025-11-24",
+   "seed_source": "page",
+   "correct": {
+    "current": 2,
+    "A": 3,
+    "seed": 6,
+    "B": 2
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "StarLadder/2025/Major/Stage 2",
+   "start": "2025-11-29",
+   "seed_source": "page",
+   "correct": {
+    "current": 3,
+    "A": 2,
+    "seed": 4,
+    "B": 3
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "StarLadder/2025/Major/Stage 3",
+   "start": "2025-12-04",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 4,
+    "seed": 4,
+    "B": 5
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2026/Cluj-Napoca",
+   "start": "2026-02-14",
+   "seed_source": "page",
+   "correct": {
+    "current": 7,
+    "A": 6,
+    "seed": 6,
+    "B": 6
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "ESL/Pro League/Season 23/Online Stage/Stage 1",
+   "start": "2026-03-01",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 3,
+    "A": 2,
+    "seed": 4,
+    "B": 3
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "ESL/Pro League/Season 23/Online Stage/Stage 2",
+   "start": "2026-03-06",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 5,
+    "A": 2,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2026/Astana",
+   "start": "2026-05-09",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 6,
+    "A": 5,
+    "seed": 6,
+    "B": 6
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "Intel Extreme Masters/2026/Cologne/Stage 1",
+   "start": "2026-06-02",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 5,
+    "seed": 4,
+    "B": 5
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "Intel Extreme Masters/2026/Cologne/Stage 2",
+   "start": "2026-06-06",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 4,
+    "seed": 7,
+    "B": 7
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "Intel Extreme Masters/2026/Cologne/Stage 3",
+   "start": "2026-06-11",
+   "seed_source": "page",
+   "correct": {
+    "current": 4,
+    "A": 3,
+    "seed": 3,
+    "B": 4
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "XSE Pro League/2026",
+   "start": "2026-07-01",
+   "seed_source": "page",
+   "correct": {
+    "current": 6,
+    "A": 5,
+    "seed": 3,
+    "B": 6
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "ESL/Pro League/Season 24",
+   "start": "2026-10-03",
+   "seed_source": "vrs",
+   "correct": {
+    "current": 4,
+    "A": 4,
+    "seed": 4,
+    "B": 4
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2026/Masters",
+   "start": "2026-10-24",
+   "seed_source": "page",
+   "correct": {
+    "current": 4,
+    "A": 5,
+    "seed": 4,
+    "B": 4
+   },
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2026/Singapore/Stage 1",
+   "start": "2026-11-24",
+   "seed_source": "page",
+   "correct": {
+    "current": 2,
+    "A": 5,
+    "seed": 4,
+    "B": 4
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2026/Singapore/Stage 2",
+   "start": "2026-11-28",
+   "seed_source": "page",
+   "correct": {
+    "current": 5,
+    "A": 5,
+    "seed": 5,
+    "B": 5
+   },
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2026/Singapore/Stage 3",
+   "start": "2026-12-02",
+   "seed_source": "page",
+   "correct": {
+    "current": 2,
+    "A": 3,
+    "seed": 2,
+    "B": 2
+   },
+   "B_plays": "seed"
+  }
+ ]
+}
