@@ -7,7 +7,10 @@ qualifiers 9-16 by Swiss record then Buchholz.
 """
 
 import functools
+import json
 from collections import Counter
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 import pandas as pd
@@ -26,6 +29,12 @@ PLAYOFF_PAGE = "PGL/2026/Singapore/Playoffs"
 PLAYOFF_SLOTS = ["R1M1", "R1M2", "R1M3", "R1M4", "R2M1", "R2M2", "R3M1"]
 INVITES = {1: [], 2: teams.STAGE2_INVITES, 3: teams.STAGE3_INVITES}
 DISPLAY = {v.casefold(): d for d, v in ALL_TEAMS}
+# A new result counts once every read over this long agrees. The longest wrong result on the Singapore
+# pages stood for 12 minutes (cs2p/watch_replay.py).
+READ_GAP = timedelta(minutes=15)
+HELD = PROC / "held_results.json"
+PUBLISHED = PROC.parents[1] / "web" / "data.json"
+Confirm = Callable[[str, list[dict]], list[dict]]
 
 
 @functools.cache
@@ -35,8 +44,53 @@ def _team_maps() -> tuple[dict, dict]:
     return tmap, dict(zip(tm.code, tm.liquipedia_name))
 
 
-def fetch_state(max_age_h: float = 0.25) -> dict[int, dict]:
-    """Return {stage: {seeds, matches, status}} with team names as display names."""
+def result_key(scope: str, m: dict) -> str:
+    """Identify a result: stage (or "P"), year, round or slot, the pair and the winner."""
+    return "|".join([scope, str(m["date"])[:4], str(m["round"]), *sorted((m["a"], m["b"])), m["winner"]])
+
+
+def published_results() -> set[str]:
+    """Results already on the site, which don't need confirming again."""
+    if not PUBLISHED.exists():
+        return set()
+    data = json.loads(PUBLISHED.read_text(encoding="utf-8"))
+    out = {result_key(str(s["stage"]), m) for s in data["stages"] for m in s["matches"] or []}
+    return out | {result_key("P", {**m, "round": slot})
+                  for slot, m in data["playoffs"].get("slots", {}).items() if m["winner"]}
+
+
+def confirmed_state(max_age_h: float = 0.25, now: datetime | None = None) -> tuple[dict, list[str]]:
+    """fetch_state without results that are too new to trust. Returns (state, results still held)."""
+    now = now or datetime.now(UTC)
+    published = published_results()
+    before = json.loads(HELD.read_text(encoding="utf-8")) if HELD.exists() else {}
+    first_read: dict[str, str] = {}  # rebuilt on every read, so a result that disappears starts over
+    held = []
+
+    def confirm(scope: str, matches: list[dict]) -> list[dict]:
+        keep = []
+        for m in matches:
+            if None not in (m["a"], m["b"], m["winner"]):  # unmapped teams must still fail loudly
+                key = result_key(scope, m)
+                if key not in published:
+                    first_read[key] = before.get(key, now.isoformat())
+                    if now - datetime.fromisoformat(first_read[key]) < READ_GAP:
+                        held.append(key)
+                        continue
+            keep.append(m)
+        return keep
+
+    try:
+        state = fetch_state(max_age_h, confirm)
+    finally:
+        HELD.write_text(json.dumps(first_read, indent=1), encoding="utf-8")
+    return state, held
+
+
+def fetch_state(max_age_h: float = 0.25, confirm: Confirm = lambda scope, matches: matches) -> dict[int, dict]:
+    """Return {stage: {seeds, matches, status}} with team names as display names.
+
+    `confirm` receives each page's results and returns the ones to use."""
     pages = fetch_pages(list(STAGE_PAGES.values()) + [PLAYOFF_PAGE], max_age_h=max_age_h)  # refresh cache
     tmap, lp = _team_maps()
     state = {}
@@ -55,6 +109,7 @@ def fetch_state(max_age_h: float = 0.25) -> dict[int, dict]:
              "b": DISPLAY.get(m["team2"].casefold()), "winner": DISPLAY.get(m["winner"].casefold())}
             for m in st["matches"]
         ]
+        matches = confirm(str(n), matches)
         if n > 1 and state[n - 1]["status"] == "complete":
             # Seeding follows from the rulebook once the previous stage ends, so we don't wait for Liquipedia.
             derived = next_stage_seeds(n, state[n - 1])
@@ -92,7 +147,7 @@ def fetch_state(max_age_h: float = 0.25) -> dict[int, dict]:
         status = "complete" if done else "live" if matches else "upcoming"
         state[n] = {"seeds": confirmed, "matches": matches, "status": status,
                     "start_date": st["start_date"]}
-    state["playoffs"] = parse_playoffs(pages[PLAYOFF_PAGE]["content"] or "", tmap, lp)
+    state["playoffs"] = parse_playoffs(pages[PLAYOFF_PAGE]["content"] or "", tmap, lp, confirm)
     return state
 
 
@@ -114,7 +169,7 @@ def next_stage_seeds(n: int, previous: dict) -> list[str]:
     return [d for d, _ in INVITES[n]] + qualifiers
 
 
-def parse_playoffs(text: str, tmap: dict, lp: dict) -> dict:
+def parse_playoffs(text: str, tmap: dict, lp: dict, confirm: Confirm = lambda scope, matches: matches) -> dict:
     """Bracket slots -> {a, b, winner, date} (display names; winner None until played)."""
     text = COMMENT.sub("", text)
     finished = {m["slot"]: m for m in parse_matches(text)[0] if m["slot"]}
@@ -129,7 +184,12 @@ def parse_playoffs(text: str, tmap: dict, lp: dict) -> dict:
         f = finished.get(slot)
         winner = names[f["winner"] - 1] if f and all(names) else None
         slots[slot] = {"a": names[0], "b": names[1], "winner": winner, "date": f["date"] if f else None}
-    played = sum(1 for v in slots.values() if v["winner"])
+    results = [{**v, "round": slot} for slot, v in slots.items() if v["winner"]]
+    kept = {m["round"] for m in confirm("P", results)}
+    for slot, v in slots.items():
+        if slot not in kept:
+            v.update(winner=None, date=None)
+    played = len(kept)
     status = "complete" if slots.get("R3M1", {}).get("winner") else "live" if played else "upcoming"
     return {"slots": slots, "status": status}
 

@@ -25,7 +25,9 @@ python -m pytest -q
 ```
 
 The forecast updates `web/data.json` and writes tables and any pre-cutoff cards to `outputs/`.
-During an event, rerun `python -m cs2p.run` after each round to pick up results. To regenerate
+During an event, use `python -m cs2p.watch`. It polls around the listed match times, runs the forecast
+once when there is something new, and exits so the result can be checked and published. A new result is
+held until reads 15 minutes apart agree, and `python -m cs2p.run` applies the same rule. To regenerate
 the research sections of the report, run `python -m cs2p.zoo` and `python -m cs2p.replay` before
 the forecast.
 

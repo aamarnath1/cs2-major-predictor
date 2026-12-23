@@ -50,6 +50,10 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-21 | #41 | Phase 3, player-level model, pre-registered. Player Elo from forecast-time lineups, blended with production, improved validation log-loss by +0.0020 but only +0.0002 (−0.0009 to +0.0012) on the sealed holdout. Not detected; not shipped. A three-way blend put zero weight on players, which made it identical to phase 2's M3, so it was not re-tested. Neither map nor player evidence produced a detectable gain; production is unchanged. |
 | 2026-12-22 | #42 | Calibration (#35), pre-registered. The report card shows calibration live. Rule set: no recalibration from an event's own matches, because in simulations a 40-match fit improved the next 60 forecasts in at most 41% of runs. A fixed slope of 0.911 gained +0.0014 (+0.00005 to +0.0026) in development and is frozen for a prospective test. Production is unchanged. |
 | 2026-12-22 | #43 | Card strategy (#30, #31), pre-registered. The replay grew from 11 Major stages to 32 Swiss stages. Putting the strongest teams in the advance slots cleared 13, a seed fallback 14, the current search 15 and the seed card 14. The sample is too small to separate them, so the search is unchanged. The site will show how each card compares with the seed card. |
+| 2026-12-23 | #44 | Playoff card (#32). The search maximises the expected number of challenges cleared, and the report and link preview show the chance of clearing each one. |
+| 2026-12-23 | #45 | Bug fix: live scores are no longer read as results (see the operations log). |
+| 2026-12-23 | #46 | The model page states the betting-market policy (#36). |
+| 2026-12-23 | #47 | Refresh from the match schedule (#33): `cs2p.watch`, and new results held until reads 15 minutes apart agree. |
 
 ## Operations log
 

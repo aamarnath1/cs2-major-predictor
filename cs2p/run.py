@@ -18,7 +18,7 @@ from cs2p import teams
 from cs2p.bt import fit_bt
 from cs2p.elo import PROC, EloParams, load_matches, win_prob
 from cs2p.features import build_features, ts_win_prob, TS
-from cs2p.live import fetch_state, fixed_rounds, major_matches, simulate_major
+from cs2p.live import READ_GAP, confirmed_state, fixed_rounds, major_matches, simulate_major
 from cs2p.pickem import NEED, head_to_head, optimise, score, seed_picks
 from cs2p.playoffs import all_brackets, challenges_cleared, optimise_bracket
 from cs2p.swiss import ADV, ADV_30, ELIM_03, bo5_from_bo3, simulate, upcoming_round
@@ -328,7 +328,9 @@ def reach_table(major: dict) -> pd.DataFrame:
 
 def main(n_stage: int = 20_000, n_major: int = 5_000) -> None:
     OUT.mkdir(exist_ok=True)
-    state = fetch_state()
+    state, held = confirmed_state()
+    if held:
+        print(f"Held until reads {READ_GAP.seconds // 60} minutes apart agree: {held}")
     m = load_matches()
     mm = major_matches(state)
     if len(mm):
