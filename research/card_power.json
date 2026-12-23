@@ -1,0 +1,5177 @@
+{
+ "stages": 32,
+ "majors": 11,
+ "events": 18,
+ "fallback_threshold": 0.09,
+ "fallback_plays_seed": 14,
+ "mde": {
+  "A": 0.3183861562552228,
+  "B": 0.1840899386050318
+ },
+ "model_expected_difference": {
+  "A": -0.116509375,
+  "B": -0.017387500000000007
+ },
+ "model_p_clear": {
+  "current": 0.388775,
+  "A": 0.272265625,
+  "seed": 0.29827187499999996
+ },
+ "rule_1": {
+  "A": "descriptive only",
+  "B": "descriptive only"
+ },
+ "inputs_sha256": {
+  "matches.csv": "192205e8c77baa5b2c7362a9dd2fa0849835ea3a3573d0eade690d1fbad69927",
+  "matches_liquipedia.csv": "703628ce148a4c0627a42696d111457567bd8bcb57b2c0e004f1710e815733cf",
+  "liquipedia_team_map.csv": "2d8fcf29bcbb4c59c9e6be599871184c7d3d83edd2847400b89c33cc5e383bf3",
+  "vrs_points.csv": "3615a6c024ced9558bae37335df4cce724c8899f5c05997117189ef26517ce70"
+ },
+ "cards": [
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Europe/Qualifier A",
+   "event": "Perfect World/Major/2024",
+   "start": "2024-08-21",
+   "seed_source": "page",
+   "major": false,
+   "format": "mixed",
+   "teams": [
+    "ENCE",
+    "Sangal",
+    "BLEED",
+    "B8",
+    "GamerLegion",
+    "ECLOT",
+    "PARIVISION",
+    "Monte",
+    "KOI",
+    "1win",
+    "TSM",
+    "SINNERS",
+    "Rhyno",
+    "BC.Game",
+    "Enterprise",
+    "UNiTY"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      7,
+      13
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      3,
+      9,
+      10,
+      11,
+      1,
+      2
+     ]
+    },
+    "A": {
+     "0": [
+      6,
+      12
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      1,
+      7,
+      3,
+      9,
+      10,
+      13
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3001,
+    "A": 0.2451,
+    "seed": 0.192
+   },
+   "expected_correct": {
+    "current": 3.7641,
+    "A": 3.6495,
+    "seed": 3.3569
+   },
+   "diff_var": {
+    "A": 0.288775,
+    "seed": 0.35961439
+   },
+   "vs_seed": {
+    "p_more": 0.4875,
+    "p_same": 0.1894,
+    "p_fewer": 0.3231,
+    "mean_diff": 0.4072,
+    "p_clear": 0.3001,
+    "p_clear_seed": 0.192
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2959,
+    0.126
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7853,
+    0.5149
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "YaLLa Compass/2024/Fall/Contenders Stage",
+   "event": "YaLLa Compass/2024/Fall",
+   "start": "2024-09-30",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Johnny Speeds",
+    "GUN5",
+    "CYBERSHOKE",
+    "Monte Gen",
+    "9INE",
+    "UNiTY",
+    "Insilio",
+    "Gaimin Gladiators",
+    "ECLOT",
+    "FAVBET",
+    "Permitta",
+    "HOTU",
+    "Preasy",
+    "500",
+    "WW",
+    "attax"
+   ],
+   "round1": [
+    [
+     8,
+     3
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     15,
+     4
+    ],
+    [
+     7,
+     11
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     5,
+     9
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     12
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      1
+     ],
+     "2": [
+      15,
+      12
+     ],
+     "1": [
+      3,
+      6,
+      2,
+      8,
+      9,
+      4
+     ]
+    },
+    "A": {
+     "0": [
+      4,
+      8
+     ],
+     "2": [
+      15,
+      12
+     ],
+     "1": [
+      0,
+      6,
+      1,
+      2,
+      3,
+      9
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4049,
+    "A": 0.3058,
+    "seed": 0.3081
+   },
+   "expected_correct": {
+    "current": 4.1754,
+    "A": 3.9033,
+    "seed": 3.8463
+   },
+   "diff_var": {
+    "A": 0.37647918999999996,
+    "seed": 0.25682975999999996
+   },
+   "vs_seed": {
+    "p_more": 0.4495,
+    "p_same": 0.3065,
+    "p_fewer": 0.244,
+    "mean_diff": 0.32909999999999995,
+    "p_clear": 0.4049,
+    "p_clear_seed": 0.3081
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3577,
+    0.2464
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8561,
+    0.7148
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Americas",
+   "event": "Perfect World/Major/2024",
+   "start": "2024-11-12",
+   "seed_source": "page",
+   "major": false,
+   "format": "mixed",
+   "teams": [
+    "FURIA",
+    "Liquid",
+    "Complexity",
+    "paiN",
+    "9z",
+    "M80",
+    "MIBR",
+    "Imperial",
+    "Legacy",
+    "Wildcard",
+    "BESTIA",
+    "Nouns",
+    "RED Canids",
+    "BOSS",
+    "KR\u00dc",
+    "Case"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      3,
+      6
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      0,
+      2,
+      8,
+      1,
+      7,
+      5
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      8
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      3,
+      1,
+      0,
+      2,
+      6,
+      7
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4442,
+    "A": 0.4076,
+    "seed": 0.4173
+   },
+   "expected_correct": {
+    "current": 4.3183,
+    "A": 4.2241,
+    "seed": 4.2631
+   },
+   "diff_var": {
+    "A": 0.40326043999999994,
+    "seed": 0.47557639
+   },
+   "vs_seed": {
+    "p_more": 0.4164,
+    "p_same": 0.2035,
+    "p_fewer": 0.3801,
+    "mean_diff": 0.05520000000000014,
+    "p_clear": 0.4442,
+    "p_clear_seed": 0.4173
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2981,
+    0.1755
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8306,
+    0.6527
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Europe A",
+   "event": "Perfect World/Major/2024",
+   "start": "2024-11-17",
+   "seed_source": "page",
+   "major": false,
+   "format": "mixed",
+   "teams": [
+    "Natus Vincere",
+    "Vitality",
+    "MOUZ",
+    "FaZe",
+    "SAW",
+    "Falcons",
+    "Sangal",
+    "BetBoom",
+    "fnatic",
+    "GamerLegion",
+    "Nemiga",
+    "Cloud9",
+    "SINNERS",
+    "ECLOT",
+    "Rebels",
+    "UNiTY"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      1
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      3,
+      2,
+      4,
+      7,
+      5,
+      10
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      6
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      0,
+      1,
+      3,
+      2,
+      4,
+      7
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.5682,
+    "A": 0.3514,
+    "seed": 0.5533
+   },
+   "expected_correct": {
+    "current": 4.7979,
+    "A": 4.1094,
+    "seed": 4.737
+   },
+   "diff_var": {
+    "A": 0.38739776000000004,
+    "seed": 0.12907799
+   },
+   "vs_seed": {
+    "p_more": 0.2924,
+    "p_same": 0.4761,
+    "p_fewer": 0.2315,
+    "mean_diff": 0.060900000000000176,
+    "p_clear": 0.5682,
+    "p_clear_seed": 0.5533
+   },
+   "p_3_0_of_3_0_picks": [
+    0.5201,
+    0.3692
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9473,
+    0.9008
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Europe B",
+   "event": "Perfect World/Major/2024",
+   "start": "2024-11-21",
+   "seed_source": "page",
+   "major": false,
+   "format": "mixed",
+   "teams": [
+    "G2",
+    "Spirit",
+    "Eternal Fire",
+    "Virtus.pro",
+    "HEROIC",
+    "Astralis",
+    "BIG",
+    "3DMAX",
+    "Ninjas in Pyjamas",
+    "B8",
+    "Aurora",
+    "Passion UA",
+    "PARIVISION",
+    "9 Pandas",
+    "Sashi",
+    "TSM"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      1
+     ],
+     "2": [
+      8,
+      15
+     ],
+     "1": [
+      2,
+      4,
+      13,
+      7,
+      3,
+      5
+     ]
+    },
+    "A": {
+     "0": [
+      13,
+      5
+     ],
+     "2": [
+      8,
+      15
+     ],
+     "1": [
+      1,
+      0,
+      2,
+      4,
+      7,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.5474,
+    "A": 0.26,
+    "seed": 0.4531
+   },
+   "expected_correct": {
+    "current": 4.6864,
+    "A": 3.8068,
+    "seed": 4.3764
+   },
+   "diff_var": {
+    "A": 0.39460123999999996,
+    "seed": 0.20820751
+   },
+   "vs_seed": {
+    "p_more": 0.4401,
+    "p_same": 0.3529,
+    "p_fewer": 0.207,
+    "mean_diff": 0.3099999999999996,
+    "p_clear": 0.5474,
+    "p_clear_seed": 0.4531
+   },
+   "p_3_0_of_3_0_picks": [
+    0.5186,
+    0.4651
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9465,
+    0.9482
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Opening Stage",
+   "event": "Perfect World/Major/2024",
+   "start": "2024-11-30",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "FURIA",
+    "Virtus.pro",
+    "Liquid",
+    "Complexity",
+    "BIG",
+    "fnatic",
+    "The MongolZ",
+    "paiN",
+    "GamerLegion",
+    "MIBR",
+    "Cloud9",
+    "FlyQuest",
+    "Passion UA",
+    "Wildcard",
+    "Rare Atom",
+    "Imperial"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      6,
+      7
+     ],
+     "2": [
+      14,
+      12
+     ],
+     "1": [
+      2,
+      11,
+      0,
+      1,
+      3,
+      9
+     ]
+    },
+    "A": {
+     "0": [
+      4,
+      9
+     ],
+     "2": [
+      14,
+      12
+     ],
+     "1": [
+      6,
+      7,
+      2,
+      11,
+      0,
+      1
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3071,
+    "A": 0.2605,
+    "seed": 0.1761
+   },
+   "expected_correct": {
+    "current": 3.7935,
+    "A": 3.7014,
+    "seed": 3.3211
+   },
+   "diff_var": {
+    "A": 0.31602843999999997,
+    "seed": 0.380039
+   },
+   "vs_seed": {
+    "p_more": 0.5004,
+    "p_same": 0.1855,
+    "p_fewer": 0.3141,
+    "mean_diff": 0.47239999999999993,
+    "p_clear": 0.3071,
+    "p_clear_seed": 0.1761
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2941,
+    0.2213
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7835,
+    0.7227
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "Perfect World/Major/2024/Shanghai/Elimination Stage",
+   "event": "Perfect World/Major/2024",
+   "start": "2024-12-05",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "G2",
+    "Natus Vincere",
+    "Vitality",
+    "Spirit",
+    "MOUZ",
+    "FaZe",
+    "HEROIC",
+    "3DMAX",
+    "The MongolZ",
+    "Liquid",
+    "GamerLegion",
+    "FURIA",
+    "paiN",
+    "Wildcard",
+    "BIG",
+    "MIBR"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      2
+     ],
+     "2": [
+      13,
+      14
+     ],
+     "1": [
+      3,
+      0,
+      4,
+      5,
+      8,
+      12
+     ]
+    },
+    "A": {
+     "0": [
+      8,
+      6
+     ],
+     "2": [
+      13,
+      14
+     ],
+     "1": [
+      1,
+      2,
+      0,
+      3,
+      4,
+      5
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.376,
+    "A": 0.2641,
+    "seed": 0.2808
+   },
+   "expected_correct": {
+    "current": 4.0623,
+    "A": 3.7996,
+    "seed": 3.6985
+   },
+   "diff_var": {
+    "A": 0.34337839,
+    "seed": 0.35293696
+   },
+   "vs_seed": {
+    "p_more": 0.4758,
+    "p_same": 0.2071,
+    "p_fewer": 0.3171,
+    "mean_diff": 0.36379999999999946,
+    "p_clear": 0.376,
+    "p_clear_seed": 0.2808
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3166,
+    0.2934
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8291,
+    0.7942
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "ESL/Pro League/Season 21/Stage 1",
+   "event": "ESL/Pro League/Season 21",
+   "start": "2025-03-01",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Eternal Fire",
+    "paiN",
+    "GamerLegion",
+    "3DMAX",
+    "FURIA",
+    "MIBR",
+    "SAW",
+    "HEROIC",
+    "FlyQuest",
+    "NRG",
+    "M80",
+    "Nemiga",
+    "Lynn Vision",
+    "TYLOO",
+    "Mindfreak",
+    "Housebets"
+   ],
+   "round1": [
+    [
+     0,
+     14
+    ],
+    [
+     10,
+     8
+    ],
+    [
+     7,
+     6
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     1,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      1
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      7,
+      4,
+      2,
+      3,
+      10,
+      5
+     ]
+    },
+    "A": {
+     "0": [
+      10,
+      5
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      0,
+      1,
+      4,
+      7,
+      2,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.5944,
+    "A": 0.4304,
+    "seed": 0.5851
+   },
+   "expected_correct": {
+    "current": 4.7892,
+    "A": 4.3475,
+    "seed": 4.7588
+   },
+   "diff_var": {
+    "A": 0.41110399999999997,
+    "seed": 0.16601351000000003
+   },
+   "vs_seed": {
+    "p_more": 0.2871,
+    "p_same": 0.4562,
+    "p_fewer": 0.2567,
+    "mean_diff": 0.030400000000000205,
+    "p_clear": 0.5944,
+    "p_clear_seed": 0.5851
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4042,
+    0.323
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8727,
+    0.8187
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "ESL/Pro League/Season 21/Stage 2",
+   "event": "ESL/Pro League/Season 21",
+   "start": "2025-03-07",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Spirit",
+    "Vitality",
+    "The MongolZ",
+    "MOUZ",
+    "Falcons",
+    "Eternal Fire",
+    "G2",
+    "Natus Vincere",
+    "paiN",
+    "GamerLegion",
+    "3DMAX",
+    "Liquid",
+    "FURIA",
+    "MIBR",
+    "SAW",
+    "TYLOO"
+   ],
+   "round1": [
+    [
+     0,
+     15
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     2,
+     9
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     7,
+     14
+    ],
+    [
+     3,
+     12
+    ],
+    [
+     6,
+     8
+    ],
+    [
+     4,
+     11
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      1
+     ],
+     "2": [
+      15,
+      13
+     ],
+     "1": [
+      7,
+      6,
+      2,
+      3,
+      5,
+      11
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      11
+     ],
+     "2": [
+      15,
+      13
+     ],
+     "1": [
+      0,
+      1,
+      7,
+      2,
+      6,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4486,
+    "A": 0.2977,
+    "seed": 0.4056
+   },
+   "expected_correct": {
+    "current": 4.2903,
+    "A": 3.885,
+    "seed": 4.1633
+   },
+   "diff_var": {
+    "A": 0.3875291899999999,
+    "seed": 0.196951
+   },
+   "vs_seed": {
+    "p_more": 0.3555,
+    "p_same": 0.3957,
+    "p_fewer": 0.2488,
+    "mean_diff": 0.12700000000000067,
+    "p_clear": 0.4486,
+    "p_clear_seed": 0.4056
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4464,
+    0.3008
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9087,
+    0.8213
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2025/Bucharest",
+   "event": "PGL/2025/Bucharest",
+   "start": "2025-04-06",
+   "seed_source": "page",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "G2",
+    "The MongolZ",
+    "FaZe",
+    "Aurora",
+    "Falcons",
+    "Liquid",
+    "FURIA",
+    "Virtus.pro",
+    "GamerLegion",
+    "3DMAX",
+    "Astralis",
+    "paiN",
+    "Complexity",
+    "Legacy",
+    "Apogee",
+    "Rare Atom"
+   ],
+   "round1": [
+    [
+     1,
+     9
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     6,
+     14
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      0
+     ],
+     "2": [
+      14,
+      13
+     ],
+     "1": [
+      2,
+      5,
+      7,
+      3,
+      11,
+      12
+     ]
+    },
+    "A": {
+     "0": [
+      12,
+      3
+     ],
+     "2": [
+      14,
+      13
+     ],
+     "1": [
+      1,
+      0,
+      2,
+      5,
+      7,
+      6
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3252,
+    "A": 0.2501,
+    "seed": 0.2951
+   },
+   "expected_correct": {
+    "current": 3.8738,
+    "A": 3.6761,
+    "seed": 3.7614
+   },
+   "diff_var": {
+    "A": 0.38905999,
+    "seed": 0.22679399000000003
+   },
+   "vs_seed": {
+    "p_more": 0.3755,
+    "p_same": 0.3182,
+    "p_fewer": 0.3063,
+    "mean_diff": 0.11240000000000006,
+    "p_clear": 0.3252,
+    "p_clear_seed": 0.2951
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3108,
+    0.2956
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8202,
+    0.7947
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Europe",
+   "event": "BLAST/Major/2025",
+   "start": "2025-04-14",
+   "seed_source": "page",
+   "major": false,
+   "format": "mixed",
+   "teams": [
+    "Astralis",
+    "GamerLegion",
+    "SAW",
+    "BC.Game",
+    "HEROIC",
+    "BIG",
+    "500",
+    "B8",
+    "OG",
+    "Nemiga",
+    "BetBoom",
+    "fnatic",
+    "PARIVISION",
+    "9 Pandas",
+    "ENCE",
+    "Metizport"
+   ],
+   "round1": [
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      7
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      2,
+      4,
+      1,
+      10,
+      6,
+      3
+     ]
+    },
+    "A": {
+     "0": [
+      6,
+      3
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      1,
+      4,
+      0,
+      7,
+      2,
+      10
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2434,
+    "A": 0.2263,
+    "seed": 0.2159
+   },
+   "expected_correct": {
+    "current": 3.5431,
+    "A": 3.5408,
+    "seed": 3.4482
+   },
+   "diff_var": {
+    "A": 0.29000759,
+    "seed": 0.23914375
+   },
+   "vs_seed": {
+    "p_more": 0.3869,
+    "p_same": 0.2762,
+    "p_fewer": 0.3369,
+    "mean_diff": 0.09489999999999998,
+    "p_clear": 0.2434,
+    "p_clear_seed": 0.2159
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2131,
+    0.1942
+   ],
+   "p_advance_of_3_0_picks": [
+    0.6743,
+    0.6581
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2025/Astana",
+   "event": "PGL/2025/Astana",
+   "start": "2025-05-10",
+   "seed_source": "page",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Spirit",
+    "The MongolZ",
+    "Aurora",
+    "G2",
+    "Natus Vincere",
+    "Astralis",
+    "paiN",
+    "Virtus.pro",
+    "GamerLegion",
+    "FURIA",
+    "BIG",
+    "MIBR",
+    "M80",
+    "ODDIK",
+    "HOTU",
+    "Ninjas in Pyjamas"
+   ],
+   "round1": [
+    [
+     2,
+     10
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     6,
+     14
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      3
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      4,
+      1,
+      8,
+      2,
+      7,
+      12
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      6
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      0,
+      3,
+      1,
+      4,
+      2,
+      7
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.469,
+    "A": 0.286,
+    "seed": 0.4335
+   },
+   "expected_correct": {
+    "current": 4.3909,
+    "A": 3.8727,
+    "seed": 4.3009
+   },
+   "diff_var": {
+    "A": 0.35311099999999995,
+    "seed": 0.37463975
+   },
+   "vs_seed": {
+    "p_more": 0.4135,
+    "p_same": 0.2165,
+    "p_fewer": 0.37,
+    "mean_diff": 0.08999999999999986,
+    "p_clear": 0.469,
+    "p_clear_seed": 0.4335
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4934,
+    0.3101
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9499,
+    0.8573
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Stage 1",
+   "event": "BLAST/Major/2025",
+   "start": "2025-06-03",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "Complexity",
+    "HEROIC",
+    "B8",
+    "BetBoom",
+    "TYLOO",
+    "Lynn Vision",
+    "Wildcard",
+    "FlyQuest",
+    "OG",
+    "Chinggis Warriors",
+    "Imperial",
+    "Nemiga",
+    "NRG",
+    "Legacy",
+    "Metizport",
+    "Fluxo"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      6
+     ],
+     "2": [
+      9,
+      14
+     ],
+     "1": [
+      12,
+      2,
+      4,
+      10,
+      3,
+      0
+     ]
+    },
+    "A": {
+     "0": [
+      6,
+      3
+     ],
+     "2": [
+      9,
+      14
+     ],
+     "1": [
+      1,
+      0,
+      2,
+      12,
+      4,
+      10
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3556,
+    "A": 0.2952,
+    "seed": 0.2231
+   },
+   "expected_correct": {
+    "current": 3.9892,
+    "A": 3.8431,
+    "seed": 3.496
+   },
+   "diff_var": {
+    "A": 0.26175184,
+    "seed": 0.32494375
+   },
+   "vs_seed": {
+    "p_more": 0.5029,
+    "p_same": 0.2285,
+    "p_fewer": 0.2686,
+    "mean_diff": 0.49319999999999986,
+    "p_clear": 0.3556,
+    "p_clear_seed": 0.2231
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3359,
+    0.1323
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8088,
+    0.5213
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Stage 2",
+   "event": "BLAST/Major/2025",
+   "start": "2025-06-07",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "Falcons",
+    "FaZe",
+    "3DMAX",
+    "Virtus.pro",
+    "paiN",
+    "FURIA",
+    "MIBR",
+    "M80",
+    "B8",
+    "HEROIC",
+    "BetBoom",
+    "OG",
+    "Nemiga",
+    "Lynn Vision",
+    "Legacy",
+    "TYLOO"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      5,
+      0
+     ],
+     "2": [
+      14,
+      13
+     ],
+     "1": [
+      1,
+      8,
+      2,
+      9,
+      3,
+      15
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      3
+     ],
+     "2": [
+      14,
+      13
+     ],
+     "1": [
+      0,
+      9,
+      1,
+      8,
+      2,
+      15
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2105,
+    "A": 0.2074,
+    "seed": 0.119
+   },
+   "expected_correct": {
+    "current": 3.4513,
+    "A": 3.459,
+    "seed": 2.9032
+   },
+   "diff_var": {
+    "A": 0.18789039000000005,
+    "seed": 0.25112775
+   },
+   "vs_seed": {
+    "p_more": 0.5134,
+    "p_same": 0.2153,
+    "p_fewer": 0.2713,
+    "mean_diff": 0.5480999999999998,
+    "p_clear": 0.2105,
+    "p_clear_seed": 0.119
+   },
+   "p_3_0_of_3_0_picks": [
+    0.1288,
+    0.2447
+   ],
+   "p_advance_of_3_0_picks": [
+    0.497,
+    0.7504
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "BLAST/Major/2025/Austin/Stage 3",
+   "event": "BLAST/Major/2025",
+   "start": "2025-06-12",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "Vitality",
+    "MOUZ",
+    "Spirit",
+    "G2",
+    "The MongolZ",
+    "Aurora",
+    "Natus Vincere",
+    "Liquid",
+    "Legacy",
+    "Virtus.pro",
+    "paiN",
+    "3DMAX",
+    "FURIA",
+    "FaZe",
+    "Nemiga",
+    "Lynn Vision"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      2
+     ],
+     "2": [
+      8,
+      14
+     ],
+     "1": [
+      3,
+      6,
+      4,
+      1,
+      13,
+      7
+     ]
+    },
+    "A": {
+     "0": [
+      7,
+      13
+     ],
+     "2": [
+      8,
+      14
+     ],
+     "1": [
+      0,
+      2,
+      1,
+      4,
+      3,
+      6
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.547,
+    "A": 0.2703,
+    "seed": 0.4638
+   },
+   "expected_correct": {
+    "current": 4.6668,
+    "A": 3.8606,
+    "seed": 4.3964
+   },
+   "diff_var": {
+    "A": 0.36253710999999994,
+    "seed": 0.39847776
+   },
+   "vs_seed": {
+    "p_more": 0.4597,
+    "p_same": 0.2023,
+    "p_fewer": 0.338,
+    "mean_diff": 0.2704000000000004,
+    "p_clear": 0.547,
+    "p_clear_seed": 0.4638
+   },
+   "p_3_0_of_3_0_picks": [
+    0.5869,
+    0.3941
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9736,
+    0.9187
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "Exort/Proving Grounds/Season 3",
+   "event": "Exort/Proving Grounds/Season 3",
+   "start": "2025-08-10",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Spirit Academy",
+    "JiJieHao",
+    "Partizan",
+    "9INE",
+    "Nexus",
+    "HOTU",
+    "CYBERSHOKE",
+    "GUN5",
+    "Sangal",
+    "BC.Game",
+    "Tricked",
+    "Metizport",
+    "ECLOT",
+    "500",
+    "ARCRED",
+    "Apogee"
+   ],
+   "round1": [
+    [
+     15,
+     7
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     6,
+     9
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     5,
+     11
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      9
+     ],
+     "2": [
+      12,
+      11
+     ],
+     "1": [
+      10,
+      5,
+      7,
+      3,
+      13,
+      15
+     ]
+    },
+    "A": {
+     "0": [
+      13,
+      4
+     ],
+     "2": [
+      12,
+      11
+     ],
+     "1": [
+      0,
+      9,
+      10,
+      5,
+      7,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2546,
+    "A": 0.186,
+    "seed": 0.1249
+   },
+   "expected_correct": {
+    "current": 3.5509,
+    "A": 3.4061,
+    "seed": 3.002
+   },
+   "diff_var": {
+    "A": 0.2852940399999999,
+    "seed": 0.25887791
+   },
+   "vs_seed": {
+    "p_more": 0.5238,
+    "p_same": 0.2183,
+    "p_fewer": 0.2579,
+    "mean_diff": 0.5489000000000002,
+    "p_clear": 0.2546,
+    "p_clear_seed": 0.1249
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3206,
+    0.2469
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7912,
+    0.7595
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "FISSURE/Playground/2",
+   "event": "FISSURE/Playground/2",
+   "start": "2025-09-12",
+   "seed_source": "page",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "The MongolZ",
+    "Falcons",
+    "Aurora",
+    "FaZe",
+    "FURIA",
+    "G2",
+    "GamerLegion",
+    "HEROIC",
+    "3DMAX",
+    "Virtus.pro",
+    "Astralis",
+    "paiN",
+    "Liquid",
+    "Lynn Vision",
+    "TYLOO",
+    "Legacy"
+   ],
+   "round1": [
+    [
+     6,
+     14
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      5
+     ],
+     "2": [
+      13,
+      9
+     ],
+     "1": [
+      1,
+      3,
+      4,
+      2,
+      10,
+      7
+     ]
+    },
+    "A": {
+     "0": [
+      7,
+      10
+     ],
+     "2": [
+      13,
+      9
+     ],
+     "1": [
+      0,
+      5,
+      1,
+      3,
+      4,
+      2
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2777,
+    "A": 0.1891,
+    "seed": 0.2306
+   },
+   "expected_correct": {
+    "current": 3.6695,
+    "A": 3.4393,
+    "seed": 3.4876
+   },
+   "diff_var": {
+    "A": 0.29535004,
+    "seed": 0.3164815899999999
+   },
+   "vs_seed": {
+    "p_more": 0.4194,
+    "p_same": 0.2268,
+    "p_fewer": 0.3538,
+    "mean_diff": 0.18190000000000017,
+    "p_clear": 0.2777,
+    "p_clear_seed": 0.2306
+   },
+   "p_3_0_of_3_0_picks": [
+    0.361,
+    0.3195
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8619,
+    0.8318
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "ESL/Pro League/Season 22/Stage 1",
+   "event": "ESL/Pro League/Season 22",
+   "start": "2025-09-28",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "3DMAX",
+    "FURIA",
+    "Astralis",
+    "HEROIC",
+    "G2",
+    "GamerLegion",
+    "Legacy",
+    "B8",
+    "Gentle Mates",
+    "ENCE",
+    "M80",
+    "NRG",
+    "Fluxo",
+    "HOTU",
+    "Rooster",
+    "Inner Circle"
+   ],
+   "round1": [
+    [
+     4,
+     14
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     5,
+     11
+    ],
+    [
+     1,
+     13
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     10,
+     9
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      4,
+      1
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      11,
+      0,
+      2,
+      10,
+      5,
+      7
+     ]
+    },
+    "A": {
+     "0": [
+      3,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      4,
+      1,
+      11,
+      0,
+      2,
+      10
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4359,
+    "A": 0.2957,
+    "seed": 0.2943
+   },
+   "expected_correct": {
+    "current": 4.2693,
+    "A": 3.8709,
+    "seed": 3.7951
+   },
+   "diff_var": {
+    "A": 0.38154396000000007,
+    "seed": 0.36214944000000004
+   },
+   "vs_seed": {
+    "p_more": 0.5013,
+    "p_same": 0.2152,
+    "p_fewer": 0.2835,
+    "mean_diff": 0.4742000000000002,
+    "p_clear": 0.4359,
+    "p_clear_seed": 0.2943
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4505,
+    0.2784
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9085,
+    0.7981
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2025/Masters",
+   "event": "PGL/2025/Masters",
+   "start": "2025-10-26",
+   "seed_source": "page",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Aurora",
+    "3DMAX",
+    "Astralis",
+    "HEROIC",
+    "GamerLegion",
+    "paiN",
+    "Legacy",
+    "BetBoom",
+    "fnatic",
+    "SAW",
+    "B8",
+    "Ninjas in Pyjamas",
+    "FlyQuest",
+    "Gentle Mates",
+    "Liquid",
+    "MIBR"
+   ],
+   "round1": [
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     10
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      7
+     ],
+     "2": [
+      11,
+      12
+     ],
+     "1": [
+      0,
+      14,
+      8,
+      2,
+      6,
+      4
+     ]
+    },
+    "A": {
+     "0": [
+      3,
+      4
+     ],
+     "2": [
+      11,
+      12
+     ],
+     "1": [
+      1,
+      7,
+      14,
+      0,
+      8,
+      2
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.179,
+    "A": 0.1757,
+    "seed": 0.1208
+   },
+   "expected_correct": {
+    "current": 3.2598,
+    "A": 3.2779,
+    "seed": 2.9724
+   },
+   "diff_var": {
+    "A": 0.23348910999999997,
+    "seed": 0.23261275999999997
+   },
+   "vs_seed": {
+    "p_more": 0.4517,
+    "p_same": 0.2268,
+    "p_fewer": 0.3215,
+    "mean_diff": 0.2873999999999999,
+    "p_clear": 0.179,
+    "p_clear_seed": 0.1208
+   },
+   "p_3_0_of_3_0_picks": [
+    0.22,
+    0.1925
+   ],
+   "p_advance_of_3_0_picks": [
+    0.6766,
+    0.6574
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "StarLadder/2025/Major/Stage 1",
+   "event": "StarLadder/2025/Major",
+   "start": "2025-11-24",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "Legacy",
+    "FaZe",
+    "B8",
+    "GamerLegion",
+    "fnatic",
+    "PARIVISION",
+    "Ninjas in Pyjamas",
+    "Imperial",
+    "FlyQuest",
+    "Lynn Vision",
+    "M80",
+    "Fluxo",
+    "RED Canids",
+    "The Huns",
+    "NRG",
+    "Rare Atom"
+   ],
+   "round1": [
+    [
+     2,
+     10
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      5,
+      14
+     ],
+     "2": [
+      13,
+      12
+     ],
+     "1": [
+      1,
+      10,
+      0,
+      2,
+      3,
+      9
+     ]
+    },
+    "A": {
+     "0": [
+      3,
+      2
+     ],
+     "2": [
+      13,
+      12
+     ],
+     "1": [
+      5,
+      14,
+      1,
+      10,
+      0,
+      4
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3085,
+    "A": 0.2389,
+    "seed": 0.0992
+   },
+   "expected_correct": {
+    "current": 3.7761,
+    "A": 3.6533,
+    "seed": 2.9159
+   },
+   "diff_var": {
+    "A": 0.36715584,
+    "seed": 0.33449351
+   },
+   "vs_seed": {
+    "p_more": 0.5723,
+    "p_same": 0.1657,
+    "p_fewer": 0.262,
+    "mean_diff": 0.8601999999999999,
+    "p_clear": 0.3085,
+    "p_clear_seed": 0.0992
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2996,
+    0.2593
+   ],
+   "p_advance_of_3_0_picks": [
+    0.791,
+    0.7691
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "StarLadder/2025/Major/Stage 2",
+   "event": "StarLadder/2025/Major",
+   "start": "2025-11-29",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "Aurora",
+    "Natus Vincere",
+    "Liquid",
+    "3DMAX",
+    "Astralis",
+    "TYLOO",
+    "MIBR",
+    "Passion UA",
+    "M80",
+    "FlyQuest",
+    "B8",
+    "fnatic",
+    "Ninjas in Pyjamas",
+    "PARIVISION",
+    "Imperial",
+    "FaZe"
+   ],
+   "round1": [
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     6,
+     14
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      13
+     ],
+     "2": [
+      12,
+      5
+     ],
+     "1": [
+      8,
+      0,
+      15,
+      2,
+      4,
+      10
+     ]
+    },
+    "A": {
+     "0": [
+      4,
+      3
+     ],
+     "2": [
+      12,
+      5
+     ],
+     "1": [
+      1,
+      13,
+      8,
+      0,
+      15,
+      2
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.239,
+    "A": 0.2111,
+    "seed": 0.0946
+   },
+   "expected_correct": {
+    "current": 3.5052,
+    "A": 3.4916,
+    "seed": 2.7778
+   },
+   "diff_var": {
+    "A": 0.27812159,
+    "seed": 0.26254864
+   },
+   "vs_seed": {
+    "p_more": 0.544,
+    "p_same": 0.2084,
+    "p_fewer": 0.2476,
+    "mean_diff": 0.7273999999999998,
+    "p_clear": 0.239,
+    "p_clear_seed": 0.0946
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2847,
+    0.2084
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7841,
+    0.6892
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "StarLadder/2025/Major/Stage 3",
+   "event": "StarLadder/2025/Major",
+   "start": "2025-12-04",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "FURIA",
+    "Vitality",
+    "Falcons",
+    "The MongolZ",
+    "MOUZ",
+    "Spirit",
+    "G2",
+    "paiN",
+    "Natus Vincere",
+    "FaZe",
+    "B8",
+    "Imperial",
+    "PARIVISION",
+    "Liquid",
+    "Passion UA",
+    "3DMAX"
+   ],
+   "round1": [
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     10
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      5
+     ],
+     "2": [
+      14,
+      11
+     ],
+     "1": [
+      4,
+      0,
+      2,
+      6,
+      8,
+      3
+     ]
+    },
+    "A": {
+     "0": [
+      6,
+      8
+     ],
+     "2": [
+      14,
+      11
+     ],
+     "1": [
+      1,
+      5,
+      4,
+      0,
+      2,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4362,
+    "A": 0.2945,
+    "seed": 0.3423
+   },
+   "expected_correct": {
+    "current": 4.2928,
+    "A": 3.906,
+    "seed": 3.9571
+   },
+   "diff_var": {
+    "A": 0.38902111000000006,
+    "seed": 0.3304827900000001
+   },
+   "vs_seed": {
+    "p_more": 0.4591,
+    "p_same": 0.2425,
+    "p_fewer": 0.2984,
+    "mean_diff": 0.33569999999999967,
+    "p_clear": 0.4362,
+    "p_clear_seed": 0.3423
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4292,
+    0.2613
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9083,
+    0.8145
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2026/Cluj-Napoca",
+   "event": "PGL/2026/Cluj-Napoca",
+   "start": "2026-02-14",
+   "seed_source": "page",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "FURIA",
+    "Vitality",
+    "Falcons",
+    "Natus Vincere",
+    "MOUZ",
+    "FaZe",
+    "The MongolZ",
+    "Aurora",
+    "B8",
+    "G2",
+    "3DMAX",
+    "Astralis",
+    "PARIVISION",
+    "HEROIC",
+    "paiN",
+    "FUT"
+   ],
+   "round1": [
+    [
+     3,
+     11
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     6,
+     14
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      0
+     ],
+     "2": [
+      14,
+      10
+     ],
+     "1": [
+      4,
+      2,
+      3,
+      9,
+      6,
+      12
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      9
+     ],
+     "2": [
+      14,
+      10
+     ],
+     "1": [
+      1,
+      0,
+      4,
+      2,
+      3,
+      6
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.403,
+    "A": 0.2251,
+    "seed": 0.3523
+   },
+   "expected_correct": {
+    "current": 4.1625,
+    "A": 3.6503,
+    "seed": 3.981
+   },
+   "diff_var": {
+    "A": 0.35245159,
+    "seed": 0.23452951000000002
+   },
+   "vs_seed": {
+    "p_more": 0.4001,
+    "p_same": 0.3202,
+    "p_fewer": 0.2797,
+    "mean_diff": 0.18149999999999977,
+    "p_clear": 0.403,
+    "p_clear_seed": 0.3523
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4624,
+    0.3244
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9369,
+    0.8227
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "ESL/Pro League/Season 23/Online Stage/Stage 1",
+   "event": "ESL/Pro League/Season 23",
+   "start": "2026-03-01",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "PARIVISION",
+    "Liquid",
+    "G2",
+    "3DMAX",
+    "Astralis",
+    "Legacy",
+    "NRG",
+    "FUT",
+    "paiN",
+    "M80",
+    "HEROIC",
+    "Ninjas in Pyjamas",
+    "Passion UA",
+    "Monte",
+    "Gaimin Gladiators",
+    "SemperFi"
+   ],
+   "round1": [
+    [
+     0,
+     15
+    ],
+    [
+     10,
+     6
+    ],
+    [
+     2,
+     14
+    ],
+    [
+     4,
+     13
+    ],
+    [
+     7,
+     9
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     3,
+     8
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      2
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      6,
+      9,
+      7,
+      10,
+      1,
+      4
+     ]
+    },
+    "A": {
+     "0": [
+      4,
+      3
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      0,
+      2,
+      6,
+      9,
+      1,
+      7
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4436,
+    "A": 0.3003,
+    "seed": 0.3398
+   },
+   "expected_correct": {
+    "current": 4.2693,
+    "A": 3.8822,
+    "seed": 3.9332
+   },
+   "diff_var": {
+    "A": 0.36096511,
+    "seed": 0.35462556000000006
+   },
+   "vs_seed": {
+    "p_more": 0.4579,
+    "p_same": 0.2335,
+    "p_fewer": 0.3086,
+    "mean_diff": 0.3361000000000005,
+    "p_clear": 0.4436,
+    "p_clear_seed": 0.3398
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3518,
+    0.3346
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8351,
+    0.8244
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "ESL/Pro League/Season 23/Online Stage/Stage 2",
+   "event": "ESL/Pro League/Season 23",
+   "start": "2026-03-06",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "FURIA",
+    "MOUZ",
+    "Spirit",
+    "Aurora",
+    "Natus Vincere",
+    "The MongolZ",
+    "Astralis",
+    "G2",
+    "FaZe",
+    "FUT",
+    "HEROIC",
+    "Monte",
+    "B8",
+    "3DMAX",
+    "Legacy",
+    "paiN"
+   ],
+   "round1": [
+    [
+     4,
+     11
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     3,
+     14
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     5,
+     15
+    ],
+    [
+     1,
+     10
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      2,
+      0
+     ],
+     "2": [
+      13,
+      15
+     ],
+     "1": [
+      1,
+      5,
+      4,
+      7,
+      9,
+      3
+     ]
+    },
+    "A": {
+     "0": [
+      3,
+      9
+     ],
+     "2": [
+      13,
+      15
+     ],
+     "1": [
+      2,
+      1,
+      0,
+      5,
+      4,
+      7
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3977,
+    "A": 0.2558,
+    "seed": 0.3179
+   },
+   "expected_correct": {
+    "current": 4.1139,
+    "A": 3.7426,
+    "seed": 3.8715
+   },
+   "diff_var": {
+    "A": 0.35356439,
+    "seed": 0.37263196
+   },
+   "vs_seed": {
+    "p_more": 0.4446,
+    "p_same": 0.2043,
+    "p_fewer": 0.3511,
+    "mean_diff": 0.24239999999999995,
+    "p_clear": 0.3977,
+    "p_clear_seed": 0.3179
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4103,
+    0.3422
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9066,
+    0.8363
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2026/Astana",
+   "event": "PGL/2026/Astana",
+   "start": "2026-05-09",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Falcons",
+    "Spirit",
+    "The MongolZ",
+    "PARIVISION",
+    "Aurora",
+    "FURIA",
+    "MOUZ",
+    "G2",
+    "Monte",
+    "9z",
+    "HEROIC",
+    "K27",
+    "Gentle Mates",
+    "magic",
+    "The Huns",
+    "Fisher College"
+   ],
+   "round1": [
+    [
+     4,
+     10
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     6,
+     12
+    ],
+    [
+     2,
+     13
+    ],
+    [
+     0,
+     11
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     3,
+     9
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      0
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      6,
+      2,
+      5,
+      7,
+      3,
+      4
+     ]
+    },
+    "A": {
+     "0": [
+      3,
+      4
+     ],
+     "2": [
+      15,
+      14
+     ],
+     "1": [
+      1,
+      0,
+      6,
+      7,
+      2,
+      5
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.6184,
+    "A": 0.462,
+    "seed": 0.6184
+   },
+   "expected_correct": {
+    "current": 4.9442,
+    "A": 4.4533,
+    "seed": 4.9442
+   },
+   "diff_var": {
+    "A": 0.40673904,
+    "seed": 0.0
+   },
+   "vs_seed": {
+    "p_more": 0.0,
+    "p_same": 1.0,
+    "p_fewer": 0.0,
+    "mean_diff": 0.0,
+    "p_clear": 0.6184,
+    "p_clear_seed": 0.6184
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4515,
+    0.3195
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9187,
+    0.8526
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "Intel Extreme Masters/2026/Cologne/Stage 1",
+   "event": "Intel Extreme Masters/2026/Cologne",
+   "start": "2026-06-02",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "GamerLegion",
+    "B8",
+    "HEROIC",
+    "BETBOOM",
+    "BIG",
+    "M80",
+    "MIBR",
+    "SINNERS",
+    "NRG",
+    "TYLOO",
+    "Sharks",
+    "Gaimin Gladiators",
+    "Liquid",
+    "Lynn Vision",
+    "THUNDER dOWNUNDER",
+    "FlyQuest"
+   ],
+   "round1": [
+    [
+     5,
+     13
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      3,
+      0
+     ],
+     "2": [
+      11,
+      15
+     ],
+     "1": [
+      4,
+      14,
+      13,
+      6,
+      5,
+      1
+     ]
+    },
+    "A": {
+     "0": [
+      1,
+      5
+     ],
+     "2": [
+      11,
+      15
+     ],
+     "1": [
+      3,
+      0,
+      4,
+      14,
+      13,
+      6
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2681,
+    "A": 0.2183,
+    "seed": 0.1256
+   },
+   "expected_correct": {
+    "current": 3.6391,
+    "A": 3.5276,
+    "seed": 3.0596
+   },
+   "diff_var": {
+    "A": 0.30971996,
+    "seed": 0.26979375
+   },
+   "vs_seed": {
+    "p_more": 0.5151,
+    "p_same": 0.2199,
+    "p_fewer": 0.265,
+    "mean_diff": 0.5794999999999999,
+    "p_clear": 0.2681,
+    "p_clear_seed": 0.1256
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2862,
+    0.1974
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7525,
+    0.6595
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "Intel Extreme Masters/2026/Cologne/Stage 2",
+   "event": "Intel Extreme Masters/2026/Cologne",
+   "start": "2026-06-06",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "FUT",
+    "Spirit",
+    "Astralis",
+    "G2",
+    "Legacy",
+    "paiN",
+    "Monte",
+    "9z",
+    "B8",
+    "BETBOOM",
+    "GamerLegion",
+    "M80",
+    "MIBR",
+    "TYLOO",
+    "BIG",
+    "FlyQuest"
+   ],
+   "round1": [
+    [
+     2,
+     10
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      7
+     ],
+     "2": [
+      15,
+      13
+     ],
+     "1": [
+      4,
+      0,
+      2,
+      9,
+      3,
+      10
+     ]
+    },
+    "A": {
+     "0": [
+      10,
+      6
+     ],
+     "2": [
+      15,
+      13
+     ],
+     "1": [
+      1,
+      3,
+      4,
+      0,
+      2,
+      7
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2847,
+    "A": 0.1744,
+    "seed": 0.2345
+   },
+   "expected_correct": {
+    "current": 3.6978,
+    "A": 3.3402,
+    "seed": 3.5049
+   },
+   "diff_var": {
+    "A": 0.27633391,
+    "seed": 0.28807995999999997
+   },
+   "vs_seed": {
+    "p_more": 0.4243,
+    "p_same": 0.2481,
+    "p_fewer": 0.3276,
+    "mean_diff": 0.19289999999999985,
+    "p_clear": 0.2847,
+    "p_clear_seed": 0.2345
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4706,
+    0.1351
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9306,
+    0.5542
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "Intel Extreme Masters/2026/Cologne/Stage 3",
+   "event": "Intel Extreme Masters/2026/Cologne",
+   "start": "2026-06-11",
+   "seed_source": "page",
+   "major": true,
+   "format": "all_bo3",
+   "teams": [
+    "Vitality",
+    "Natus Vincere",
+    "Falcons",
+    "The MongolZ",
+    "PARIVISION",
+    "Aurora",
+    "FURIA",
+    "MOUZ",
+    "FUT",
+    "Spirit",
+    "G2",
+    "BETBOOM",
+    "9z",
+    "Monte",
+    "B8",
+    "Legacy"
+   ],
+   "round1": [
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     5,
+     13
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      9
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      2,
+      1,
+      7,
+      6,
+      10,
+      3
+     ]
+    },
+    "A": {
+     "0": [
+      3,
+      10
+     ],
+     "2": [
+      14,
+      15
+     ],
+     "1": [
+      0,
+      9,
+      2,
+      7,
+      1,
+      6
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3785,
+    "A": 0.2447,
+    "seed": 0.247
+   },
+   "expected_correct": {
+    "current": 4.0911,
+    "A": 3.6648,
+    "seed": 3.5695
+   },
+   "diff_var": {
+    "A": 0.34369755999999996,
+    "seed": 0.24800775000000003
+   },
+   "vs_seed": {
+    "p_more": 0.5336,
+    "p_same": 0.2638,
+    "p_fewer": 0.2026,
+    "mean_diff": 0.5215999999999998,
+    "p_clear": 0.3785,
+    "p_clear_seed": 0.247
+   },
+   "p_3_0_of_3_0_picks": [
+    0.5069,
+    0.2847
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9353,
+    0.8459
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "XSE Pro League/2026",
+   "event": "XSE Pro League/2026",
+   "start": "2026-07-01",
+   "seed_source": "page",
+   "major": false,
+   "format": "mixed",
+   "teams": [
+    "PARIVISION",
+    "3DMAX",
+    "B8",
+    "L&G",
+    "9z",
+    "BETBOOM",
+    "FaZe",
+    "BIG",
+    "Alliance",
+    "Ninjas in Pyjamas",
+    "MIBR",
+    "Nemesis",
+    "EYEBALLERS",
+    "SINNERS",
+    "TYLOO",
+    "Lynn Vision"
+   ],
+   "round1": [
+    [
+     1,
+     9
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      5,
+      4
+     ],
+     "2": [
+      3,
+      13
+     ],
+     "1": [
+      10,
+      0,
+      11,
+      15,
+      7,
+      2
+     ]
+    },
+    "A": {
+     "0": [
+      7,
+      15
+     ],
+     "2": [
+      3,
+      13
+     ],
+     "1": [
+      5,
+      4,
+      11,
+      0,
+      10,
+      2
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3219,
+    "A": 0.2559,
+    "seed": 0.0697
+   },
+   "expected_correct": {
+    "current": 3.8731,
+    "A": 3.7113,
+    "seed": 2.7247
+   },
+   "diff_var": {
+    "A": 0.363844,
+    "seed": 0.30299516000000004
+   },
+   "vs_seed": {
+    "p_more": 0.6212,
+    "p_same": 0.1673,
+    "p_fewer": 0.2115,
+    "mean_diff": 1.1484,
+    "p_clear": 0.3219,
+    "p_clear_seed": 0.0697
+   },
+   "p_3_0_of_3_0_picks": [
+    0.301,
+    0.2548
+   ],
+   "p_advance_of_3_0_picks": [
+    0.8049,
+    0.7458
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "ESL/Pro League/Season 24",
+   "event": "ESL/Pro League/Season 24",
+   "start": "2026-10-03",
+   "seed_source": "vrs",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Spirit",
+    "MOUZ",
+    "Falcons",
+    "Vitality",
+    "Legacy",
+    "FURIA",
+    "G2",
+    "9z",
+    "Natus Vincere",
+    "Aurora",
+    "BETBOOM",
+    "PARIVISION",
+    "TYLOO",
+    "1win",
+    "M80",
+    "ShindeN"
+   ],
+   "round1": [
+    [
+     2,
+     12
+    ],
+    [
+     4,
+     11
+    ],
+    [
+     0,
+     15
+    ],
+    [
+     3,
+     13
+    ],
+    [
+     1,
+     14
+    ],
+    [
+     9,
+     7
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      0,
+      3
+     ],
+     "2": [
+      15,
+      13
+     ],
+     "1": [
+      2,
+      1,
+      6,
+      5,
+      8,
+      4
+     ]
+    },
+    "A": {
+     "0": [
+      4,
+      8
+     ],
+     "2": [
+      15,
+      13
+     ],
+     "1": [
+      0,
+      3,
+      2,
+      1,
+      5,
+      6
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.6053,
+    "A": 0.3588,
+    "seed": 0.5119
+   },
+   "expected_correct": {
+    "current": 4.8873,
+    "A": 4.1219,
+    "seed": 4.4769
+   },
+   "diff_var": {
+    "A": 0.39693775000000003,
+    "seed": 0.35767644
+   },
+   "vs_seed": {
+    "p_more": 0.4757,
+    "p_same": 0.2265,
+    "p_fewer": 0.2978,
+    "mean_diff": 0.4104000000000001,
+    "p_clear": 0.6053,
+    "p_clear_seed": 0.5119
+   },
+   "p_3_0_of_3_0_picks": [
+    0.5286,
+    0.3849
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9521,
+    0.9029
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2026/Masters",
+   "event": "PGL/2026/Masters",
+   "start": "2026-10-24",
+   "seed_source": "page",
+   "major": false,
+   "format": "all_bo3",
+   "teams": [
+    "Spirit",
+    "Legacy",
+    "Vitality",
+    "MOUZ",
+    "G2",
+    "FURIA",
+    "FUT",
+    "Aurora",
+    "BETBOOM",
+    "Nemiga",
+    "9z",
+    "Liquid",
+    "Natus Vincere",
+    "DENDELE",
+    "TYLOO",
+    "The MongolZ"
+   ],
+   "round1": [
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     5,
+     13
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      2,
+      0
+     ],
+     "2": [
+      13,
+      11
+     ],
+     "1": [
+      3,
+      5,
+      7,
+      4,
+      12,
+      6
+     ]
+    },
+    "A": {
+     "0": [
+      1,
+      6
+     ],
+     "2": [
+      13,
+      11
+     ],
+     "1": [
+      2,
+      0,
+      3,
+      5,
+      7,
+      4
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.4471,
+    "A": 0.2683,
+    "seed": 0.2991
+   },
+   "expected_correct": {
+    "current": 4.3422,
+    "A": 3.7943,
+    "seed": 3.7902
+   },
+   "diff_var": {
+    "A": 0.37383056000000003,
+    "seed": 0.320096
+   },
+   "vs_seed": {
+    "p_more": 0.5154,
+    "p_same": 0.2322,
+    "p_fewer": 0.2524,
+    "mean_diff": 0.552,
+    "p_clear": 0.4471,
+    "p_clear_seed": 0.2991
+   },
+   "p_3_0_of_3_0_picks": [
+    0.4769,
+    0.3745
+   ],
+   "p_advance_of_3_0_picks": [
+    0.9324,
+    0.8918
+   ],
+   "B_plays": "current"
+  },
+  {
+   "page": "PGL/2026/Singapore/Stage 1",
+   "event": "PGL/2026/Singapore",
+   "start": "2026-11-24",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "Ninjas in Pyjamas",
+    "PARIVISION",
+    "HEROIC",
+    "FaZe",
+    "Liquid",
+    "Eternal Fire",
+    "100 Thieves",
+    "9z",
+    "M80",
+    "DENDELE",
+    "Imperial",
+    "Wildcard",
+    "BC.Game",
+    "FlyQuest",
+    "Chinggis Warriors",
+    "Lynn Vision"
+   ],
+   "round1": [
+    [
+     2,
+     10
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     5,
+     13
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      6,
+      4
+     ],
+     "2": [
+      14,
+      12
+     ],
+     "1": [
+      2,
+      1,
+      13,
+      8,
+      0,
+      7
+     ]
+    },
+    "A": {
+     "0": [
+      0,
+      7
+     ],
+     "2": [
+      14,
+      12
+     ],
+     "1": [
+      6,
+      2,
+      1,
+      4,
+      13,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.2588,
+    "A": 0.23,
+    "seed": 0.1791
+   },
+   "expected_correct": {
+    "current": 3.6041,
+    "A": 3.5328,
+    "seed": 3.3051
+   },
+   "diff_var": {
+    "A": 0.3323705599999999,
+    "seed": 0.35794791000000004
+   },
+   "vs_seed": {
+    "p_more": 0.4614,
+    "p_same": 0.1915,
+    "p_fewer": 0.3471,
+    "mean_diff": 0.29899999999999993,
+    "p_clear": 0.2588,
+    "p_clear_seed": 0.1791
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2483,
+    0.1733
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7216,
+    0.5911
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2026/Singapore/Stage 2",
+   "event": "PGL/2026/Singapore",
+   "start": "2026-11-28",
+   "seed_source": "page",
+   "major": true,
+   "format": "mixed",
+   "teams": [
+    "FUT",
+    "Nemiga",
+    "G2",
+    "1win",
+    "Natus Vincere",
+    "Astralis",
+    "The MongolZ",
+    "MIBR",
+    "FlyQuest",
+    "Ninjas in Pyjamas",
+    "Liquid",
+    "Eternal Fire",
+    "PARIVISION",
+    "Imperial",
+    "Lynn Vision",
+    "100 Thieves"
+   ],
+   "round1": [
+    [
+     0,
+     8
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     5,
+     13
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     7,
+     15
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      4,
+      6
+     ],
+     "2": [
+      14,
+      13
+     ],
+     "1": [
+      0,
+      2,
+      1,
+      8,
+      15,
+      5
+     ]
+    },
+    "A": {
+     "0": [
+      5,
+      3
+     ],
+     "2": [
+      14,
+      13
+     ],
+     "1": [
+      4,
+      6,
+      0,
+      2,
+      1,
+      15
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.1978,
+    "A": 0.1633,
+    "seed": 0.1298
+   },
+   "expected_correct": {
+    "current": 3.322,
+    "A": 3.2709,
+    "seed": 3.1106
+   },
+   "diff_var": {
+    "A": 0.23810974999999998,
+    "seed": 0.28217600000000004
+   },
+   "vs_seed": {
+    "p_more": 0.443,
+    "p_same": 0.1971,
+    "p_fewer": 0.3599,
+    "mean_diff": 0.21140000000000025,
+    "p_clear": 0.1978,
+    "p_clear_seed": 0.1298
+   },
+   "p_3_0_of_3_0_picks": [
+    0.2575,
+    0.237
+   ],
+   "p_advance_of_3_0_picks": [
+    0.7579,
+    0.7176
+   ],
+   "B_plays": "seed"
+  },
+  {
+   "page": "PGL/2026/Singapore/Stage 3",
+   "event": "PGL/2026/Singapore",
+   "start": "2026-12-02",
+   "seed_source": "page",
+   "major": true,
+   "format": "all_bo3",
+   "teams": [
+    "MOUZ",
+    "Vitality",
+    "FURIA",
+    "Aurora",
+    "Spirit",
+    "BETBOOM",
+    "Falcons",
+    "Legacy",
+    "FUT",
+    "G2",
+    "Ninjas in Pyjamas",
+    "1win",
+    "Astralis",
+    "Nemiga",
+    "100 Thieves",
+    "Natus Vincere"
+   ],
+   "round1": [
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     14
+    ],
+    [
+     0,
+     8
+    ],
+    [
+     4,
+     12
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     11
+    ]
+   ],
+   "cards": {
+    "current": {
+     "0": [
+      1,
+      4
+     ],
+     "2": [
+      10,
+      14
+     ],
+     "1": [
+      0,
+      2,
+      6,
+      15,
+      3,
+      5
+     ]
+    },
+    "A": {
+     "0": [
+      15,
+      5
+     ],
+     "2": [
+      10,
+      14
+     ],
+     "1": [
+      1,
+      4,
+      0,
+      2,
+      6,
+      3
+     ]
+    },
+    "seed": {
+     "0": [
+      0,
+      1
+     ],
+     "1": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "2": [
+      14,
+      15
+     ]
+    }
+   },
+   "p_clear": {
+    "current": 0.3193,
+    "A": 0.2319,
+    "seed": 0.2327
+   },
+   "expected_correct": {
+    "current": 3.8763,
+    "A": 3.6457,
+    "seed": 3.5057
+   },
+   "diff_var": {
+    "A": 0.34396123999999995,
+    "seed": 0.31050044
+   },
+   "vs_seed": {
+    "p_more": 0.4712,
+    "p_same": 0.2332,
+    "p_fewer": 0.2956,
+    "mean_diff": 0.37060000000000004,
+    "p_clear": 0.3193,
+    "p_clear_seed": 0.2327
+   },
+   "p_3_0_of_3_0_picks": [
+    0.3358,
+    0.3106
+   ],
+   "p_advance_of_3_0_picks": [
+    0.857,
+    0.8372
+   ],
+   "B_plays": "seed"
+  }
+ ]
+}
