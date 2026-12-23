@@ -40,7 +40,7 @@ def fake_liquipedia(monkeypatch, pages: dict) -> None:
     monkeypatch.setattr(live, "fetch_pages", lambda titles, max_age_h=0: {live.PLAYOFF_PAGE: {"content": ""}})
     monkeypatch.setattr(live, "_team_maps", lambda: ({}, {}))
     monkeypatch.setattr(live, "parse_stage", lambda event, title, tmap, lp: pages[int(title[-1])])
-    monkeypatch.setattr(live, "parse_playoffs", lambda text, tmap, lp: {"slots": {}, "status": "upcoming"})
+    monkeypatch.setattr(live, "parse_playoffs", lambda text, tmap, lp, confirm: {"slots": {}, "status": "upcoming"})
 
 
 def lp(seeds: list[str], matches: list[dict]) -> dict:

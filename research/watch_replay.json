@@ -1,0 +1,316 @@
+{
+  "pages": [
+    "PGL/2026/Singapore/Stage 1",
+    "PGL/2026/Singapore/Stage 2",
+    "PGL/2026/Singapore/Stage 3",
+    "PGL/2026/Singapore/Playoffs"
+  ],
+  "poll_min": 5,
+  "production_gap_min": 15,
+  "runs": [
+    {
+      "gap_min": 0,
+      "refresh_min": 5,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 30.0,
+      "never_played_pairings_logged": 7,
+      "wrong_results_accepted": [
+        "2|2026|2|FlyQuest|PARIVISION|PARIVISION",
+        "2|2026|4|Nemiga|The One|Nemiga"
+      ],
+      "reads": 2092,
+      "refreshes": 103,
+      "failed_reads": 0
+    },
+    {
+      "gap_min": 0,
+      "refresh_min": 10,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 25.0,
+      "never_played_pairings_logged": 7,
+      "wrong_results_accepted": [
+        "2|2026|2|FlyQuest|PARIVISION|PARIVISION",
+        "2|2026|4|Nemiga|The One|Nemiga"
+      ],
+      "reads": 2023,
+      "refreshes": 103,
+      "failed_reads": 0
+    },
+    {
+      "gap_min": 0,
+      "refresh_min": 20,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 15.0,
+      "never_played_pairings_logged": 7,
+      "wrong_results_accepted": [
+        "2|2026|2|FlyQuest|PARIVISION|PARIVISION",
+        "2|2026|4|Nemiga|The One|Nemiga"
+      ],
+      "reads": 1881,
+      "refreshes": 103,
+      "failed_reads": 0
+    },
+    {
+      "gap_min": 5,
+      "refresh_min": 5,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 25.0,
+      "never_played_pairings_logged": 7,
+      "wrong_results_accepted": [
+        "2|2026|2|FlyQuest|PARIVISION|PARIVISION"
+      ],
+      "reads": 2124,
+      "refreshes": 107,
+      "failed_reads": 1
+    },
+    {
+      "gap_min": 5,
+      "refresh_min": 10,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 20.0,
+      "never_played_pairings_logged": 7,
+      "wrong_results_accepted": [
+        "2|2026|2|FlyQuest|PARIVISION|PARIVISION"
+      ],
+      "reads": 2057,
+      "refreshes": 106,
+      "failed_reads": 1
+    },
+    {
+      "gap_min": 5,
+      "refresh_min": 20,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 5.0,
+      "never_played_pairings_logged": 7,
+      "wrong_results_accepted": [
+        "2|2026|2|FlyQuest|PARIVISION|PARIVISION"
+      ],
+      "reads": 1904,
+      "refreshes": 106,
+      "failed_reads": 1
+    },
+    {
+      "gap_min": 10,
+      "refresh_min": 5,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 20.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2154,
+      "refreshes": 105,
+      "failed_reads": 3
+    },
+    {
+      "gap_min": 10,
+      "refresh_min": 10,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 15.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2074,
+      "refreshes": 104,
+      "failed_reads": 3
+    },
+    {
+      "gap_min": 10,
+      "refresh_min": 20,
+      "matches": 106,
+      "logged_before_start": 104,
+      "missed": [
+        [
+          "1",
+          "Chinggis Warriors",
+          "HEROIC"
+        ],
+        [
+          "1",
+          "Lynn Vision",
+          "Ninjas in Pyjamas"
+        ]
+      ],
+      "smallest_slack_min": -5.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 1922,
+      "refreshes": 104,
+      "failed_reads": 3
+    },
+    {
+      "gap_min": 15,
+      "refresh_min": 5,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 15.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2176,
+      "refreshes": 107,
+      "failed_reads": 5
+    },
+    {
+      "gap_min": 15,
+      "refresh_min": 10,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 5.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2099,
+      "refreshes": 105,
+      "failed_reads": 5
+    },
+    {
+      "gap_min": 15,
+      "refresh_min": 20,
+      "matches": 106,
+      "logged_before_start": 104,
+      "missed": [
+        [
+          "1",
+          "Chinggis Warriors",
+          "HEROIC"
+        ],
+        [
+          "1",
+          "Lynn Vision",
+          "Ninjas in Pyjamas"
+        ]
+      ],
+      "smallest_slack_min": -15.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 1940,
+      "refreshes": 103,
+      "failed_reads": 5
+    },
+    {
+      "gap_min": 20,
+      "refresh_min": 5,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 10.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2200,
+      "refreshes": 107,
+      "failed_reads": 7
+    },
+    {
+      "gap_min": 20,
+      "refresh_min": 10,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 5.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2115,
+      "refreshes": 106,
+      "failed_reads": 7
+    },
+    {
+      "gap_min": 20,
+      "refresh_min": 20,
+      "matches": 106,
+      "logged_before_start": 104,
+      "missed": [
+        [
+          "1",
+          "Chinggis Warriors",
+          "HEROIC"
+        ],
+        [
+          "1",
+          "Lynn Vision",
+          "Ninjas in Pyjamas"
+        ]
+      ],
+      "smallest_slack_min": -15.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 1957,
+      "refreshes": 103,
+      "failed_reads": 7
+    },
+    {
+      "gap_min": 30,
+      "refresh_min": 5,
+      "matches": 106,
+      "logged_before_start": 106,
+      "missed": [],
+      "smallest_slack_min": 0.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2238,
+      "refreshes": 107,
+      "failed_reads": 11
+    },
+    {
+      "gap_min": 30,
+      "refresh_min": 10,
+      "matches": 106,
+      "logged_before_start": 104,
+      "missed": [
+        [
+          "1",
+          "Chinggis Warriors",
+          "HEROIC"
+        ],
+        [
+          "1",
+          "Lynn Vision",
+          "Ninjas in Pyjamas"
+        ]
+      ],
+      "smallest_slack_min": -5.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 2151,
+      "refreshes": 106,
+      "failed_reads": 11
+    },
+    {
+      "gap_min": 30,
+      "refresh_min": 20,
+      "matches": 106,
+      "logged_before_start": 104,
+      "missed": [
+        [
+          "1",
+          "Chinggis Warriors",
+          "HEROIC"
+        ],
+        [
+          "1",
+          "Lynn Vision",
+          "Ninjas in Pyjamas"
+        ]
+      ],
+      "smallest_slack_min": -25.0,
+      "never_played_pairings_logged": 0,
+      "wrong_results_accepted": [],
+      "reads": 1988,
+      "refreshes": 105,
+      "failed_reads": 11
+    }
+  ]
+}

@@ -20,7 +20,7 @@ ships. The test and its pass bar are written down before the test is run.
 | 2 | [Rethink the 3-0 picks](#2-rethink-the-3-0-picks) | Cards | Done: no change, too few stages to tell | [#30](https://github.com/aamarnath1/cs2-major-predictor/issues/30) |
 | 3 | [Choose cards against the seed-order card](#3-choose-cards-against-the-seed-order-card) | Cards | Done: comparison built, no fallback | [#31](https://github.com/aamarnath1/cs2-major-predictor/issues/31) |
 | 4 | [Optimise each playoff challenge separately](#4-optimise-each-playoff-challenge-separately) | Cards | Done: each challenge counts on its own | [#32](https://github.com/aamarnath1/cs2-major-predictor/issues/32) |
-| 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Before Stage 1 starts | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
+| 5 | [Refresh from the match schedule](#5-refresh-from-the-match-schedule) | Operations | Done: built and replayed. The live task still has to be set up | [#33](https://github.com/aamarnath1/cs2-major-predictor/issues/33) |
 | 6 | [Collect expert cards for every stage](#6-collect-expert-cards-for-every-stage) | Operations | Day before each lock | [#34](https://github.com/aamarnath1/cs2-major-predictor/issues/34) |
 | 7 | [Track calibration during the event](#7-track-calibration-during-the-event) | Report | Done: live table built, rule set. A frozen correction awaits its test | [#35](https://github.com/aamarnath1/cs2-major-predictor/issues/35) |
 | 8 | [Keep the market as a check, not an input](#8-keep-the-market-as-a-check-not-an-input) | Policy | Done: policy stated on the model page | [#36](https://github.com/aamarnath1/cs2-major-predictor/issues/36) |
@@ -120,6 +120,28 @@ so choose the gap from the page history. Main code: `cs2p/live.py`
 
 **Done when:** a dry run over the Singapore schedule logs every match before the next round
 starts, and a test shows that a single conflicting read is held back.
+
+**Result (done):** `python -m cs2p.watch` polls every 5 minutes while a match is on or a result is
+waiting, and otherwise sleeps until the next listed start (an hour at most). It runs the forecast once
+when something is new, then exits. A new result is held until reads 15 minutes apart agree.
+
+`python -m cs2p.watch_replay` runs this code against every revision of the Singapore pages:
+
+| Minutes between agreeing reads | Wrong results accepted | Logged before start, 5 / 10 / 20 min refresh |
+|---|---|---|
+| 0 | 2 | 106 / 106 / 106 of 106 |
+| 5 | 1 | 106 / 106 / 106 |
+| 10 | 0 | 106 / 106 / 104 |
+| **15 (used)** | **0** | **106 / 106 / 104** |
+| 30 | 0 | 106 / 104 / 104 |
+
+The 15-minute gap was chosen on these same pages, so the replay describes Singapore and is not an
+independent test. The tightest match was logged 15 minutes before its start with a 5-minute refresh and
+5 minutes before with a 10-minute one, so keep the time from result to published forecast under 10
+minutes. Skip `cs2p.ingest_liquipedia` between rounds: Major results reach the ratings without it.
+
+**Before Stage 1:** point `cs2p/live.py` at the new event's pages, and have the scheduled task run
+`cs2p.watch`, publish, and start it again until the day's matches are over.
 
 ## 6. Collect expert cards for every stage
 
