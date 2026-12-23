@@ -180,7 +180,8 @@ next 60 forecasts in only 33% to 41% of runs. At 100 matches it was 37% to 51%.
 **Still open:** a fixed slope of 0.911, fitted on 2025, is frozen in
 `research/calibration_frozen.json`. It ships only if it improves log-loss on ranked matches from
 2026-12-15 to the end of the next Major, with a 95% interval above zero. So it cannot be used at
-the next Major itself. The scoring command is not written yet.
+the next Major itself. The day after the Grand Final, refresh the match data and run
+`python -m cs2p.calibration score DATE` with the date of the final. It runs only once.
 
 **Done when:** the report card shows calibration as results arrive, and the recalibration rule is
 in this file before Stage 1. Both are met.

@@ -3,6 +3,7 @@
 Pre-registered in research/calibration.md.
   python -m cs2p.calibration power     # what an event-sized sample can tell us
   python -m cs2p.calibration develop   # candidates C1 and C2 on Jan-May 2026, freeze at most one
+  python -m cs2p.calibration score 2027-MM-DD   # the prospective test, once, after the next Major's final
 """
 
 import json
@@ -25,6 +26,13 @@ EVENT_N = (40, 60, 100)
 NEXT_N = 60
 DRAWS = 10_000
 BAR = 0.60
+FROZEN = ROOT / "research" / "calibration_frozen.json"
+RESULT = ROOT / "research" / "calibration_prospective.json"
+# Production's rating parameters when C2 was frozen. The test compares C2 with that model.
+PARAMS_SHA256 = {
+    "elo_params.json": "e78b045bd658a26d3be67365f591b8b32899dea214c5c02cd6cc5411428d538c",
+    "bt_params.json": "3456297a89c863d863e8d36d024ce78d45dfd872a8e0a18b025e6d8e2e55985c",
+}
 
 
 def rolling_slopes(dates: pd.Series, winner_logits: np.ndarray, fit_mask: np.ndarray, months: list) -> dict:
@@ -139,9 +147,47 @@ def develop() -> None:
     out["inputs_sha256"] = {f: sha256((PROC / f).read_bytes()).hexdigest()
                             for f in ("matches.csv", "matches_liquipedia.csv", "liquipedia_team_map.csv", "vrs_points.csv")}
     (ROOT / "research" / "calibration_dev.json").write_text(json.dumps(out, indent=2) + "\n")
-    (ROOT / "research" / "calibration_frozen.json").write_text(json.dumps(frozen, indent=2) + "\n")
+    FROZEN.write_text(json.dumps(frozen, indent=2) + "\n")
+    print(json.dumps(out, indent=2))
+
+
+def prospective(S: dict, slope: float, start: pd.Timestamp, end: pd.Timestamp) -> dict:
+    """Score the frozen slope against production on ranked pairs from start to end, both included."""
+    pw = S["pw"]
+    cand = sig(slope * logit(pw))
+    mask = window(S["F"], (start, end + pd.Timedelta(days=1))) & S["ranked"]
+    flip = np.random.default_rng(0).random(len(pw)) < 0.5  # arbitrary orientation for the intercept in calibration()
+    primary = improvement(S, cand, mask)
+    ships = primary["improvement"] > 0 and primary["ci"][0] > 0
+    return {"window": [str(start.date()), str(end.date())], "slope": slope, "primary": primary,
+            "calibration": {k: calibration(np.where(flip, p, 1 - p)[mask], flip[mask], S["cluster"][mask])
+                            for k, p in (("production", pw), ("C2", cand))},
+            "ships": ships,
+            "decision": "Rule 3: improvement above zero with an interval that excludes zero. C2 ships." if ships
+                        else "Rule 3: no improvement with an interval above zero was detected. C2 does not ship."}
+
+
+def score(end_date: str) -> None:
+    """The prospective test. Runs once, after the window has closed, so there are no early looks."""
+    frozen = json.loads(FROZEN.read_text(encoding="utf-8"))
+    start, end = pd.Timestamp(frozen["test_from"]), pd.Timestamp(end_date)
+    if RESULT.exists():
+        sys.exit(f"The test has already been scored: {RESULT}")
+    if end <= start or pd.Timestamp.now() < end + pd.Timedelta(days=1):
+        sys.exit("The test window is still open. Score it after the day of the next Major's Grand Final.")
+    if any(sha256((PROC / f).read_bytes()).hexdigest() != h for f, h in PARAMS_SHA256.items()):
+        sys.exit("Production's rating parameters have changed since C2 was frozen. Score the model it was frozen against.")
+    S = setup()
+    if S["F"].date.max() < end:
+        sys.exit(f"Match data stops at {S['F'].date.max().date()}. Run cs2p.ingest_vrs and cs2p.ingest_liquipedia first.")
+    out = prospective(S, frozen["slope"], start, end)
+    # The same computation on the development window. A gap from calibration_dev.json means the data or model moved.
+    out["development_rerun"] = improvement(S, sig(frozen["slope"] * logit(S["pw"])), window(S["F"], VALID) & S["ranked"])
+    out["inputs_sha256"] = {f: sha256((PROC / f).read_bytes()).hexdigest()
+                            for f in ("matches.csv", "matches_liquipedia.csv", "liquipedia_team_map.csv", "vrs_points.csv")}
+    RESULT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
-    {"power": power, "develop": develop}[sys.argv[1]]()
+    {"power": power, "develop": develop, "score": score}[sys.argv[1]](*sys.argv[2:])

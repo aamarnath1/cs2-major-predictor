@@ -46,6 +46,7 @@ These print JSON and do not publish a forecast.
 | Bo1 conversion experiment | `python -m cs2p.bo1_experiment` |
 | Swiss card strategies (writes `research/card_*.json`) | `python -m cs2p.card_study power`, then `score` |
 | Calibration study (writes `research/calibration_*.json`) | `python -m cs2p.calibration power`, then `develop` |
+| Prospective calibration test, once, after the next Major | `python -m cs2p.calibration score DATE` |
 
 The roster check uses the Valve revision pinned in the
 [publication manifest](../research/vrs_snapshot_publication.json). It tests changes in published
