@@ -41,6 +41,46 @@
       "p_all_three": 0.2796,
       "actual_correct": 4,
       "actual_challenges": 2
+    },
+    "locked": {
+      "card": [
+        "Spirit",
+        "Vitality",
+        "G2",
+        "Natus Vincere",
+        "Vitality",
+        "G2",
+        "Vitality"
+      ],
+      "p_challenges": [
+        0.8214,
+        0.5868,
+        0.314
+      ],
+      "expected_cleared": 1.7222,
+      "p_all_three": 0.2836,
+      "actual_correct": 2,
+      "actual_challenges": 1
+    },
+    "seed": {
+      "card": [
+        "FURIA",
+        "The One",
+        "G2",
+        "Natus Vincere",
+        "FURIA",
+        "G2",
+        "FURIA"
+      ],
+      "p_challenges": [
+        0.6078,
+        0.4354,
+        0.1576
+      ],
+      "expected_cleared": 1.2008,
+      "p_all_three": 0.1336,
+      "actual_correct": 6,
+      "actual_challenges": 3
     }
   },
   "random_fields": {
