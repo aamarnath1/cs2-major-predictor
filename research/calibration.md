@@ -119,6 +119,22 @@ C2 0.92 (0.81 to 1.04).
 
 **Rule 2 applies: C2 is frozen** for the prospective test. It does not ship (rule 3).
 
+### Scoring the prospective test
+
+Added 2026-12-23. The match data then stopped at 2026-12-14, so no result from the test window had been
+seen. This only spells out the rules above.
+
+- **Command:** `python -m cs2p.calibration score DATE`, where `DATE` is the day of the Grand Final of the next
+  Valve-sponsored CS2 Major after Singapore. Both ends of the window are included.
+- **One look.** It refuses to run while the window is open, and refuses a second run once
+  `research/calibration_prospective.json` exists.
+- **Same model.** C2 is compared with production as it was when C2 was frozen. The command refuses to run
+  if the rating parameter files differ. It cannot detect a change to the rating code, so it also rescores
+  the development window, which should match `calibration_dev.json` closely.
+- **Decision:** rule 3. C2 ships only if the improvement is above zero and its 95% cluster interval
+  excludes zero. The calibration slopes of production and C2 are secondary.
+- **Check:** on the two windows already published, the same function returns exactly the C2 numbers above.
+
 ### Limits
 
 - C2's development interval only just excludes zero, and it is not corrected for having tried two

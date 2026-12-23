@@ -55,6 +55,7 @@ from the scheduled refresh and touch only `outputs/`, `web/data.json` and `web/o
 | 2026-12-23 | #46 | The model page states the betting-market policy (#36). |
 | 2026-12-23 | #47 | Refresh from the match schedule (#33): `cs2p.watch`, and new results held until reads 15 minutes apart agree. |
 | 2026-12-23 | #48 | The Playoffs tab compares our card with the seed-order card and published expert cards from the moment the bracket is set (#34). |
+| 2026-12-23 | #49 | Scoring command for the frozen calibration test, written before any match in its window was seen. Production is unchanged. |
 
 ## Operations log
 
