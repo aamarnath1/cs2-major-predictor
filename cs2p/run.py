@@ -20,7 +20,7 @@ from cs2p.elo import PROC, EloParams, load_matches, win_prob
 from cs2p.features import build_features, ts_win_prob, TS
 from cs2p.live import fetch_state, fixed_rounds, major_matches, simulate_major
 from cs2p.pickem import NEED, head_to_head, optimise, score, seed_picks
-from cs2p.playoffs import all_brackets, optimise_bracket, playoff_challenge
+from cs2p.playoffs import all_brackets, challenges_cleared, optimise_bracket
 from cs2p.swiss import ADV, ADV_30, ELIM_03, bo5_from_bo3, simulate, upcoming_round
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -304,7 +304,7 @@ def playoff_block(major: dict, po: dict, P: pd.DataFrame | None = None) -> dict:
     for slot, t in zip(order, picks):
         w = po["slots"].get(slot, {}).get("winner")
         status.append("hit" if w == t else "miss" if (w or t in lost) else "open")
-    out.update(picks=picks, pick_status=status, p_playoff_challenges=float(playoff_challenge(correct).mean()),
+    out.update(picks=picks, pick_status=status, p_challenges=challenges_cleared(correct).mean(0).tolist(),
                expected_correct=float(c.mean()), score_dist=(np.bincount(c, minlength=8) / len(c)).tolist())
     return out
 

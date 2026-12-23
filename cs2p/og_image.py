@@ -90,8 +90,9 @@ def render(data: dict, out: Path = WEB / "og.png") -> Path:
             d.text((622, y), label, font=font(26), fill=INK)
             names, status = po["picks"][sl], po.get("pick_status", [])[sl]
             y = draw_names(d, names, dict(zip(names, status)), 622, y + 38, 1130) + 18
-        if po.get("p_playoff_challenges") is not None:
-            d.text((604, 520), f"{round(100 * po['p_playoff_challenges'])}% chance to pass the playoff challenge", font=font(24), fill=ACCENT)
+        if po.get("p_challenges") is not None:
+            qf, sf, champ = (f"{round(100 * p)}%" for p in po["p_challenges"])
+            d.text((604, 520), f"Chance to clear: QF {qf} · SF {sf} · champion {champ}", font=font(24), fill=ACCENT)
 
     d.text((48, 580), f"Updated {data['generated']} UTC · aamarnath1.github.io/cs2-major-predictor", font=font(22), fill=MUTE)
     img.save(out, optimize=True)

@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from cs2p import run
-from cs2p.playoffs import all_brackets, optimise_bracket, playoff_challenge
+from cs2p.playoffs import all_brackets, challenges_cleared, optimise_bracket
 
 
 def test_stale_feed_preserves_pre_cutoff_swiss_card(
@@ -91,7 +91,7 @@ def test_invalid_playoff_card_is_withheld_and_seed_order_is_used(
     state = {"status": "upcoming", "slots": {}}
     first = run.playoff_block(major, state)
     assert first["picks"] == [names[i] for i in winners[0]]
-    assert first["p_playoff_challenges"] == 1.0
+    assert first["p_challenges"] == [1.0, 1.0, 1.0]
 
     path = tmp_path / "picks_playoffs.json"
     payload = json.loads(path.read_bytes())
@@ -102,14 +102,18 @@ def test_invalid_playoff_card_is_withheld_and_seed_order_is_used(
     assert locked["pick_locked"] and locked["picks"] is None
 
 
-def test_playoff_objective_can_choose_different_card_than_expected_hits() -> None:
+def test_challenges_are_scored_separately() -> None:
+    correct = np.array([[1, 1, 0, 0, 0, 0, 0], [1, 0, 0, 0, 1, 0, 1], [1, 1, 1, 1, 0, 0, 0]], dtype=bool)
+    assert challenges_cleared(correct).tolist() == [
+        [True, False, False], [False, True, True], [True, False, False]]
+
+
+def test_playoff_card_maximises_expected_challenges() -> None:
     brackets = np.array(all_brackets())
-    rng = np.random.default_rng(3)
-    winners = brackets[rng.choice(len(brackets), 71)]
-    expected_hits = [float((winners == card).sum(1).mean()) for card in brackets]
-    best_hits = max(expected_hits)
-    hits_cards = [card for card, hits in zip(brackets, expected_hits) if hits == best_hits]
-    challenge_card, _ = optimise_bracket(winners)
-    assert playoff_challenge(winners == challenge_card).mean() > max(
-        playoff_challenge(winners == card).mean() for card in hits_cards
-    )
+    winners = brackets[np.random.default_rng(3).choice(len(brackets), 71)]
+    per_card = np.array([challenges_cleared(winners == card) for card in brackets])  # card, sim, challenge
+    card, _ = optimise_bracket(winners)
+    assert challenges_cleared(winners == card).sum(1).mean() == per_card.sum(2).mean(1).max()
+    # the previous objective, clearing all three at once, picks a worse card on these outcomes
+    all_three = brackets[per_card.all(2).mean(1).argmax()]
+    assert challenges_cleared(winners == all_three).sum() < challenges_cleared(winners == card).sum()
