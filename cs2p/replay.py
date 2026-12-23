@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from cs2p.elo import PROC, load_matches
-from cs2p.pickem import NEED, optimise, score
+from cs2p.pickem import NEED, optimise, score, seed_picks
 from cs2p.run import RATERS, matchup_matrix
 from cs2p.swiss import ADV, ADV_30, ELIM, ELIM_03, simulate
 
@@ -39,11 +39,6 @@ def actual_codes(teams: list[dict]) -> np.ndarray:
         return ELIM_03 if t["wins"] == 0 else ELIM
 
     return np.array([code(t) for t in teams])
-
-
-def seed_picks() -> dict[int, list[int]]:
-    """Naive baseline: top 2 seeds 3-0, seeds 3-8 advance, bottom 2 seeds 0-3."""
-    return {ADV_30: [0, 1], ADV: [2, 3, 4, 5, 6, 7], ELIM_03: [14, 15]}
 
 
 def correct(picks: dict[int, list[int]], actual: np.ndarray) -> int:

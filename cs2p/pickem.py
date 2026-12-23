@@ -25,6 +25,19 @@ def objective(outcomes: np.ndarray, picks: dict[int, list[int]]) -> tuple[float,
     return float(np.mean(s >= NEED)), float(np.mean(s))
 
 
+def seed_picks() -> dict[int, list[int]]:
+    """Naive baseline: top 2 seeds 3-0, seeds 3-8 advance, bottom 2 seeds 0-3."""
+    return {ADV_30: [0, 1], ADV: [2, 3, 4, 5, 6, 7], ELIM_03: [14, 15]}
+
+
+def head_to_head(outcomes: np.ndarray, picks: dict[int, list[int]], seeds: dict[int, list[int]]) -> dict[str, float]:
+    """How a card compares with the seed-order card across the same simulations."""
+    ours, theirs = score(outcomes, picks), score(outcomes, seeds)
+    return {"p_more": float((ours > theirs).mean()), "p_same": float((ours == theirs).mean()),
+            "p_fewer": float((ours < theirs).mean()), "mean_diff": float(ours.mean() - theirs.mean()),
+            "p_clear": float((ours >= NEED).mean()), "p_clear_seed": float((theirs >= NEED).mean())}
+
+
 def optimise(outcomes: np.ndarray, max_iter: int = 200) -> tuple[dict[int, list[int]], tuple[float, float]]:
     """Greedy start by marginal probability, then hill-climb with replace/swap moves."""
     n = outcomes.shape[1]
