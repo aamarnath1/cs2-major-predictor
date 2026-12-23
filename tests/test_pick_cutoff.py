@@ -92,6 +92,7 @@ def test_invalid_playoff_card_is_withheld_and_seed_order_is_used(
     first = run.playoff_block(major, state)
     assert first["picks"] == [names[i] for i in winners[0]]
     assert first["p_challenges"] == [1.0, 1.0, 1.0]
+    assert [c["picks"] for c in first["compare"]] == [[names[i] for i in [7, 0, 2, 6, 7, 2, 7]]]  # better seed each time
 
     path = tmp_path / "picks_playoffs.json"
     payload = json.loads(path.read_bytes())
@@ -100,6 +101,31 @@ def test_invalid_playoff_card_is_withheld_and_seed_order_is_used(
     Clock.current = cutoff
     locked = run.playoff_block(major, state)
     assert locked["pick_locked"] and locked["picks"] is None
+
+
+def test_expert_playoff_cards_are_scored_on_the_same_simulations(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz: object = None) -> datetime:
+            return run.PICK_CUTOFFS["playoffs"] - timedelta(hours=1)
+
+    monkeypatch.setattr(run, "datetime", Clock)
+    monkeypatch.setattr(run, "OUT", tmp_path / "outputs")
+    run.OUT.mkdir()
+    (tmp_path / "research").mkdir()
+    names = [f"T{i}" for i in range(8)]
+    brackets = np.array(all_brackets())
+    winners = brackets[np.random.default_rng(1).choice(len(brackets), 200)]
+    good, impossible = [names[i] for i in brackets[5]], [names[0]] * 7
+    cards = [{"source": s, "url": "https://x", "published": "2026-12-09", "picks": p} for s, p in (("A", good), ("B", impossible))]
+    (tmp_path / "research" / "pundits.json").write_text(json.dumps({"stages": {"P": cards}}))
+    major = {"names": names, "playoff_seeds": np.tile(np.arange(8), (200, 1)), "winners": winners}
+    compare = run.playoff_block(major, {"status": "upcoming", "slots": {}})["compare"]
+    assert [c["source"] for c in compare] == ["Seed-order card", "A"]
+    assert compare[1]["p_challenges"] == challenges_cleared(winners == brackets[5]).mean(0).tolist()
+    assert "Skipped the playoff card from B" in capsys.readouterr().out
 
 
 def test_challenges_are_scored_separately() -> None:
